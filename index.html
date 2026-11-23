@@ -482,10 +482,60 @@
     .crafting-recipe col:first-child { width: 72px; }
     .crafting-recipe col:nth-child(2) { width: 35%; }
     .crafting-recipe tbody td:first-child { white-space: nowrap; }
+    .crafting-recipe.crafting-bases tbody td:first-child,
+    .crafting-recipe.crafting-mods tbody td:first-child { white-space: normal; }
+    .crafting-mods table { table-layout: fixed; }
+    .crafting-mods table + table { margin-top: 24px; }
+    .crafting-mods td { vertical-align: top; }
+    .crafting-mods ul { padding-left: 18px; }
+    .crafting-mods li + li { margin-top: 8px; }
+    .crafting-notables th:first-child { width: 40%; }
+    .notable-emotions { font-size: 0.9em; color: #bbb; }
+    .notables-review-notice {
+      border-left: 4px solid #c8a84b;
+      background: #2c2514;
+      color: #f0df9c;
+      padding: 14px 16px;
+      font-size: 1.05em;
+    }
+    .table-source-link { display: inline-block; margin-left: 6px; padding: 2px 4px; text-decoration: none; }
+    .table-source-link:focus-visible { outline: 2px solid #6bb8c8; outline-offset: 3px; }
     .crafting-recipe tfoot td { white-space: normal; font-size: 0.9em; color: #aaa; }
     .crafting-guidance { margin-top: 12px; color: #bbb; }
     #crafting-recipes a { color: #86b4e8; }
     #crafting-recipes a:hover { color: #bedbff; }
+
+    #sand-djinn-ring-tree .ring-zoom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+    #sand-djinn-ring-tree .ring-zoom button {
+      background: #202820; border: 1px solid #60735b; border-radius: 4px;
+      color: #eee; padding: 6px 12px; min-height: 36px; cursor: pointer;
+    }
+    #sand-djinn-ring-tree .ring-zoom output { min-width: 48px; text-align: center; }
+    #sand-djinn-ring-tree .ring-viewport {
+      width: 100%; height: min(76vh, 900px); overflow: auto;
+      border: 1px solid #394a40; border-radius: 6px; background: #0d1210;
+    }
+    #sand-djinn-ring-tree .ring-diagram { display: block; width: 1040px; max-width: none; height: auto; }
+    #sand-djinn-ring-tree .rf-node rect { fill: #17201b; stroke: #79917d; stroke-width: 1.5; }
+    #sand-djinn-ring-tree .rf-alternative rect { fill: #241e15; stroke: #b29b6b; }
+    #sand-djinn-ring-tree .rf-decision { fill: #282417; stroke: #d2b477; stroke-width: 1.5; }
+    #sand-djinn-ring-tree .rf-done rect { fill: #1a3020; stroke: #9fcb9c; stroke-width: 2; }
+    #sand-djinn-ring-tree .rf-edge, #sand-djinn-ring-tree .rf-join {
+      fill: none; stroke: #9bb9ae; stroke-width: 2;
+    }
+    #sand-djinn-ring-tree .rf-edge { marker-end: url(#ring-flow-arrow); }
+    #sand-djinn-ring-tree .rf-retry { stroke: #e0b978; marker-end: url(#ring-flow-retry-arrow); }
+    #sand-djinn-ring-tree .rf-label { fill: #d9dcca; font: 15px 'Segoe UI', sans-serif; }
+    #sand-djinn-ring-tree .rf-copy {
+      height: 100%; padding: 12px; display: flex; flex-direction: column;
+      justify-content: center; text-align: center; color: #e2e8e2;
+      font: 16px/1.4 'Segoe UI', sans-serif; overflow-wrap: anywhere;
+    }
+    #sand-djinn-ring-tree .rf-copy p { margin: 3px 0; }
+    #sand-djinn-ring-tree .rf-copy .rf-guard { color: #e0c38e; font-size: 14px; }
+    #sand-djinn-ring-tree .rf-copy strong { color: #f0dfaa; }
+    #sand-djinn-ring-tree a:focus-visible { outline: 2px solid #6bb8c8; outline-offset: 2px; }
+    #sand-djinn-ring-tree .ring-viewport:focus-visible { outline: 2px solid #6bb8c8; outline-offset: 2px; }
 
     .pill-coming-soon {
       color: #444;
@@ -499,6 +549,7 @@
 
     [data-build-panel="sand-djinn"] a { color: #86b4e8; }
     [data-build-panel="sand-djinn"] a:hover { color: #bedbff; }
+    #pill-early-sand-djinn .craft-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
     .djinn-progression { table-layout: fixed; }
     .djinn-progression th:first-child { width: 20%; }
     .djinn-progression td, .djinn-progression th { overflow-wrap: anywhere; }
@@ -605,14 +656,15 @@
   <h1 class="page-heading">PoE2 Builds - League Launch Guide</h1>
   <div class="pill-nav build-selector" role="group" aria-label="Build">
     <button class="pill-btn active" type="button" data-build="twisters" aria-pressed="true" aria-controls="twisters-meta twisters-details pill-early-twisters crafting-recipes" onclick="showBuild('twisters')">Twisters</button>
-    <button class="pill-btn" type="button" data-build="spark-comet" aria-pressed="false" aria-controls="spark-comet-meta spark-comet-details pill-early-spark-comet crafting-recipes" onclick="showBuild('spark-comet')">Spark-Comet</button>
-    <button class="pill-btn" type="button" data-build="sand-djinn" aria-pressed="false" aria-controls="sand-djinn-meta sand-djinn-details pill-early-sand-djinn crafting-recipes" onclick="showBuild('sand-djinn')">Sand Djinn</button>
+    <button class="pill-btn" type="button" data-build="spark-comet" aria-pressed="false" aria-controls="spark-comet-meta spark-comet-details pill-early-spark-comet breakdowns-spark-comet crafting-recipes" onclick="showBuild('spark-comet')">Spark-Comet</button>
+    <button class="pill-btn" type="button" data-build="sand-djinn" aria-pressed="false" aria-controls="sand-djinn-meta sand-djinn-details pill-early-sand-djinn breakdowns-sand-djinn crafting-recipes" onclick="showBuild('sand-djinn')">Sand Djinn</button>
   </div>
 </div>
 
 <div class="tabs">
   <button class="tab-btn active" onclick="showTab('campaign', this)">Campaign</button>
   <button class="tab-btn" onclick="showTab('early-crafting', this)">Early Items</button>
+  <button class="tab-btn" onclick="showTab('breakdowns', this)">Breakdowns</button>
   <button class="tab-btn" onclick="showTab('crafting', this)">Crafting</button>
   <button class="tab-btn" onclick="showTab('tablets', this)">Tablets Regex and Value</button>
 </div>
@@ -2295,6 +2347,18 @@
 <h2 class="page-heading">Items by Equipment Slot</h2>
 <div class="spark-early-items">
 <table>
+  <caption>Belts</caption>
+  <thead>
+    <tr><th>Item</th><th>Modifier / Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mageblood</strong></td>
+      <td>Get with <strong>Legacy of Diamond</strong>.<br><strong>Key build-switch prerequisite:</strong> Start with Sand Djinn; obtain this setup before switching to Spark-Comet.</td>
+    </tr>
+  </tbody>
+</table>
+<table>
   <caption>Helmet</caption>
   <thead>
     <tr>
@@ -2603,6 +2667,103 @@
     </tr>
   </tbody>
 </table>
+</div><!-- .spark-early-items -->
+</div><!-- #pill-early-spark-comet -->
+
+<div id="pill-early-sand-djinn" data-build-panel="sand-djinn" hidden>
+<h2 class="page-heading">Sand Djinn - Items by Equipment Slot</h2>
+<p>Varashta / Kelari Command build priorities. Start with useful lower-tier minion-level gear; the top-tier ranges below are <strong>later upgrade benchmarks, not early purchase requirements</strong>. Early-map alternatives and pre-Dominion purchases are labelled separately. Availability and prices must be checked at league launch.</p>
+<p>This build prioritises minion levels, damage, critical chance and critical damage over attack, cast or Command skill-speed modifiers. This is a gearing preference, not a claim that minion execution is instant. Player spell-damage modifiers are not substitutes for minion or allies-in-your-Presence modifiers.</p>
+<p><strong>Unique purchase watchlist:</strong> stage and equip level indicate possible use, not day-one supply or affordability. None of these unique equipment items is mandatory. Candidates were cross-checked against <a href="https://static.odealo.com/articles/barya-of-kelari-disciple-of-varashta-poe2-build" target="_blank" rel="noopener noreferrer">Odealo's Kelari example</a> and <a href="https://mobalytics.gg/poe-2/builds/sandscorcher-disciple-of-varashta" target="_blank" rel="noopener noreferrer">PhazePlays' endgame guide</a>; keep the rare minion-level setup as the baseline. Lineage supports have a separate purchase table below.</p>
+<div class="spark-early-items">
+  <table><caption>Sceptre <a class="table-source-link" href="https://poe2db.tw/us/Sceptres#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Sceptre modifiers on PoE2DB (opens in new tab)" title="Sceptre modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Rare sceptre: minion levels</strong></td><td><strong>Core priority.</strong> Upgrade through available +minion-level rolls.<br><strong>Later normal suffix:</strong> +4 to Level of all Minion Skills [item level 78]. A level-focused rare sceptre is the preferred endgame direction; no staff target.</td></tr>
+    <tr><td><strong>Rare sceptre: damage and critical modifiers</strong></td><td><strong>Later normal prefix:</strong> Allies in your Presence deal (105-119)% increased Damage [item level 82].<br><strong>Normal suffix:</strong> Allies in your Presence have (35-38)% increased Critical Hit Chance [item level 76].<br><strong>Normal suffix:</strong> Allies in your Presence have (35-39)% increased Critical Damage Bonus [item level 73].<br>Keep Kelari in your Presence. Levels and both critical modifiers occupy the three ordinary suffix slots; Puppet Master maximum stacks would compete with them.</td></tr>
+    <tr><td><strong><a href="https://poe2db.tw/us/Sacred_Flame" target="_blank" rel="noopener noreferrer">Sacred Flame</a></strong></td><td><strong>Later boss-sourced alternative; level 55.</strong> The Arbiter of Ash drop, not a guaranteed day-one weapon.<br>Allies in your Presence Gain (20-30)% of Damage as Extra Fire Damage and Regenerate (2-3)% of their Maximum Life per second. Enemies in your Presence Resist Elemental Damage based on their Lowest Resistance. 100 base Spirit; grants Purity of Fire.<br>Its separate (40-60)% extra-fire line is player damage, not Kelari's. Trades away rare sceptre levels / critical suffixes; does not provide physical armour break or fix the player's Heavy Buffer life recovery.</td></tr>
+  </tbody></table>
+  <table><caption>Helmet <a class="table-source-link" href="https://poe2db.tw/us/Helmets_int#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Helmet modifiers on PoE2DB (opens in new tab)" title="Helmet modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Rare helmet</strong></td><td><strong>Core target:</strong> +2 to Level of all Minion Skills [normal suffix; item level 41]. Use a lower roll while progressing, then upgrade alongside required defences. The minion-level modifier is not restricted to an ES base.</td></tr>
+    <tr><td><strong><a href="https://poe2db.tw/us/Cyclonic_Alloy" target="_blank" rel="noopener noreferrer">Cyclonic Alloy</a></strong></td><td><strong>Optional early crafting experiment:</strong> (35-42)% increased Archon Buff duration [helmet suffix]. Only useful once using an Archon buff; not a required late-game modifier.<br>Removes a random modifier and adds its guaranteed modifier to a rare item. Revisit in the later crafting checklist before risking a working helmet.</td></tr>
+  </tbody></table>
+  <table><caption>Amulet <a class="table-source-link" href="https://poe2db.tw/us/Amulets#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Amulet modifiers on PoE2DB (opens in new tab)" title="Amulet modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Rare amulet: minion levels</strong></td><td><strong>Core upgrade target:</strong> +3 to Level of all Minion Skills [normal suffix; item level 75]. Start with an available lower-tier roll.</td></tr>
+    <tr><td><strong>Rare amulet: conditional minion damage</strong></td><td><strong>Later desecrated prefix:</strong> Minions deal (15-25)% increased Damage if you've Hit Recently [Amanamu's].<br><strong>You must hit.</strong> Issuing a Command or a minion hitting does not by itself satisfy this condition. Confirm a reliable player-hit skill before targeting this modifier.<br>Prefer this over the desecrated minion-cooldown suffix for this build; do not plan to obtain both through ordinary desecration.</td></tr>
+    <tr><td><strong><a href="https://poe2db.tw/us/Fixation_of_Yix" target="_blank" rel="noopener noreferrer">Fixation of Yix</a></strong></td><td><strong>Early bridge; level 24.</strong> Allies in your Presence have (30-50)% increased Critical Hit Chance and (30-50)% increased Critical Damage Bonus. +100 to maximum Life; +(5-7) to all Attributes.<br><strong>Downside:</strong> 50% reduced Presence Area of Effect. Prioritise the two critical rolls and keep Kelari in range. Temporary competitor to a rare minion-level / ES amulet; its speed rolls are not purchase priorities.</td></tr>
+  </tbody></table>
+  <table><caption>Focus <a class="table-source-link" href="https://poe2db.tw/us/Foci#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Focus modifiers on PoE2DB (opens in new tab)" title="Focus modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong><a href="https://poe2db.tw/us/Effigy_of_Cruelty" target="_blank" rel="noopener noreferrer">Effigy of Cruelty</a></strong></td><td><strong>Early campaign option; level 10.</strong> Critical Hits with Spells apply (1-3) Stacks of Critical Weakness. +(20-30) to maximum Energy Shield; +(7-13)% to Chaos Resistance; +10 to Intelligence.<br><strong>Your spell must crit:</strong> planned Thunderstorm hits alone are insufficient. Watch the stack roll; its player spell damage does not scale Kelari. Later competes with a +minion-level / high-ES focus. An optional boss-utility weapon swap appears in the public example, not a required extra setup.</td></tr>
+    <tr><td><strong>Rare focus</strong></td><td><strong>Required later target for this plan:</strong> +(1-2) to Level of all Minion Skills [desecrated suffix; of Amanamu], aiming for +2.<br>Replaces the shield: make up the lost shield defences elsewhere before switching.</td></tr>
+    <tr><td><strong><a href="https://poe2db.tw/us/Carrion_Call" target="_blank" rel="noopener noreferrer">Carrion Call</a></strong></td><td><strong>Alternative to compare:</strong> Minions deal (20-30)% increased Damage. The preferred later target remains a +2 minion-level rare focus, not an assumed universal damage comparison.</td></tr>
+  </tbody></table>
+  <table><caption>Rings <a class="table-source-link" href="https://poe2db.tw/us/Rings#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Ring modifiers on PoE2DB (opens in new tab)" title="Ring modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong><a href="https://poe2db.tw/us/Evergrasping_Ring" target="_blank" rel="noopener noreferrer">Evergrasping Ring</a></strong></td><td><strong>Conditional early / white-map candidate; level 32.</strong> Allies in your Presence Gain (15-25)% of Damage as Extra Chaos Damage. +(60-100) to maximum Mana.<br><strong>Danger:</strong> Enemies in your Presence Gain (6-12)% of Damage as Extra Chaos Damage too. Prefer stronger ally gain / weaker enemy gain, but this is not harmless for a non-CI Heavy Buffer setup. Check chaos defence and the rare ring's lost life / resistances before buying; speed is not a priority.</td></tr>
+    <tr><td><strong>Genesis minion rings</strong></td><td><strong>Later prefix:</strong> Minions deal (28-31)% increased Damage [item level 82].<br><strong>Later suffixes:</strong> Minions have (45-52)% increased Critical Hit Chance [item level 81]; Minions have (31-35)% increased Critical Damage Bonus [item level 80].<br><strong>Special pool:</strong> <a href="https://poe2db.tw/us/Hand_in_the_Grave" target="_blank" rel="noopener noreferrer">Hand in the Grave</a> enables additional minion modifiers on Genesis ring births; these are not ordinary ring rolls. Leave room for needed resistances. Optional cooldown comparison is deferred below.</td></tr>
+    <tr><td><strong><a href="https://poe2db.tw/us/Kalandras_Touch" target="_blank" rel="noopener noreferrer">Kalandra's Touch</a></strong></td><td><strong>Late luxury, after an excellent rare minion ring.</strong> Reflects opposite Ring.<br>Copies that ring's benefits <strong>and drawbacks</strong>; do not automatically pair with Evergrasping Ring's enemy extra-chaos modifier. Compare with a second defensive rare. Level 1 equip requirement does not imply starter affordability or useful stats without the opposite ring.</td></tr>
+  </tbody></table>
+  <table><caption>Belts <a class="table-source-link" href="https://poe2db.tw/us/Belts#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Belt modifiers on PoE2DB (opens in new tab)" title="Belt modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Genesis minion belt</strong></td><td><strong>Endgame priorities:</strong> +2 to Level of all Minion Skills [suffix; item level 64] and Minions deal (53-61)% increased Damage with Command Skills [prefix; item level 81].<br><a href="https://poe2db.tw/us/Stench_of_Carrion" target="_blank" rel="noopener noreferrer">Stench of Carrion</a> enables the additional minion pool on Genesis belt births. Not ordinary belt rolls. <strong>No belt Archon-modifier target in this plan.</strong></td></tr>
+    <tr><td><strong>Otherworldly Command-damage prefix</strong></td><td><strong>Aspirational very-late target:</strong> (7-12)% increased Minion Damage per different Command Skill used in the past 15 seconds [Instructor's; Otherworldly prefix]. Repeating one Command does not count as multiple different skills.<br><a href="https://poe2db.tw/us/Altered_Collarbone" target="_blank" rel="noopener noreferrer">Altered Collarbone</a> can offer Otherworldly modifiers when desecrating a rare belt; the result is not guaranteed. Confirm compatibility and a safe crafting route with the Genesis targets before investing.</td></tr>
+  </tbody></table>
+  <table><caption>Body Armour <a class="table-source-link" href="https://poe2db.tw/us/Vis_Mortis" target="_blank" rel="noopener noreferrer" aria-label="Vis Mortis on PoE2DB (opens in new tab)" title="Vis Mortis on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Vis Mortis</strong></td><td><strong>Optional damage chest; level 58.</strong> Minions have <a href="https://poe2db.tw/us/Unholy_Might" target="_blank" rel="noopener noreferrer">Unholy Might</a> (30% of all damage as extra Chaos Damage). (70-100)% increased Energy Shield; +(70-100) to maximum Mana.<br><strong>Downside:</strong> Minions have 50% reduced maximum Life; Kelari is invulnerable, other support minions are not. Trades away higher ES / Spirit / resistance options or Silks' defence. Kurgal's Leash can supply Kelari's Unholy Might instead and free the chest slot; do not count two copies of the buff.</td></tr>
+    <tr><td><strong><a href="https://poe2db.tw/us/Silks_of_Veneration" target="_blank" rel="noopener noreferrer">Silks of Veneration</a></strong></td><td><strong>Defensive endgame alternative; level 68, 121 Int.</strong> (150-200)% increased Energy Shield; +(30-50) to Spirit; (30-50)% increased Energy Shield Recharge Rate; (40-50)% increased Mana Regeneration Rate; +(20-30) to Intelligence.<br><strong>Current Energy Shield also grants Elemental Damage reduction.</strong> Depends on current ES, not immunity or a resistance replacement. No flat life for Heavy Buffer; compare with a defensive rare. Current drops do not have the old all-elemental-resistance roll.</td></tr>
+  </tbody></table>
+  <table><caption>Mana Flask <a class="table-source-link" href="https://poe2db.tw/us/Laviangas_Spirits" target="_blank" rel="noopener noreferrer" aria-label="Lavianga's Spirits on PoE2DB (opens in new tab)" title="Lavianga's Spirits on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Lavianga's Spirits</strong></td><td><strong>Late-campaign / mapping comfort; level 49.</strong> This Flask cannot be Used but applies its Effect constantly. (70-80)% reduced Amount Recovered.<br>Prefer the less severe recovery penalty, all else equal. Gives up on-demand mana recovery; compare with actual Command costs after support multipliers. Keep a conventional flask for encounters where it cannot keep up. Availability is not established by its equip level.</td></tr>
+  </tbody></table>
+  <table><caption>Normal Jewels <a class="table-source-link" href="https://poe2db.tw/us/Sapphire#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Sapphire jewel modifiers on PoE2DB (opens in new tab)" title="Sapphire jewel modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Sapphire / Diamond</strong></td><td><strong>Prefix priority:</strong> Minions deal (5-15)% increased Damage.<br><strong>Suffix priorities:</strong> Minions have (10-20)% increased Critical Hit Chance; Minions have (15-25)% increased Critical Damage Bonus.<br>Upgrade rolls over time; attack/cast-speed affixes are not targets for this plan.</td></tr>
+    <tr><td><strong>Optional ES / minion-damage prefix</strong></td><td>(5-10)% increased maximum Energy Shield<br>Minions deal (4-8)% increased Damage<br>[Lightless desecrated prefix; <a href="https://poe2db.tw/us/Preserved_Cranium" target="_blank" rel="noopener noreferrer">Preserved Cranium</a> on a rare jewel.] Optional rather than required; no armour/evasion variant target.</td></tr>
+  </tbody></table>
+  <table><caption>Time-Lost Jewels* <a class="table-source-link" href="https://poe2db.tw/us/Time-Lost_Sapphire#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Time-Lost Sapphire modifiers on PoE2DB (opens in new tab)" title="Time-Lost Sapphire modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Time-Lost Sapphire / Diamond</strong></td><td><strong>Prefix priority:</strong> Small Passive Skills in Radius also grant Minions deal (1-2)% increased Damage.<br><strong>Suffix priorities:</strong> Notable Passive Skills in Radius also grant Minions have (5-10)% increased Critical Hit Chance; Notable Passive Skills in Radius also grant Minions have (6-12)% increased Critical Damage Bonus.<br>Only allocated, eligible passives in radius contribute. Keep the two critical suffixes ahead of passive-effect suffixes.</td></tr>
+    <tr><td><strong>Radius prefix*</strong></td><td><strong>Normal prefix:</strong> Upgrades Radius to Large [Grand; Medium is a lower option].<br><strong>Later crafted prefix:</strong> Upgrades Radius to Very Large [<a href="https://poe2db.tw/us/Ancient_Potent_Liquid_Melancholy" target="_blank" rel="noopener noreferrer">Ancient Potent Liquid Melancholy</a>]. This currency removes a random modifier and adds its guaranteed crafted modifier to a rare Time-Lost jewel. Radius upgrades share a modifier family; do not plan to stack Large and Very Large.<br>This changes coverage, not passive effect. <a href="https://poe2db.tw/us/Disciple_of_Varashta" target="_blank" rel="noopener noreferrer">Baryanic Leylines</a>' 40% increased radius for non-unique Time-Lost jewels is a planned later ascendancy choice, not assumed allocated.</td></tr>
+  </tbody></table>
+  <table><caption>Sceptre Augments <a class="table-source-link" href="https://poe2db.tw/us/Sceptres#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Sceptre augment modifiers on PoE2DB (opens in new tab)" title="Sceptre augment modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong><a href="https://poe2db.tw/us/Rune_of_Renown" target="_blank" rel="noopener noreferrer">Rune of Renown</a></strong></td><td><strong>Early pre-Dominion purchase candidate:</strong> Archon recovery period expires 30% faster [normal caster-weapon augment; Limited to 1]. Requires an Archon setup to benefit.<br><strong>Replace after Dominion:</strong> it removes the recovery period, making this modifier useless. This is recovery after the buff ends, not buff duration or direct Command cooldown recovery. Check availability before budgeting it.</td></tr>
+    <tr><td><strong>Primate Idol</strong></td><td>Allies in your Presence deal 40% increased Damage [normal sceptre augment].</td></tr>
+    <tr><td><strong>Cat Idol</strong></td><td>Allies in your Presence have 14% increased Critical Hit Chance [normal sceptre augment].</td></tr>
+    <tr><td><strong>Wolf Idol</strong></td><td>Allies in your Presence have 20% increased Critical Damage Bonus [normal sceptre augment].</td></tr>
+    <tr><td><strong>Idol of the Pharisee</strong></td><td>Minions deal 60% increased Damage with Command Skills.<br><strong>Downside:</strong> 30% reduced Mana Cost Efficiency of Command Skills [normal sceptre augment; Limited to 1]. Check mana sustain before using it.</td></tr>
+    <tr><td><strong>Xipocado's Soul Core of Dominion</strong></td><td>Minions deal 40% increased Damage with Command Skills [normal sceptre augment; Limited to 1]. Separate from the Dominion notable; competes for the same finite augment sockets as the other options.</td></tr>
+  </tbody></table>
+  <table><caption>Unique Jewel Watch <a class="table-source-link" href="https://poe2db.tw/us/From_Nothing" target="_blank" rel="noopener noreferrer" aria-label="From Nothing on PoE2DB (opens in new tab)" title="From Nothing on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>From Nothing</strong></td><td><strong>Later planned tree package only.</strong> Passives in Radius of the named passive skill can be Allocated without being connected to your tree. Small radius (1000); Limited to 1; corrupted; The King in the Mists drop.<br><strong>Buy the exact named-keystone variant your route needs</strong>, not any copy. Nodes still cost passive points and the jewel needs an allocated socket. The public Conduit example also uses a separate Very Large Time-Lost jewel; budget both sockets before copying that package. Baryanic Leylines does not enlarge this unique. No snapshot-and-remove strategy.</td></tr>
+  </tbody></table>
+  <table><caption>Lineage Support Purchases - Not Equipment <a class="table-source-link" href="https://poe2db.tw/us/Kurgals_Leash" target="_blank" rel="noopener noreferrer" aria-label="Kurgal's Leash support on PoE2DB (opens in new tab)" title="Kurgal's Leash support on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Support</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
+    <tr><td><strong>Kurgal's Leash</strong></td><td><strong>Functional upgrade watch; level 25, Abyss supply required.</strong> Gain Unholy Might for 15 seconds on Commanding Minions from Supported Skills. Minions from Supported Skills gain Unholy Might for 15 seconds when Commanded.<br>Unholy Might grants 30% of all damage as extra Chaos Damage; alternative to Vis Mortis for Kelari, not a second stacking copy. 120% cost multiplier; +5 Int support requirement; Blackblood category; Large Abyssal Troves source.<br><strong>Verify activation:</strong> a <a href="https://www.pathofexile.com/forum/view-thread/3896274/page/1#p26875076" target="_blank" rel="noopener noreferrer">player report</a> says Deception alone failed to activate the player's buff while Brutality did. Not independently reproduced; do not assume guaranteed Deception-only uptime.</td></tr>
+    <tr><td><strong><a href="https://poe2db.tw/us/Uul-Netols_Embrace" target="_blank" rel="noopener noreferrer">Uul-Netol's Embrace</a></strong></td><td><strong>Later endgame / Dominion-transition candidate; level 65.</strong> Supported Skills Gain 40% of Physical Damage as Extra Chaos Damage. Break Armour equal to 20% of Chaos Damage dealt by Supported Skills.<br>Xesht, We That Are One drop; 120% cost multiplier; +5 Str support requirement; Breachlord category. Useful if the Dominion anoint leaves armour break unsolved, not mandatory: Armour Break III or suitable minion gear are alternatives. Actual damage and target armour determine the break; no instant-full-break guarantee. Cannot share a skill with another Breachlord-category support.</td></tr>
+  </tbody></table>
+</div><!-- .spark-early-items -->
+<h3 id="djinn-later-item-notes" class="page-heading">Later Crafting and Research Checklist</h3>
+<p><strong>* Recheck for 1.0 when the new tree and item data are released.</strong> Review Time-Lost radius modifiers, Baryanic Leylines, passive placement and jewel modifier limits before committing currency. Changes to five-mod jewels are unconfirmed here; this plan does not rely on a fifth modifier.</p>
+<div class="craft-grid">
+  <section class="craft-card"><h3>Puppet Master Sceptre Options <a class="table-source-link" href="https://poe2db.tw/us/Puppet_Master" target="_blank" rel="noopener noreferrer" aria-label="Puppet Master mechanics on PoE2DB (opens in new tab)" title="Puppet Master mechanics on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></h3><ol class="craft-steps">
+    <li><strong>Verified prefix:</strong> (30-50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill [<a href="https://poe2db.tw/us/Adaptive_Alloy" target="_blank" rel="noopener noreferrer">Adaptive Alloy</a>].</li>
+    <li><strong>Verified suffix:</strong> +(4-5) maximum stacks of Puppet Master [<a href="https://poe2db.tw/us/The_Runebinders_Alloy" target="_blank" rel="noopener noreferrer">The Runebinder's Alloy</a>]. This is a stack cap, not skill levels; it needs a stack-generation source and competes with levels / critical suffixes.</li>
+    <li>Stacks include 10% increased minion Command damage per stack and last 8 seconds independently. Compare sustained stacks and lost affixes before making this an endgame requirement. Both alloys remove a random modifier; no guaranteed multi-alloy craft is prescribed.</li>
+  </ol></section>
+  <section class="craft-card"><h3>Deferred Ring Cooldown Comparison</h3><ol class="craft-steps">
+    <li>Review <strong>Minions have (21-29)% increased Cooldown Recovery Rate</strong> [Otherworldly suffix] against the resistance suffix it would replace. Optional research, not a required ring target.</li>
+    <li>Later compare no cooldown ring, one ring and two rings. Current proposed baseline: 5-second Command cooldown; 60% saved-tree recovery +32% proposed Undeath-path recovery +30% Bidding II =122% increased recovery. With Dominion's downside canceled by 50% increased Archon effect, the active buff multiplies recovery by three. Recheck the actual build and 1.0 data first; recharge intervals alone do not establish completed casts per second.</li>
+    <li>Amulet cooldown is dropped from this plan. Verify a reliable player hit before crafting its chosen conditional minion-damage prefix instead.</li>
+  </ol></section>
+  <section class="craft-card"><h3>Craft Later, One Target at a Time</h3><ol class="craft-steps">
+    <li>Belt quick notes are in Crafting &gt; Endgame crafting &gt; Belt. Later crafts: optional Cyclonic helmet experiment, +2 focus and Genesis minion rings. Keep a working item while preparing replacements.</li>
+    <li><a href="https://poe2db.tw/us/Desecrated_Modifiers" target="_blank" rel="noopener noreferrer">Ordinary desecration</a> adds one unrevealed modifier and may remove a modifier if the item is full; an item with a Desecrated modifier cannot simply be desecrated again. Otherworldly access is not a guaranteed roll or a promise of compatibility with every Genesis target.</li>
+    <li>Keep the two Time-Lost critical suffixes ahead of the (15-25)% increased Effect of Small / Notable Passive Skills in Radius suffix options. Prefer minion damage and radius for prefixes; plot actual coverage after the 1.0 review.</li>
+    <li>Only normal augment effects are budgeted above. <a href="https://poe2db.tw/us/Bonded_Modifiers" target="_blank" rel="noopener noreferrer">Bonded</a> effects generally require Shaman and are not assumed available to Varashta.</li>
+    <li>Kelari's Brutality is a Command skill, not the Brutality support. Recheck extra-chaos/fire unique alternatives if a future setup uses an actual support that prevents non-physical damage.</li>
+  </ol></section>
+</div>
+</div><!-- #pill-early-sand-djinn -->
+
+</div><!-- #tab-early-crafting -->
+
+<div id="tab-breakdowns" class="tab-panel">
+<h2 class="page-heading">Breakdowns</h2>
+<div id="breakdowns-spark-comet" data-build-panel="spark-comet" hidden>
+<div class="spark-early-items">
 <table>
   <caption>+ to Spell and Projectile Skills Sources (Main-Hand Setup)</caption>
   <thead>
@@ -2659,46 +2820,167 @@
     </tr>
   </tbody>
 </table>
+<table>
+  <caption>Spell Critical Hit Chance Sources</caption>
+  <thead>
+    <tr><th>Source</th><th>Bonus / Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mageblood</strong></td>
+      <td><strong>Legacy of Diamond:</strong> 75% increased Critical Hit Chance.<br>Potential 105% increased Critical Hit Chance if duplicate-mod scaling grants 40% increased effect on that 75% baseline. Conditional planning estimate, not a guaranteed roll.</td>
+    </tr>
+    <tr>
+      <td><strong>Helmet</strong></td>
+      <td>30-34% increased Critical Hit Chance.</td>
+    </tr>
+    <tr>
+      <td><strong>Gloves</strong></td>
+      <td>28-34% increased Critical Hit Chance.</td>
+    </tr>
+    <tr>
+      <td><strong>Wand</strong></td>
+      <td>75-100% increased Critical Hit Chance. Planning range allows for multiple crit-chance runes in a runic wand setup.</td>
+    </tr>
+    <tr>
+      <td><strong>Ring</strong></td>
+      <td>22-25% increased Critical Hit Chance per ring.</td>
+    </tr>
+    <tr>
+      <td><strong>Amulet</strong></td>
+      <td>35-38% increased Critical Hit Chance.</td>
+    </tr>
+    <tr>
+      <td><strong>Regular Jewel</strong></td>
+      <td>5-12% increased Critical Hit Chance per jewel.</td>
+    </tr>
+    <tr>
+      <td><strong>Time-Lost Sapphire Jewel</strong></td>
+      <td>3-7% increased Critical Hit Chance per jewel.</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2"><em>Planning values for increased critical hit chance modifiers, not final spell critical hit probability.</em></td></tr>
+  </tfoot>
+</table>
+<table>
+  <caption>Ward Sources</caption>
+  <thead>
+    <tr><th>Source</th><th>Bonus / Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>The Brass Dome</strong> <em>(Runeforged Champion Cuirass)</em></td>
+      <td>1260-1680 Runic Ward (planning range).</td>
+    </tr>
+    <tr>
+      <td><strong>Gloves</strong></td>
+      <td>215 Runic Ward.</td>
+    </tr>
+    <tr>
+      <td><strong>Boots</strong></td>
+      <td>460 Runic Ward.</td>
+    </tr>
+    <tr>
+      <td><strong>Helmet</strong></td>
+      <td>390 Runic Ward.</td>
+    </tr>
+    <tr>
+      <td><strong>Ring</strong></td>
+      <td>37-49 Runic Ward per ring.</td>
+    </tr>
+    <tr>
+      <td><strong>Amulet</strong></td>
+      <td>6-10% increased maximum Runic Ward. <strong>Prefix</strong>; a percentage increase, not flat Ward.</td>
+    </tr>
+    <tr>
+      <td><strong>Runeseeker's Call</strong> <em>(Runic Fork)</em></td>
+      <td>+300 Runic Ward only if runeforging gives the Ward outcome. Approximately 33% chance in this plan, not guaranteed.</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td><strong>Flat total</strong></td>
+      <td><strong>2362-2794 Runic Ward</strong> without the optional runeforging outcome.</td>
+    </tr>
+    <tr>
+      <td><strong>Conditional flat total</strong></td>
+      <td><strong>2662-3094 Runic Ward</strong> with the +300 Ward runeforging outcome.</td>
+    </tr>
+    <tr><td colspan="2"><em>User-supplied planning values. Totals count one ring and 460 Ward boots; fixed values count at both ends of each range. The amulet's 6-10% increased maximum Runic Ward is separate and is not applied to these flat totals.</em></td></tr>
+  </tfoot>
+</table>
 </div><!-- .spark-early-items -->
 <p><em>Spell and projectile skill-level sources collected so far for the main-hand setup, not an exhaustive list or a combined total. Adonia's Ego is excluded because it is reserved for the offhand setup. Elemental-only skill bonuses are excluded.</em></p>
-</div><!-- #pill-early-spark-comet -->
-
-<div id="pill-early-sand-djinn" data-build-panel="sand-djinn" hidden>
-<h2 class="page-heading">Sand Djinn - GuyThatDies Early Items</h2>
-<p>Use the author's caster opening and minion swap; no unique or Lineage purchase is required. Priorities below are paraphrased from the matching campaign stages.</p>
+</div><!-- #breakdowns-spark-comet -->
+<div id="breakdowns-sand-djinn" data-build-panel="sand-djinn" hidden>
+<h3 class="page-heading">Sand Djinn - Planned Equipment Breakdowns</h3>
+<p>PoE2DB snapshot checked 22 November 2026. Base-roll figures are <strong>top-tier, unscaled modifier ranges</strong>, not current character stats or guaranteed crafting outcomes. The separately labelled minion-level planning ceiling includes user-planned special outcomes. Recheck for 1.0. Critical-chance and damage totals remain unamplified.</p>
+<p><strong>Shared slot model:</strong> one rare sceptre + one rare focus, rare helmet and amulet, two Genesis minion rings and one Genesis minion belt. The sceptre reserves its three suffixes for minion levels, critical chance and critical damage; each ring reserves two suffixes for the critical modifiers, leaving a suffix for resistance. The amulet uses the conditional damage desecration, and the focus uses minion-level desecration. No item is assigned two desecrated modifiers. Unique replacements and the aspirational Otherworldly belt prefix are outside these totals.</p>
 <div class="spark-early-items">
-  <table><caption>Before first ascendancy</caption><thead><tr><th scope="col">Slot</th><th scope="col">Look for</th></tr></thead><tbody>
-    <tr><td>Weapon / focus</td><td>Useful skill levels &gt; damage gained as extra &gt; increased damage &gt; cast speed &gt; critical stats. A strong weapon-granted spell can carry early bosses.</td></tr>
-    <tr><td>Withered Wand</td><td>After the Rust King, buy one for Chaos Bolt if no better +level weapon is available. The level of the weapon-granted skill matters.</td></tr>
-    <tr><td>Weapon swap</td><td>Wolf talisman for Pounce from level 6. Do not keep upgrading Pounce's gem.</td></tr>
-    <tr><td>Boots</td><td>Movement speed first, then resistances / life / armour.</td></tr>
-    <tr><td>Armour / jewellery</td><td>Life and resistances; useful skill levels on the amulet. Source belt base: Rawhide Belt.</td></tr>
-    <tr><td>Prepare the swap</td><td>Check vendors for +1 minion level on sceptre and helmet before ascending. Keep enough gold for the actual tree respec; no fixed 7,000-gold grenade budget is assumed.</td></tr>
-  </tbody></table>
-  <table><caption>After first ascendancy</caption><thead><tr><th scope="col">Slot</th><th scope="col">Look for</th></tr></thead><tbody>
-    <tr><td>Sceptre</td><td>+minion skill levels &gt; nearby-allies increased damage &gt; allies' critical chance / bonus. Do not keep prioritizing your own spell damage.</td></tr>
-    <tr><td>Helmet</td><td>+minion skill levels, then resistances / life / ES.</td></tr>
-    <tr><td>Shield</td><td>Resistances, life and increased block.</td></tr>
-    <tr><td>Body armour</td><td>Spirit in the later campaign, then resistances / life / ES. Use the Spirit to fit different reviving minion types.</td></tr>
-    <tr><td>Boots / gloves / belt</td><td>Movement on boots; resistances, life and ES. Maintain attributes needed by gear and supports.</td></tr>
-    <tr><td>Amulet / rings</td><td>Useful skill levels on amulet, then life / resistances; rings primarily fix defences.</td></tr>
-  </tbody></table>
-</div>
-<div class="craft-grid">
-  <section class="craft-card"><h3>Vendor Checks Before Gambling</h3><ol class="craft-steps">
-    <li>Use the opening regex to compare spell weapons and movement boots while banking minion-level gear.</li>
-    <li>Before the trial swap, confirm a usable sceptre, shield and the relevant attributes. A caster damage roll is not a substitute for +minion levels.</li>
-    <li>The author suggests a level-5 character and Finn gambling as a fallback if minion-level gear is missing. This costs time and gold and is not guaranteed; it is optional, not a mandatory speedrun step.</li>
-  </ol></section>
-  <section class="craft-card"><h3>Campaign Currency - Local Budget Guidance</h3><ol class="craft-steps">
-    <li>Keep the working item until its replacement is ready. Transmute / Augment a promising base only when the possible improvement is worth the currency.</li>
-    <li>Regal a good magic item selectively; do not exhaust currency chasing perfect rolls before the build transition.</li>
-    <li>Prioritize movement boots, missing resistances and minion levels over speculative endgame crafts. The source does not prescribe a deterministic campaign craft.</li>
-  </ol></section>
-</div>
-</div><!-- #pill-early-sand-djinn -->
-
-</div><!-- #tab-early-crafting -->
+  <table id="djinn-level-breakdown">
+    <caption>+ to All Minion Skills <a class="table-source-link" href="https://poe2db.tw/us/Sceptres#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Minion-level sceptre modifiers on PoE2DB (opens in new tab)" title="Minion-level sceptre modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+    <thead><tr><th scope="col">Source</th><th scope="col">Equipment Bonus / Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sceptre</strong></td><td><strong>+4-5</strong> to Level of all Minion Skills. <strong>+4 base roll</strong> [normal suffix; item level 78]; <strong>+5 user-planned special amplified ceiling</strong>, not a normal affix roll. Verify the amplification method before crafting. One sceptre only.</td></tr>
+      <tr><td><strong><a href="https://poe2db.tw/us/Helmets_int#ModifiersCalc" target="_blank" rel="noopener noreferrer">Helmet</a></strong></td><td><strong>+2</strong> to Level of all Minion Skills [normal suffix; item level 41].</td></tr>
+      <tr><td><strong><a href="https://poe2db.tw/us/Amulets#ModifiersCalc" target="_blank" rel="noopener noreferrer">Amulet</a></strong></td><td><strong>+3-6</strong> to Level of all Minion Skills. <strong>Planned route:</strong> +3 base roll; 20% minion-catalyst quality +20% from Essence +up to 10% from temple currency, then a successful Sanctify/corruption outcome for the <strong>+6 target</strong>.</td></tr>
+      <tr><td><strong><a href="https://poe2db.tw/us/Foci#ModifiersCalc" target="_blank" rel="noopener noreferrer">Focus</a></strong></td><td><strong>+1-2</strong> to Level of all Minion Skills [desecrated suffix; of Amanamu]. Special-source addition; target +2 later.</td></tr>
+      <tr><td><strong><a href="https://poe2db.tw/us/Belts#ModifiersCalc" target="_blank" rel="noopener noreferrer">Genesis belt</a></strong></td><td><strong>+2</strong> to Level of all Minion Skills [Genesis minion-pool suffix; item level 64]. Requires the special birth pool, not a normal belt roll.</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td><strong>Ordinary-affix baseline</strong></td><td><strong>+9</strong> = sceptre 4 + helmet 2 + amulet 3. Top tiers, not an early-league guarantee.</td></tr>
+      <tr><td><strong>With desecrated focus (base rolls)</strong></td><td><strong>+10-11</strong> = 9 + focus 1-2, before special sceptre / amulet amplification.</td></tr>
+      <tr><td><strong>With Genesis belt too (base rolls)</strong></td><td><strong>+12-13</strong> = 9 + focus 1-2 + belt 2. <strong>+13 unamplified planned endgame baseline</strong> with a +2 focus; not an absolute all-method ceiling or final skill level.</td></tr>
+      <tr><td><strong>Expanded special-target range</strong></td><td><strong>+12-17</strong> = sceptre 4-5 + helmet 2 + amulet 3-6 + focus 1-2 + belt 2. <strong>+17 is a user-planned special-outcome target</strong>, not guaranteed. Check compatibility with the other planned affixes, including the amulet's conditional minion damage; critical-chance and damage totals are unchanged.</td></tr>
+      <tr><td colspan="2">Not added separately: helmet minion-level and amulet all-skill corruption outcomes (+1 ordinary corrupted outcomes; +2 Orb of Sacrifice pool outcomes), alternative uniques, and the amulet's +1 all-Skills desecrated option. No extra corruption levels are stacked onto the special-target range above. No corrupted-gem levels are added. The base-roll model retains the chosen conditional minion-damage amulet desecration.</td></tr>
+    </tfoot>
+  </table>
+  <table id="djinn-crit-breakdown">
+    <caption>Increased Minion Critical Hit Chance <a class="table-source-link" href="https://poe2db.tw/us/Rings#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Minion critical ring modifiers on PoE2DB (opens in new tab)" title="Minion critical ring modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+    <thead><tr><th scope="col">Source</th><th scope="col">Increased Chance / Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sceptre</strong></td><td>Allies in your Presence have <strong>(35-38)%</strong> increased Critical Hit Chance [normal suffix; item level 76]. Kelari must be in your Presence.</td></tr>
+      <tr><td><strong>Genesis ring 1</strong></td><td>Minions have <strong>(45-52)%</strong> increased Critical Hit Chance [Genesis minion-pool suffix; item level 81].</td></tr>
+      <tr><td><strong>Genesis ring 2</strong></td><td>Another <strong>(45-52)%</strong> increased Critical Hit Chance from a second ring with the same eligible modifier.</td></tr>
+      <tr><td><strong>Optional Cat Idol</strong></td><td>Allies in your Presence have <strong>14%</strong> increased Critical Hit Chance [normal sceptre augment]. The example budgets one socket for this choice, not a damage augment in that same socket.</td></tr>
+      <tr><td><strong><a href="https://poe2db.tw/us/Sapphire#ModifiersCalc" target="_blank" rel="noopener noreferrer">Normal Sapphire / Diamond</a></strong></td><td><strong>(10-20)% per jewel</strong> [minion critical-chance suffix]. Not included in the equipment subtotal; add only the jewels actually allocated.</td></tr>
+      <tr><td><strong><a href="https://poe2db.tw/us/Time-Lost_Sapphire#ModifiersCalc" target="_blank" rel="noopener noreferrer">Time-Lost Sapphire / Diamond</a></strong></td><td><strong>(5-10)% per allocated notable in that jewel's radius</strong> [suffix granting minion critical chance]. Count coverage for each actual jewel; no invented socket or covered-node count and no passive-effect multiplier assumed.</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td><strong>Ordinary sceptre only</strong></td><td><strong>35-38% increased</strong>, before Genesis rings.</td></tr>
+      <tr><td><strong>With two Genesis rings</strong></td><td><strong>125-142% increased</strong> = sceptre 35-38 + ring 45-52 + ring 45-52.</td></tr>
+      <tr><td><strong>With one Cat Idol too</strong></td><td><strong>139-156% increased</strong>. This is an optional one-socket scenario; jewel bonuses remain separate.</td></tr>
+      <tr><td colspan="2"><strong>Not final critical probability.</strong> These are additive increased-chance modifiers. Base critical chance, Critical Weakness, other tree effects and chance limits require a separate calculation. Critical Damage Bonus is a different stat. Fixation of Yix would replace the +3-level amulet; it is not added to this shared model.</td></tr>
+    </tfoot>
+  </table>
+  <table id="djinn-damage-breakdown">
+    <caption>Increased Minion Damage <a class="table-source-link" href="https://poe2db.tw/us/Sceptres#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Minion damage sceptre modifiers on PoE2DB (opens in new tab)" title="Minion damage sceptre modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+    <thead><tr><th scope="col">Source</th><th scope="col">Increased Damage / Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sceptre</strong></td><td>Allies in your Presence deal <strong>(105-119)%</strong> increased Damage [normal prefix; item level 82]. Requires Kelari in Presence.</td></tr>
+      <tr><td><strong>Two Genesis rings</strong></td><td>Minions deal <strong>(28-31)% per ring</strong> increased Damage [Genesis minion-pool prefix; item level 82]. Two rings contribute <strong>56-62%</strong>.</td></tr>
+      <tr><td><strong>Genesis belt</strong></td><td>Minions deal <strong>(53-61)%</strong> increased Damage <strong>with Command Skills</strong> [Genesis minion-pool prefix; item level 81]. Not general minion damage.</td></tr>
+      <tr><td><strong>Amulet: player-hit condition</strong></td><td>Minions deal <strong>(15-25)%</strong> increased Damage <strong>if you've Hit Recently</strong> [Amanamu's desecrated prefix]. Add only while a player hit satisfies the condition; minion hits or issuing Commands alone do not establish it.</td></tr>
+      <tr><td><strong>Optional one-socket damage choice</strong></td><td><strong>Primate Idol:</strong> allies in Presence deal 40% increased Damage.<br><strong>Or Xipocado's Soul Core of Dominion:</strong> minions deal 40% increased Damage with Command Skills [Limited to 1].<br><strong>Or Idol of the Pharisee:</strong> minions deal 60% increased Damage with Command Skills, with 30% reduced Mana Cost Efficiency of Command Skills [Limited to 1].<br>Choose one for this socket example, instead of Cat Idol. Extra sockets are not assumed.</td></tr>
+      <tr><td><strong>Normal jewels: separate</strong></td><td><strong>(5-15)% per jewel</strong> minion damage prefix. The optional ES / minion-damage desecrated prefix contributes <strong>(4-8)%</strong> separately if actually present; no assumed extra affix or jewel count is included.</td></tr>
+      <tr><td><strong>Time-Lost jewels: separate</strong></td><td><strong>(1-2)% per allocated small passive in that jewel's radius</strong> [prefix granting minion damage]. Count actual coverage; the radius prefix itself does not add damage without eligible allocated nodes.</td></tr>
+      <tr><td><strong>Aspirational belt prefix: excluded</strong></td><td><strong>(7-12)%</strong> increased Minion Damage <strong>per different Command Skill used in the past 15 seconds</strong> [Otherworldly prefix]. Using both distinct Kelari Commands would mean 14-24% while that condition holds, not a bonus for every repeat. Not in totals until acquisition / compatibility with the Genesis belt is established.</td></tr>
+      <tr><td><strong>Puppet Master: excluded</strong></td><td><strong>10% increased minion Command damage per active stack.</strong> Requires stack generation and uptime; no fixed stack count is assumed. A maximum-stack suffix would compete with the sceptre suffixes in this model. See the later checklist in Early Items.</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td><strong>Ordinary sceptre only</strong></td><td><strong>105-119% increased</strong>, while in Presence.</td></tr>
+      <tr><td><strong>With two Genesis rings</strong></td><td><strong>161-181% increased general minion damage</strong> = 105-119 + 56-62, while in Presence.</td></tr>
+      <tr><td><strong>Command total with belt</strong></td><td><strong>214-242% increased Command damage</strong> = 161-181 general + 53-61 Command-only.</td></tr>
+      <tr><td><strong>Also meeting amulet condition</strong></td><td><strong>229-267% increased Command damage</strong>, while in Presence and after your own recent hit. Without that hit, use 214-242%.</td></tr>
+      <tr><td><strong>Optional damage-augment scenario</strong></td><td>With the same amulet condition: <strong>269-307%</strong> increased Command damage with one Primate Idol or Xipocado's Soul Core; <strong>289-327%</strong> with one Idol of the Pharisee instead. These alternatives retain the <strong>125-142%</strong> equipment critical-chance subtotal, not the Cat Idol subtotal.</td></tr>
+      <tr><td colspan="2"><strong>Not a more-damage multiplier or DPS total.</strong> Do not add Archon's more minion damage, Bidding / Muster multipliers, Unholy Might or extra chaos/fire from uniques to these increased-damage percentages. Vis Mortis, Evergrasping Ring, Sacred Flame and Carrion Call are separate item choices; their benefits and displaced affixes must be compared separately.</td></tr>
+    </tfoot>
+  </table>
+</div><!-- .spark-early-items -->
+<p><strong>Planning limits:</strong> Genesis ring and belt pools require their respective unlocks; normal affix slots still matter. Totals show a compatible slot allocation, not a deterministic crafting recipe, market availability or a universal maximum. Jewel contributions remain per jewel / covered node until the tree and sockets are chosen. No speed-modifier or belt Archon target has been added.</p>
+</div><!-- #breakdowns-sand-djinn -->
+</div><!-- #tab-breakdowns -->
 
 <div id="tab-crafting" class="tab-panel">
 <h2 class="page-heading">Crafting</h2>
@@ -2731,6 +3013,578 @@
       <p><strong>Build checks:</strong> Lightning Spell Skills levels help Spark, not Comet. Normally only one crafted modifier is allowed, with a separate limit of one desecrated modifier; dual-crafted routes require Astrid's Creativity. Keep that rune installed. Removed recombinator methods and unverified rune-swap finishes are excluded.</p>
       <p>Mechanics: <a href="https://www.pathofexile.com/forum/view-thread/3932540">0.5.0 changes</a>, <a href="https://poe2db.tw/us/Crafted_Modifiers">crafted modifiers</a>, <a href="https://poe2db.tw/us/Omen_of_Light">Omen of Light</a>, <a href="https://poe2db.tw/us/Staves#ModifiersCalc">staff modifiers</a>, <a href="https://poe2db.tw/us/Wands#ModifiersCalc">wand modifiers</a>. Recipes are paraphrased and include budget-dependent retry advice.</p>
     </div>
+    <section id="sand-djinn-fractured-belt" class="crafting-recipe" data-craft-build="sand-djinn" data-craft-stage="endgame" data-craft-category="belt" aria-labelledby="sand-djinn-fractured-belt-heading" hidden>
+      <h4 id="sand-djinn-fractured-belt-heading" class="page-heading">Belt - Fractured +2 Minion Skills <a class="table-source-link" href="https://www.poe2wiki.net/wiki/Alloy" target="_blank" rel="noopener noreferrer" aria-label="Alloy crafting mechanics (opens in new tab)" title="Alloy crafting mechanics (opens in new tab)"><span aria-hidden="true">↗</span></a></h4>
+      <p><strong>Prefixes:</strong> Life / 20-30% increased Explicit Resistance Modifier magnitudes / 7-12% increased Minion Damage per different Command Skill used in the past 15 seconds.<br><strong>Suffixes:</strong> fractured +2 all Minion Skills / resistance / resistance.</p>
+      <ol class="craft-steps">
+        <li>Buy 2-3 rare Genesis +2 Minion Skill belts (ilvl 64+; prefer 82 for top elemental resistances). <a href="https://poe2db.tw/us/Fracturing_Orb" target="_blank" rel="noopener noreferrer">Fracturing Orb</a> with at least 4 mods; continue when +2 fractures.</li>
+        <li>Keep good rolls; otherwise annul down to fractured +2 and one ordinary mod.</li>
+        <li>Chaos spam the ordinary mod into a good resistance suffix. Stop at +2 + resistance.</li>
+        <li><a href="https://poe2db.tw/us/Omen_of_Greater_Exaltation" target="_blank" rel="noopener noreferrer">Omen of Greater Exaltation</a> + Greater / Perfect Exalted Orb (Perfect if affordable), untargeted: aim for life prefix + second resistance suffix (annul/rebuild on miss).</li>
+        <li>Regular Exalted Orb: add one disposable prefix; suffixes are full.</li>
+        <li><a href="https://poe2db.tw/us/Omen_of_Sinistral_Crystallisation" target="_blank" rel="noopener noreferrer">Omen of Sinistral Crystallisation</a> + <a href="https://poe2db.tw/us/Sovereign_Alloy" target="_blank" rel="noopener noreferrer">Sovereign Alloy</a>: remove disposable prefix, keep life, add 20-30% increased Explicit Resistance Modifier magnitudes (50/50 prefix removal).</li>
+        <li><a href="https://poe2db.tw/us/Altered_Collarbone" target="_blank" rel="noopener noreferrer">Altered Collarbone</a>; reveal Instructor's at the Well of Souls for 7-12% minion damage per different Command used in the past 15 seconds. Optional <a href="https://poe2db.tw/us/Omen_of_Abyssal_Echoes" target="_blank" rel="noopener noreferrer">Omen of Abyssal Echoes</a> reroll. Unwanted desecrated mod: <a href="https://poe2db.tw/us/Omen_of_Light" target="_blank" rel="noopener noreferrer">Omen of Light</a> + Annul, retry Collarbone.</li>
+      </ol>
+    </section>
+    <section id="sand-djinn-dual-genesis-belt" class="crafting-recipe" data-craft-build="sand-djinn" data-craft-stage="endgame" data-craft-category="belt" aria-labelledby="sand-djinn-dual-genesis-belt-heading" hidden>
+      <h4 id="sand-djinn-dual-genesis-belt-heading" class="page-heading">Belt - Dual Genesis <a class="table-source-link" href="https://www.poe2wiki.net/wiki/Alloy" target="_blank" rel="noopener noreferrer" aria-label="Alloy crafting mechanics (opens in new tab)" title="Alloy crafting mechanics (opens in new tab)"><span aria-hidden="true">↗</span></a></h4>
+      <p><strong>Endgame / future-CI option:</strong> life not required; stop at good-enough resistances.<br><strong>Prefixes:</strong> Custodian's 53-61% increased minion Command damage / Sovereign's 20-30% increased Explicit Resistance Modifier magnitudes (or ordinary prefix) / Instructor's 7-12% increased minion damage per different Command Skill used in the past 15 seconds.<br><strong>Suffixes:</strong> fractured +2 all Minion Skills / resistance / resistance.</p>
+      <ol class="craft-steps">
+        <li>Buy an ilvl 82+ dual-Genesis belt without other crafted/Desecrated mods: Custodian's prefix (mod level 81) + +2 Minion Skills suffix. <a href="https://poe2db.tw/us/Fracturing_Orb" target="_blank" rel="noopener noreferrer">Fracturing Orb</a> with 4+ mods; continue on fractured +2. Keep Custodian's.</li>
+        <li>Prepare Custodian's as the sole prefix; if skipping Sovereign, an already-clean pair with one chosen ordinary prefix of mod level 65+ can stay. Otherwise, junk prefixes below 81: <a href="https://poe2db.tw/us/Omen_of_Whittling" target="_blank" rel="noopener noreferrer">Whittling</a> + <a href="https://poe2db.tw/us/Omen_of_Sinistral_Erasure" target="_blank" rel="noopener noreferrer">Sinistral Erasure</a> + Chaos with an open suffix, until only Custodian's remains. Open suffix space using <a href="https://poe2db.tw/us/Omen_of_Dextral_Annulment" target="_blank" rel="noopener noreferrer">Dextral Annulment</a> + Annul (keeper suffixes also compete). No tied/higher special-prefix cleanup.</li>
+        <li>If a suffix is needed: Perfect Exalted Orb + <a href="https://poe2db.tw/us/Omen_of_Dextral_Exaltation" target="_blank" rel="noopener noreferrer">Dextral Exaltation</a>. Keep useful resistance; mark unwanted suffixes expendable.</li>
+        <li><strong>Sovereign only if resistance amplification is needed:</strong> with an open prefix, use <a href="https://poe2db.tw/us/Omen_of_Dextral_Crystallisation" target="_blank" rel="noopener noreferrer">Dextral Crystallisation</a> + <a href="https://poe2db.tw/us/Sovereign_Alloy" target="_blank" rel="noopener noreferrer">Sovereign Alloy</a> to sacrifice a suffix, preserving Custodian's. Only a keeper suffix present? Seed another via step 3 first; either ordinary suffix may go. <strong>Skip Sovereign?</strong> Retain/add one useful ordinary prefix of mod level 65+ instead (armour/life as appropriate).</li>
+        <li><a href="https://poe2db.tw/us/Preserved_Collarbone" target="_blank" rel="noopener noreferrer">Preserved Collarbone</a> + <a href="https://poe2db.tw/us/Omen_of_Sinistral_Necromancy" target="_blank" rel="noopener noreferrer">Sinistral Necromancy</a>: reveal any temporary prefix of mod level 65+ in the last prefix slot. Lower reveal? Light + Annul, repeat step 5. All three prefixes must now be full; no need to chase armour 80.</li>
+        <li><strong>First resistance (three prefixes full):</strong> two acceptable resistances? Step 10. Keeper + junk? Step 8. Keeper only? Step 7. No ordinary suffix? Seed with Greater / Perfect Exalted Orb. Two junk suffixes? Dextral Annulment + Annul down to one. Cycle the sole unwanted suffix: Dextral Annulment + Annul, then Greater / Perfect Exalted Orb; good resistance goes to step 7. No Dextral Exaltation needed.</li>
+        <li><strong>Second resistance:</strong> Greater / Perfect Exalted Orb into the remaining suffix. Acceptable? Go to step 10. Miss? Choose step 8 or the cheaper-upfront gamble in step 9.</li>
+        <li><strong>Protected retry - check actual mod levels, not ilvl:</strong> Whittling + Greater Chaos only when junk is strictly below <em>every</em> valuable removable mod (normally below 65 <em>and</em> below the keeper). Otherwise, junk 65+ strictly below keeper: Whittling + <a href="https://poe2db.tw/us/Omen_of_Dextral_Erasure" target="_blank" rel="noopener noreferrer">Dextral Erasure</a> + Greater Chaos. Tied or lower keeper? Step 9. Recheck after each roll; acceptable goes to step 10. Perfect Chaos only if its price justifies it; Perfect does not guarantee T1.</li>
+        <li><strong>Keeper-risk retry:</strong> Dextral Annulment + Annul (50/50 between the two ordinary suffixes). Junk removed? Return to step 7. Keeper removed? Return to step 6 and rebuild it.</li>
+        <li><a href="https://poe2db.tw/us/Omen_of_Light" target="_blank" rel="noopener noreferrer">Omen of Light</a> + Annul removes the current temporary/unwanted Desecrated prefix. <a href="https://poe2db.tw/us/Altered_Collarbone" target="_blank" rel="noopener noreferrer">Altered Collarbone</a>; reveal Instructor's at the Well of Souls. Optional <a href="https://poe2db.tw/us/Omen_of_Abyssal_Echoes" target="_blank" rel="noopener noreferrer">Abyssal Echoes</a> reroll; miss returns to step 10. Only one Desecrated mod at a time. <strong>Finished: stop all Whittling.</strong></li>
+      </ol>
+    </section>
+    <aside id="sand-djinn-belt-offering-note" class="crafting-recipe" data-craft-build="sand-djinn" data-craft-stage="endgame" data-craft-category="belt" aria-label="Optional future belt modifier" hidden>
+      <p><strong>Optional later:</strong> <a href="https://poe2db.tw/us/Belts" target="_blank" rel="noopener noreferrer">Otherworldly of Unending suffix</a> — 35-50% chance to gain Archon of Undeath when you create an Offering, via <a href="https://poe2db.tw/us/Altered_Collarbone" target="_blank" rel="noopener noreferrer">Altered Collarbone</a>. Requires adding an Offering; none is currently used. It takes one resistance suffix and the sole Desecrated slot instead of Instructor's damage prefix. <strong>Not an Alloy:</strong> Sovereign, when used, already fills the separate crafted slot.</p>
+    </aside>
+    <section id="sand-djinn-ring-tree" class="crafting-recipe" data-craft-build="sand-djinn" data-craft-stage="endgame" data-craft-category="rings" aria-labelledby="sand-djinn-ring-tree-heading" hidden>
+      <h4 id="sand-djinn-ring-tree-heading" class="page-heading">Rings - Triple Genesis Flow <a class="table-source-link" href="https://poe2db.tw/us/Rings" target="_blank" rel="noopener noreferrer" aria-label="Ring modifiers on PoE2DB (opens in new tab)" title="Ring modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></h4>
+      <div class="ring-zoom" role="group" aria-label="Diagram zoom">
+        <button type="button" data-ring-zoom="out" aria-label="Zoom diagram out">−</button>
+        <output aria-label="Diagram zoom level">100%</output>
+        <button type="button" data-ring-zoom="in" aria-label="Zoom diagram in">+</button>
+        <button type="button" data-ring-zoom="fit">Fit width</button>
+        <button type="button" data-ring-zoom="reset">100%</button>
+      </div>
+      <div class="ring-viewport" role="region" aria-label="Ring crafting flow; scroll horizontally and vertically to follow arrows" tabindex="0">
+        <svg class="ring-diagram" viewBox="0 0 1040 2340" role="group" aria-labelledby="ring-flow-title ring-flow-description">
+          <title id="ring-flow-title">Triple Genesis ring crafting</title>
+          <desc id="ring-flow-description">Fracture damage, branch into 20% or 40% quality, rejoin at prefixes, then finish Puppet Master. Failed bases return to purchase; failed reveals loop back to the Collarbone.</desc>
+          <defs>
+            <marker id="ring-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9bb9ae"/></marker>
+            <marker id="ring-flow-retry-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e0b978"/></marker>
+          </defs>
+          <g aria-hidden="true">
+            <path class="rf-edge" d="M520 194V239"/>
+            <path class="rf-edge" d="M520 354V390"/>
+            <path class="rf-edge" d="M375 445H210V565"/>
+            <path class="rf-edge" d="M665 445H785V565"/>
+            <path class="rf-edge rf-retry" d="M50 640H20V109H255"/>
+            <path class="rf-edge rf-retry" d="M200 1510H20V640"/>
+            <path class="rf-edge" d="M210 715V840"/>
+            <path class="rf-edge" d="M600 650H455V894H370"/>
+            <path class="rf-edge" d="M785 720V820"/>
+            <path class="rf-join" d="M785 990V1040M537 1040H860"/>
+            <path class="rf-edge" d="M537 1040V1100"/>
+            <path class="rf-edge" d="M860 1040V1080"/>
+            <path class="rf-edge rf-retry" d="M1000 1220H1025V1105H1000"/>
+            <path class="rf-join" d="M210 948V1350H860V1300M537 1215V1350"/>
+            <circle cx="540" cy="1350" r="4" fill="#9bb9ae"/>
+            <path class="rf-edge" d="M540 1350V1400"/>
+            <path class="rf-edge" d="M540 1620V1690"/>
+            <path class="rf-edge" d="M540 1782V1850"/>
+            <path class="rf-edge" d="M540 2005V2050"/>
+            <path class="rf-edge" d="M675 2100H800"/>
+            <path class="rf-edge rf-retry" d="M905 2045V1927H795"/>
+            <path class="rf-edge" d="M540 2150V2230"/>
+          </g>
+          <g class="rf-label">
+            <text x="222" y="522">Other / skip</text><text x="799" y="522">Damage P</text>
+            <text x="28" y="625">No</text><text x="224" y="788">Yes</text>
+            <text x="443" y="791" text-anchor="end">Keepers / 20%</text><text x="797" y="777">40%</text>
+            <text x="675" y="1025" text-anchor="middle">Choose cheaper safe route</text>
+            <text x="552" y="1382">20% / retained 40%</text>
+            <text x="28" y="1495">Reject rolls</text>
+            <text x="721" y="2087">Miss</text><text x="918" y="1997">Retry</text><text x="554" y="2195">Hit</text>
+          </g>
+          <g id="ring-flow-base" class="rf-node">
+            <rect x="255" y="24" width="530" height="170" rx="14"/>
+            <foreignObject x="255" y="24" width="530" height="170"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><strong>Buy ilvl 82+ triple-Genesis ring</strong></p>
+              <p>28-31% increased minion damage <strong>P</strong><br/>45-52% increased minion critical chance <strong>S</strong><br/>31-35% increased minion Critical Damage Bonus <strong>S</strong></p>
+              <p class="rf-guard">Base rolls. Third suffix open; no crafted/Desecrated mod.</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-fracture" class="rf-node">
+            <rect x="305" y="239" width="430" height="115" rx="12"/>
+            <foreignObject x="305" y="239" width="430" height="115"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><a href="https://poe2db.tw/us/Fracturing_Orb" target="_blank" rel="noopener noreferrer">Fracturing Orb</a> (damage P; 4+ mods)</p>
+              <p class="rf-guard">3 mods? Sinistral Exaltation + Exalted (+P).</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-fracture-result">
+            <path class="rf-decision" d="M520 390L665 445L520 500L375 445Z"/>
+            <foreignObject x="425" y="419" width="190" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy"><strong>Damage P fractured?</strong></div></foreignObject>
+          </g>
+          <g id="ring-flow-fallback" class="rf-node rf-alternative">
+            <rect x="50" y="565" width="320" height="150" rx="12"/>
+            <foreignObject x="50" y="565" width="320" height="150"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><strong>3 Genesis intact + final S open?</strong></p>
+              <p class="rf-guard">Unwanted fracture acceptable?<br/>It stays. Additions only;<br/>no protected damage-P swaps.</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-prep" class="rf-node">
+            <rect x="600" y="565" width="370" height="155" rx="12"/>
+            <foreignObject x="600" y="565" width="370" height="155"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><strong>Fractured damage + sole junk P</strong></p>
+              <p class="rf-guard">No ordinary P? Sinistral Exaltation + Exalted (seed P).<br/>2 junk P? Sinistral Annulment + Annul (to one).<br/>Keep good P → 20%.</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-quality20" class="rf-node rf-alternative">
+            <rect x="50" y="840" width="320" height="108" rx="12"/>
+            <foreignObject x="50" y="840" width="320" height="108"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><a href="https://poe2db.tw/us/Necrotic_Catalyst" target="_blank" rel="noopener noreferrer">Necrotic Catalyst</a> (20%)</p>
+              <p class="rf-guard">Keep Genesis + good prefixes.</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-quality40" class="rf-node">
+            <rect x="600" y="820" width="370" height="170" rx="12"/>
+            <foreignObject x="600" y="820" width="370" height="170"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><a href="https://poe2db.tw/us/Omen_of_Sinistral_Crystallisation" target="_blank" rel="noopener noreferrer">Sinistral Crystallisation</a> + <a href="https://www.poe2wiki.net/wiki/Essence_of_the_Breach" target="_blank" rel="noopener noreferrer">Essence of the Breach</a> (+20% cap P)<br/>Necrotic Catalyst (40%)</p>
+              <p class="rf-guard">2P / 2S: fractured damage + sole junk P.<br/>Crafted slot free; ordinary 20% base cap.</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-annul" class="rf-node">
+            <rect x="405" y="1100" width="265" height="115" rx="12"/>
+            <foreignObject x="405" y="1100" width="265" height="115"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><a href="https://poe2db.tw/us/Omen_of_Sinistral_Annulment" target="_blank" rel="noopener noreferrer">Sinistral Annulment</a> + Annul</p>
+              <p class="rf-guard">(sole cap P out; opens P)</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-temp" class="rf-node">
+            <rect x="720" y="1080" width="280" height="220" rx="12"/>
+            <foreignObject x="720" y="1080" width="280" height="220"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><a href="https://poe2db.tw/us/Omen_of_Dextral_Necromancy" target="_blank" rel="noopener noreferrer">Dextral Necromancy</a> + <a href="https://poe2db.tw/us/Preserved_Collarbone" target="_blank" rel="noopener noreferrer">Preserved Collarbone</a><br/>(temporary Desecrated S &gt; level 1)</p>
+              <p><a href="https://poe2db.tw/us/Omen_of_Whittling" target="_blank" rel="noopener noreferrer">Whittling</a> + Greater Chaos ×1<br/>(cap P → ordinary P; 3S full)</p>
+              <p class="rf-guard">Temp level 1? Light + Annul ↺<br/>Breach must be uniquely lowest.</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-prefixes" class="rf-node">
+            <rect x="200" y="1400" width="680" height="220" rx="12"/>
+            <foreignObject x="200" y="1400" width="680" height="220"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><strong>Greater / Perfect Exalted (+P)</strong><br/><a href="https://poe2db.tw/us/Omen_of_Sinistral_Exaltation" target="_blank" rel="noopener noreferrer">Sinistral Exaltation</a> if S open; none if S full.</p>
+              <p>Optional: Sinistral Crystallisation + <a href="https://poe2db.tw/us/Runic_Alloy" target="_blank" rel="noopener noreferrer">Runic Alloy</a> (37-49 Ward)<br/>/ <a href="https://poe2db.tw/us/Perfect_Essence_of_the_Mind" target="_blank" rel="noopener noreferrer">Perfect Essence of the Mind</a> (4-6% maximum Mana)</p>
+              <p class="rf-guard">Swap only: damage P fractured + sole junk P; Breach gone, crafted slot free.<br/>One crafted mod; keep good-enough rolls / replace base.</p>
+              <p><strong>16-19% rarity &gt; 100-119 life (non-CI) &gt; Runic Ward &gt; 165-179 mana</strong></p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-clear" class="rf-node">
+            <rect x="315" y="1690" width="450" height="92" rx="12"/>
+            <foreignObject x="315" y="1690" width="450" height="92"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><a href="https://poe2db.tw/us/Omen_of_Light" target="_blank" rel="noopener noreferrer">Light</a> + Annul (temporary Desecrated S out)</p>
+              <p class="rf-guard">Only if present; otherwise skip.</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-puppet" class="rf-node">
+            <rect x="285" y="1850" width="510" height="155" rx="12"/>
+            <foreignObject x="285" y="1850" width="510" height="155"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><a href="https://poe2db.tw/us/Altered_Collarbone" target="_blank" rel="noopener noreferrer">Altered Collarbone</a> (Otherworldly Puppet Master S)<br/>40-50% Surpassing chance: stack per Command</p>
+              <p class="rf-guard">Dextral Necromancy if P not full; sole Desecrated slot.<br/><a href="https://poe2db.tw/us/Omen_of_Abyssal_Echoes" target="_blank" rel="noopener noreferrer">Abyssal Echoes</a> (optional reveal reroll).</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-puppet-result">
+            <path class="rf-decision" d="M540 2050L675 2100L540 2150L405 2100Z"/>
+            <foreignObject x="470" y="2075" width="140" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy"><strong>Puppet?</strong></div></foreignObject>
+          </g>
+          <g id="ring-flow-retry" class="rf-node rf-alternative">
+            <rect x="800" y="2045" width="210" height="120" rx="12"/>
+            <foreignObject x="800" y="2045" width="210" height="120"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p>Light + Annul</p><p class="rf-guard">(failed Desecrated S only)</p>
+            </div></foreignObject>
+          </g>
+          <g id="ring-flow-done" class="rf-node rf-done">
+            <rect x="355" y="2230" width="370" height="78" rx="30"/>
+            <foreignObject x="355" y="2230" width="370" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="rf-copy">
+              <p><strong>Done — no Whittling</strong></p><p class="rf-guard">No Flesh / Catalysing after Necrotic.</p>
+            </div></foreignObject>
+          </g>
+        </svg>
+      </div>
+      <script>
+        {
+          const ringTree = document.getElementById('sand-djinn-ring-tree');
+          const viewport = ringTree.querySelector('.ring-viewport');
+          const diagram = ringTree.querySelector('.ring-diagram');
+          const output = ringTree.querySelector('output');
+          let zoom = 1;
+          let initialized = false;
+          const setZoom = (value) => {
+            const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / diagram.getBoundingClientRect().width;
+            const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / diagram.getBoundingClientRect().height;
+            zoom = Math.max(Math.min(0.2, viewport.clientWidth / 1040), Math.min(2, value));
+            diagram.style.width = `${1040 * zoom}px`;
+            output.value = `${Math.round(zoom * 100)}%`;
+            viewport.scrollLeft = centerX * diagram.getBoundingClientRect().width - viewport.clientWidth / 2;
+            viewport.scrollTop = centerY * diagram.getBoundingClientRect().height - viewport.clientHeight / 2;
+          };
+          ringTree.querySelectorAll('[data-ring-zoom]').forEach(button => {
+            button.addEventListener('click', () => {
+              const action = button.dataset.ringZoom;
+              setZoom(action === 'fit' ? viewport.clientWidth / 1040 : action === 'reset' ? 1 : zoom + (action === 'in' ? 0.1 : -0.1));
+            });
+          });
+          new ResizeObserver(() => {
+            if (!initialized && viewport.clientWidth > 0) {
+              initialized = true;
+              viewport.scrollLeft = (diagram.getBoundingClientRect().width - viewport.clientWidth) / 2;
+            }
+          }).observe(viewport);
+        }
+      </script>
+    </section>
+    <table id="recommended-helmet-bases" class="crafting-recipe crafting-bases" data-craft-build="spark-comet" data-craft-stage="endgame" data-craft-category="helmet" hidden>
+      <caption class="page-heading">Recommended Helmet Bases <a class="table-source-link" href="https://poe2db.tw/us/Helmets#HelmetsItem" target="_blank" rel="noopener noreferrer" aria-label="Helmet base stats on PoE2DB (opens in new tab)" title="Helmet base stats on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+      <thead>
+        <tr><th scope="col">Base</th><th scope="col">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ancestral Tiara</strong></td>
+          <td>Best pure Energy Shield base: 109 Energy Shield. Requires level 80.</td>
+        </tr>
+        <tr>
+          <td><strong>Kamasan Tiara</strong></td>
+          <td>Second-best pure Energy Shield base: 103 Energy Shield. Requires level 75.</td>
+        </tr>
+        <tr>
+          <td><strong>Freebooter Cap</strong></td>
+          <td>Best pure Evasion base: 340 Evasion Rating. Requires level 80.</td>
+        </tr>
+        <tr>
+          <td><strong>Trapper Hood</strong></td>
+          <td>Second-best pure Evasion base: 326 Evasion Rating. Requires level 75.</td>
+        </tr>
+        <tr>
+          <td><strong>Gladiatorial Helm</strong></td>
+          <td>Best combined base Armour and Evasion: 206 Armour and 187 Evasion Rating, 393 combined. Requires level 80.</td>
+        </tr>
+        <tr>
+          <td><strong>Champion Helm</strong></td>
+          <td>Second-best combined base Armour and Evasion: 197 Armour and 179 Evasion Rating, 376 combined. Requires level 75.</td>
+        </tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">Raw defences at 0% quality, before modifiers; levels are equip requirements, not item levels.</td></tr></tfoot>
+    </table>
+    <table class="crafting-recipe crafting-bases" data-craft-build="spark-comet" data-craft-stage="endgame" data-craft-category="boots" hidden>
+      <caption class="page-heading">Recommended Boot Bases</caption>
+      <thead>
+        <tr><th scope="col">Base</th><th scope="col">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Blacksteel Sabatons</strong></td>
+          <td>Best base for Runic Ward.</td>
+        </tr>
+        <tr>
+          <td><strong>Cryptic Leggings</strong></td>
+          <td>Also a good base for Runic Ward.</td>
+        </tr>
+        <tr>
+          <td><strong>Sekhema Sandals</strong></td>
+          <td>Best Energy Shield base.</td>
+        </tr>
+        <tr>
+          <td><strong>Sandsworn Sandals</strong></td>
+          <td>Second-best Energy Shield base.</td>
+        </tr>
+        <tr>
+          <td><strong>Luxurious Slippers</strong></td>
+          <td>Third-best Energy Shield base.</td>
+        </tr>
+        <tr>
+          <td><strong>Daggerfoot Shoes</strong></td>
+          <td>Best hybrid Evasion and Energy Shield base.</td>
+        </tr>
+        <tr>
+          <td><strong>Quickslip Shoes</strong></td>
+          <td>Second-best hybrid Evasion and Energy Shield base.</td>
+        </tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">Personal base preferences for this build.</td></tr></tfoot>
+    </table>
+    <table class="crafting-recipe crafting-bases" data-craft-build="spark-comet" data-craft-stage="endgame" data-craft-category="body-armour" hidden>
+      <caption class="page-heading">Recommended Body Armour Bases</caption>
+      <thead>
+        <tr><th scope="col">Base</th><th scope="col">Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vile Robe</strong></td>
+          <td>Best base Energy Shield: 171 Energy Shield. Requires level 65.</td>
+        </tr>
+        <tr>
+          <td><strong>Slipstrike Vest</strong></td>
+          <td>Best base Evasion: 519 Evasion Rating. Requires level 70.</td>
+        </tr>
+        <tr>
+          <td><strong>Death Mail</strong></td>
+          <td>Best combined base Armour and Evasion: 313 Armour and 285 Evasion Rating, 598 combined. Requires level 75.</td>
+        </tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">Compared using <a href="https://poe2db.tw/us/Body_Armours#BodyArmoursItem">ordinary body armour bases</a> requiring level above 60, at 0% quality before modifiers. Levels shown are equip requirements, not item levels; implicit effects are not ranked.</td></tr></tfoot>
+    </table>
+    <div id="spark-comet-ring-mods" class="crafting-recipe crafting-mods" data-craft-build="spark-comet" data-craft-stage="endgame" data-craft-category="rings" hidden>
+      <p>Selected top-tier rolls before catalysts. Brackets identify acquisition; item levels shown are normal-roll requirements, not equip levels. Columns are independent options, not a set of modifiers guaranteed to coexist.</p>
+      <p><strong>Genesis Tree: Caster</strong> means the special ring-generation pool enabled by <a href="https://poe2db.tw/us/First_Working" target="_blank" rel="noopener noreferrer">First Working</a>, not ordinary currency rolling. <strong>Otherworldly</strong> is a possible reveal from <a href="https://poe2db.tw/us/Altered_Collarbone" target="_blank" rel="noopener noreferrer">Altered Collarbone</a> on a rare ring, not a requirement to use a Breach Ring. <strong>Desecrated</strong> labels name the Abyss family; <a href="https://poe2db.tw/us/Preserved_Collarbone" target="_blank" rel="noopener noreferrer">Preserved Collarbone</a> does not guarantee that family or modifier.</p>
+      <p><a href="https://poe2db.tw/us/Perfect_Essence_of_the_Mind" target="_blank" rel="noopener noreferrer">Perfect Essence of the Mind</a> removes a random modifier before adding its guaranteed modifier to a rare ring. Conditional effects still need their stated condition; critical damage bonuses do not raise Maligaro's Virtuosity's fixed bonus. Implicits, unique-only effects, corruptions and Orb of Sacrifice bonuses are excluded.</p>
+      <table>
+        <caption class="page-heading">Ring Modifiers <a class="table-source-link" href="https://poe2db.tw/us/Rings#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Ring modifier pools and tiers on PoE2DB (opens in new tab)" title="Ring modifier pools and tiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+        <thead>
+          <tr><th scope="col">Prefixes</th><th scope="col">Suffixes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul>
+                <li>(35-39)% increased Spell Damage <small>[Genesis Tree: Caster]</small></li>
+                <li>(23-26)% increased Mana Cost Efficiency of Spells <small>[Genesis Tree: Caster]</small></li>
+                <li>(33-39)% increased effect of Arcane Surge on you <small>[Genesis Tree: Caster]</small></li>
+                <li>Gain (8-12)% of Damage as Extra Lightning Damage with Spells <small>[Otherworldly: Altered Collarbone]</small></li>
+                <li>Gain (8-12)% of Damage as Extra Cold Damage with Spells <small>[Otherworldly: Altered Collarbone]</small></li>
+                <li>Gain (8-12)% of Damage as Extra Fire Damage with Spells <small>[Otherworldly: Altered Collarbone]</small></li>
+                <li>Spells Gain (8-12)% of Damage as extra Chaos Damage <small>[Otherworldly: Altered Collarbone]</small></li>
+                <li>(27-30)% increased Lightning Damage <small>[Normal; item level 75+]</small></li>
+                <li>(27-30)% increased Cold Damage <small>[Normal; item level 75+]</small></li>
+                <li>+(165-179) to maximum Mana <small>[Normal; item level 75+]</small></li>
+                <li>(4-6)% increased maximum Mana <small>[Perfect Essence of the Mind]</small></li>
+                <li>(15-25)% increased Spell Damage while on Full Energy Shield <small>[Desecrated: Kurgal; Preserved Collarbone]</small></li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li>(22-25)% increased Critical Hit Chance for Spells <small>[Genesis Tree: Caster]</small></li>
+                <li>(26-29)% increased Critical Spell Damage Bonus <small>[Genesis Tree: Caster]</small></li>
+                <li>+1 to Level of all Spell Skills <small>[Genesis Tree: Caster]</small></li>
+                <li>(22-24)% increased Cast Speed <small>[Normal; item level 60+]</small></li>
+                <li>(60-69)% increased Mana Regeneration Rate <small>[Normal; item level 79+; also Genesis Tree: Caster]</small></li>
+                <li>Remnants can be collected from (44-51)% further away <small>[Genesis Tree: Caster]</small></li>
+                <li>(8-12)% increased Skill Effect Duration <small>[Desecrated: Amanamu; Preserved Collarbone]</small></li>
+                <li>Remnants can be collected from (20-30)% further away <small>[Desecrated: Amanamu; Preserved Collarbone]</small></li>
+                <li>(8-12)% increased Cooldown Recovery Rate <small>[Desecrated: Kurgal; Preserved Collarbone]</small></li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="spark-comet-amulet-mods" class="crafting-recipe crafting-mods" data-craft-build="spark-comet" data-craft-stage="endgame" data-craft-category="amulet" hidden>
+      <p>Selected top-tier rolls before catalysts. Item levels are normal-roll requirements, not equip levels. Columns list independent options, not a guaranteed combined setup. Projectile levels help Spark, not Comet.</p>
+      <p><strong>Otherworldly</strong> is a possible <a href="https://poe2db.tw/us/Altered_Collarbone" target="_blank" rel="noopener noreferrer">Altered Collarbone</a> reveal on a rare amulet. <strong>Desecrated</strong> labels name the Abyss family; <a href="https://poe2db.tw/us/Preserved_Collarbone" target="_blank" rel="noopener noreferrer">Preserved Collarbone</a> does not guarantee that family or modifier. <a href="https://poe2db.tw/us/Runic_Alloy" target="_blank" rel="noopener noreferrer">Runic Alloy</a> and the listed perfect essences remove a random modifier before adding their modifier to a rare amulet.</p>
+      <p>Extra seals need a Sealed Skill, such as an Unleash setup. Energy Shield choices depend on your gear and keystones; Armour/Evasion/Energy Shield bonuses do not grant Runic Ward. Mana-before-Life needs available Mana; critical damage bonuses do not raise Maligaro's Virtuosity's fixed bonus. Implicits, unique-only effects, corruptions and Orb of Sacrifice bonuses are excluded.</p>
+      <table>
+        <caption class="page-heading">Amulet Modifiers <a class="table-source-link" href="https://poe2db.tw/us/Amulets#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Amulet modifier pools and tiers on PoE2DB (opens in new tab)" title="Amulet modifier pools and tiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+        <thead>
+          <tr><th scope="col">Prefixes</th><th scope="col">Suffixes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul>
+                <li>(27-30)% increased Spell Damage <small>[Normal; item level 75+]</small></li>
+                <li>+(180-189) to maximum Mana <small>[Normal; item level 82+]</small></li>
+                <li>(7-8)% increased maximum Mana <small>[Normal; item level 75+]</small></li>
+                <li>+(80-89) to maximum Energy Shield <small>[Normal; item level 80+]</small></li>
+                <li>(45-50)% increased maximum Energy Shield <small>[Normal; item level 75+]</small></li>
+                <li>+(47-50) to Spirit <small>[Normal; item level 54+]</small></li>
+                <li>(6-10)% increased maximum Runic Ward <small>[Runic Alloy]</small></li>
+                <li>(20-30)% increased Global Armour, Evasion and Energy Shield <small>[Perfect Essence of Enhancement]</small></li>
+                <li>(15-25)% increased Global Armour, Evasion and Energy Shield <small>[Desecrated: Amanamu; Preserved Collarbone]</small></li>
+                <li>(15-25)% increased Spell Damage while on Full Energy Shield <small>[Desecrated: Kurgal; Preserved Collarbone]</small></li>
+                <li>(35-50)% increased Energy Shield from Equipped Body Armour <small>[Desecrated: Kurgal; Preserved Collarbone]</small></li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li>+3 to Level of all Spell Skills <small>[Normal; item level 75+]</small></li>
+                <li>+3 to Level of all Projectile Skills <small>[Normal; item level 75+]</small></li>
+                <li>(35-38)% increased Critical Hit Chance <small>[Normal; item level 72+]</small></li>
+                <li>(35-39)% increased Critical Damage Bonus <small>[Normal; item level 74+]</small></li>
+                <li>(25-28)% increased Cast Speed <small>[Normal; item level 66+]</small></li>
+                <li>(60-69)% increased Mana Regeneration Rate <small>[Normal; item level 79+]</small></li>
+                <li>(22-24)% of Damage taken Recouped as Mana <small>[Normal; item level 80+]</small></li>
+                <li>+(31-33) to Intelligence <small>[Normal; item level 74+]</small></li>
+                <li>(7-10)% increased Intelligence <small>[Perfect Essence of the Infinite; Intelligence outcome, not guaranteed]</small></li>
+                <li>Sealed Skills have +1 to maximum Seals <small>[Otherworldly: Altered Collarbone]</small></li>
+                <li>+(3-5)% to Quality of all Skills <small>[Desecrated: Kurgal; Preserved Collarbone]</small></li>
+                <li>+1 to Level of all Skills <small>[Desecrated: Ulaman; Preserved Collarbone]</small></li>
+                <li>(8-12)% increased Skill Effect Duration <small>[Desecrated: Amanamu; Preserved Collarbone]</small></li>
+                <li>Remnants can be collected from (20-30)% further away <small>[Desecrated: Amanamu; Preserved Collarbone]</small></li>
+                <li>(8-12)% increased Cooldown Recovery Rate <small>[Desecrated: Kurgal; Preserved Collarbone]</small></li>
+                <li>(8-16)% of Damage is taken from Mana before Life <small>[Desecrated: Kurgal; Preserved Collarbone]</small></li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="crafting-recipe crafting-mods" data-craft-build="spark-comet" data-craft-stage="endgame" data-craft-category="jewels" hidden>
+      <p>Selected ordinary prefixes and suffixes for this build's priorities, not a player-popularity ranking. Columns are independent options, not required pairs. Conditional modifiers need their stated condition; minion modifiers do not improve your own spell damage.</p>
+      <table>
+        <caption class="page-heading">Sapphire Jewel <a class="table-source-link" href="https://poe2db.tw/us/Sapphire#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Sapphire modifiers on PoE2DB (opens in new tab)" title="Sapphire modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+        <thead>
+          <tr><th scope="col">Prefixes</th><th scope="col">Suffixes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul>
+                <li>(10-20)% increased maximum Energy Shield</li>
+                <li>(5-15)% increased Spell Damage</li>
+                <li>(5-15)% increased Elemental Damage</li>
+                <li>Triggered Spells deal (10-18)% increased Spell Damage</li>
+                <li>Minions deal (5-15)% increased Damage</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li>(5-15)% increased Critical Hit Chance</li>
+                <li>(5-15)% increased Critical Hit Chance for Spells</li>
+                <li>(10-20)% increased Critical Damage Bonus</li>
+                <li>(10-20)% increased Critical Spell Damage Bonus</li>
+                <li>Minions have (10-20)% increased Critical Hit Chance</li>
+                <li>Minions have (15-25)% increased Critical Damage Bonus</li>
+                <li>(2-4)% increased Cast Speed</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table>
+        <caption class="page-heading">Time-Lost Sapphire Jewel <a class="table-source-link" href="https://poe2db.tw/us/Time-Lost_Sapphire#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Time-Lost Sapphire modifiers on PoE2DB (opens in new tab)" title="Time-Lost Sapphire modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+        <thead>
+          <tr><th scope="col">Prefixes</th><th scope="col">Suffixes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul>
+                <li>Small Passive Skills in Radius also grant (2-3)% increased maximum Energy Shield</li>
+                <li>Small Passive Skills in Radius also grant (1-2)% increased Spell Damage</li>
+                <li>Small Passive Skills in Radius also grant (1-2)% increased Elemental Damage</li>
+                <li>Small Passive Skills in Radius also grant Triggered Spells deal (2-3)% increased Spell Damage</li>
+                <li>Small Passive Skills in Radius also grant Minions deal (1-2)% increased Damage</li>
+                <li>Upgrades Radius to Large</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li>Notable Passive Skills in Radius also grant (3-7)% increased Critical Hit Chance</li>
+                <li>Notable Passive Skills in Radius also grant (3-7)% increased Critical Hit Chance for Spells</li>
+                <li>Notable Passive Skills in Radius also grant (5-10)% increased Critical Damage Bonus</li>
+                <li>Notable Passive Skills in Radius also grant (5-10)% increased Critical Spell Damage Bonus</li>
+                <li>Notable Passive Skills in Radius also grant Minions have (5-10)% increased Critical Hit Chance</li>
+                <li>Notable Passive Skills in Radius also grant Minions have (6-12)% increased Critical Damage Bonus</li>
+                <li>Notable Passive Skills in Radius also grant (1-2)% increased Cast Speed</li>
+                <li>(15-25)% increased Effect of Small Passive Skills in Radius</li>
+                <li>(15-25)% increased Effect of Notable Passive Skills in Radius</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <section id="spark-comet-notables" class="crafting-recipe crafting-mods crafting-notables" data-craft-build="spark-comet" data-craft-stage="endgame" data-craft-category="jewels" aria-labelledby="notables-heading" hidden>
+      <h3 id="notables-heading" class="page-heading">Notables</h3>
+      <p>Primary: high-impact anchor options for Spark-Comet. Secondary: useful pairing alternatives, not price rankings. Emotions in brackets are anoint recipes, not ingredients for crafting Megalomaniac.</p>
+      <p>Reference for Megalomaniac and supported amulet or helmet anoints; not every entry is available on every item. Includes Liquid Emotions-only entries and Zarokh's Gift, which grants a jewel socket rather than ordinary notable stats.</p>
+      <p>Match picks to your setup: critical damage bonuses do not raise Maligaro's Virtuosity's fixed bonus; recheck Energy Shield picks with Eldritch Battery and your equipped armour. Freeze, Exposure, trigger and echo effects need their stated conditions; Mystic Avalanche needs a Cascadable Spell with echoes. Dominion only helps setups that gain Archon Buffs. Other lines on mixed notables are retained verbatim, not recommendations for minions or ailments.</p>
+      <p class="notables-review-notice"><strong>Update for 1.0 when the new passive tree is released.</strong> Notables, descriptions, and anoint recipes may change or be removed; recheck against updated PoE2DB and patch notes.</p>
+      <table id="notables-primary">
+        <caption class="page-heading">Primary <a class="table-source-link" href="https://poe2db.tw/us/Liquid_Emotions#LiquidEmotionsPassives" target="_blank" rel="noopener noreferrer" aria-label="Primary notable descriptions and anoint recipes on PoE2DB (opens in new tab)" title="Primary notable descriptions and anoint recipes on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+        <thead><tr><th scope="col">Notable</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Invocated Efficiency</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Liquid Envy, Liquid Paranoia]</span></td><td>10% increased Mana Cost Efficiency<br>Triggered Spells deal 40% increased Spell Damage</td></tr>
+          <tr><td><strong>Dynamism</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Diluted Liquid Greed, Diluted Liquid Ire]</span></td><td>40% increased Damage if you've Triggered a Skill Recently<br>Meta Skills gain 15% increased Energy</td></tr>
+          <tr><td><strong>Electric Amplification</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Concentrated Liquid Fear, Liquid Disgust]</span></td><td>Damage Penetrates 18% Lightning Resistance<br>Gain 6% of Elemental Damage as Extra Lightning Damage</td></tr>
+          <tr><td><strong>Glaciation</strong> <span class="notable-emotions">[Liquid Paranoia, Diluted Liquid Guilt, Concentrated Liquid Isolation]</span></td><td>Damage Penetrates 18% Cold Resistance<br>Gain 6% of Elemental Damage as Extra Cold Damage</td></tr>
+          <tr><td><strong>Wild Storm</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Concentrated Liquid Fear, Concentrated Liquid Isolation]</span></td><td>Gain 4% of Damage as Extra Cold Damage<br>Gain 4% of Damage as Extra Lightning Damage<br>+10 to Dexterity</td></tr>
+          <tr><td><strong>Bond of the Owl</strong> <span class="notable-emotions">[Diluted Liquid Guilt, Diluted Liquid Ire, Liquid Despair]</span></td><td>Gain 6% of Damage as Extra Cold Damage<br>Companions gain 12% Damage as extra Cold Damage</td></tr>
+          <tr><td><strong>Volcanic Skin</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Concentrated Liquid Isolation, Liquid Paranoia]</span></td><td>Gain 8% of Damage as Extra Fire Damage<br>+20% to Fire Resistance</td></tr>
+          <tr><td><strong>Endless Blizzard</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Concentrated Liquid Suffering, Concentrated Liquid Fear]</span></td><td>+1 to Level of all Cold Skills</td></tr>
+          <tr><td><strong>Acceleration</strong> <span class="notable-emotions">[Concentrated Liquid Fear, Liquid Envy, Liquid Disgust]</span></td><td>3% increased Movement Speed<br>10% increased Skill Speed</td></tr>
+          <tr><td><strong>Psychic Fragmentation</strong> <span class="notable-emotions">[Liquid Paranoia, Liquid Disgust, Concentrated Liquid Isolation]</span></td><td>12% chance for Spell Skills to fire 2 additional Projectiles</td></tr>
+          <tr><td><strong>Controlling Magic</strong> <span class="notable-emotions">[Liquid Envy, Concentrated Liquid Fear, Concentrated Liquid Isolation]</span></td><td>25% increased Critical Hit Chance for Spells<br>Hits have 25% reduced Critical Hit Chance against you</td></tr>
+          <tr><td><strong>Aspiring Genius</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Diluted Liquid Greed, Diluted Liquid Greed]</span></td><td>20% increased Mana Regeneration Rate<br>10% chance to Gain Arcane Surge when you deal a Critical Hit</td></tr>
+          <tr><td><strong>Arcane Intensity</strong> <span class="notable-emotions">[Liquid Disgust, Concentrated Liquid Fear, Liquid Despair]</span></td><td>3% increased Spell Damage per 100 maximum Mana</td></tr>
+          <tr><td><strong>Arcane Blossom</strong> <span class="notable-emotions">[Liquid Envy, Liquid Despair, Liquid Despair]</span></td><td>15% increased Mana Recovery rate</td></tr>
+          <tr><td><strong>Insightfulness</strong> <span class="notable-emotions">[Diluted Liquid Guilt, Liquid Disgust, Concentrated Liquid Fear]</span></td><td>18% increased maximum Energy Shield<br>12% increased Mana Regeneration Rate<br>6% increased Intelligence</td></tr>
+          <tr><td><strong>Patient Barrier</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Concentrated Liquid Isolation, Concentrated Liquid Fear]</span></td><td>50% increased maximum Energy Shield<br>20% slower start of Energy Shield Recharge</td></tr>
+          <tr><td><strong>The Spring Hare</strong> <span class="notable-emotions">[Liquid Disgust, Liquid Despair, Concentrated Liquid Isolation]</span></td><td>20% chance for Damage of Enemies Hitting you to be Unlucky<br>20% chance for Damage with Hits to be Lucky</td></tr>
+          <tr><td><strong>Lightning Rod</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Concentrated Liquid Isolation, Concentrated Liquid Isolation]</span></td><td>30% chance for Lightning Damage with Hits to be Lucky</td></tr>
+          <tr><td><strong>Efficient Inscriptions</strong> <span class="notable-emotions">[Liquid Paranoia, Concentrated Liquid Isolation, Diluted Liquid Greed]</span></td><td>Meta Skills have 20% increased Reservation Efficiency</td></tr>
+          <tr><td><strong>Paragon</strong> <span class="notable-emotions">[Potent Liquid Ferocity, Concentrated Liquid Isolation, Liquid Despair]</span></td><td>+5% to Quality of all Skills<br>+5 to all Attributes</td></tr>
+          <tr><td><strong>Zarokh's Gift</strong> <span class="notable-emotions">[Potent Liquid Melancholy, Potent Liquid Ferocity, Potent Liquid Contempt]</span></td><td>Sinister Jewel Socket</td></tr>
+          <tr><td><strong>Mystic Avalanche</strong> <span class="notable-emotions">[Potent Liquid Ferocity, Concentrated Liquid Isolation, Concentrated Liquid Suffering]</span></td><td>Final Echo of Cascadable Spells also Cascades to either side of the targeted Area along a random axis</td></tr>
+        </tbody>
+      </table>
+      <table id="notables-secondary">
+        <caption class="page-heading">Secondary <a class="table-source-link" href="https://poe2db.tw/us/Liquid_Emotions#LiquidEmotionsPassives" target="_blank" rel="noopener noreferrer" aria-label="Secondary notable descriptions and anoint recipes on PoE2DB (opens in new tab)" title="Secondary notable descriptions and anoint recipes on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption>
+        <thead><tr><th scope="col">Notable</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Critical Exploit</strong> <span class="notable-emotions">[Liquid Envy, Liquid Paranoia, Diluted Liquid Ire]</span></td><td>25% increased Critical Hit Chance</td></tr>
+          <tr><td><strong>Bonded Precision</strong> <span class="notable-emotions">[Liquid Disgust, Liquid Envy, Concentrated Liquid Suffering]</span></td><td>Allies in your Presence have 25% increased Critical Hit Chance<br>25% increased Critical Hit Chance</td></tr>
+          <tr><td><strong>Heartstopping</strong> <span class="notable-emotions">[Diluted Liquid Ire, Liquid Despair, Liquid Paranoia]</span></td><td>+10 to Intelligence<br>20% increased Critical Hit Chance</td></tr>
+          <tr><td><strong>True Strike</strong> <span class="notable-emotions">[Diluted Liquid Ire, Diluted Liquid Guilt, Liquid Disgust]</span></td><td>+10 to Dexterity<br>20% increased Critical Hit Chance</td></tr>
+          <tr><td><strong>Sudden Escalation</strong> <span class="notable-emotions">[Liquid Disgust, Liquid Paranoia, Concentrated Liquid Fear]</span></td><td>16% increased Critical Hit Chance for Spells<br>8% increased Cast Speed if you've dealt a Critical Hit Recently</td></tr>
+          <tr><td><strong>Evocational Practitioner</strong> <span class="notable-emotions">[Liquid Paranoia, Liquid Envy, Concentrated Liquid Suffering]</span></td><td>25% increased Critical Hit Chance if you've Triggered a Skill Recently<br>Meta Skills gain 25% increased Energy if you've dealt a Critical Hit Recently</td></tr>
+          <tr><td><strong>Shredding Force</strong> <span class="notable-emotions">[Diluted Liquid Guilt, Concentrated Liquid Isolation, Diluted Liquid Greed]</span></td><td>15% increased Critical Hit Chance for Spells<br>15% increased Critical Spell Damage Bonus<br>15% increased Magnitude of Damaging Ailments you inflict with Critical Hits</td></tr>
+          <tr><td><strong>For the Jugular</strong> <span class="notable-emotions">[Liquid Paranoia, Concentrated Liquid Suffering, Diluted Liquid Guilt]</span></td><td>25% increased Critical Damage Bonus<br>+10 to Intelligence</td></tr>
+          <tr><td><strong>Heartbreaking</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Liquid Paranoia, Concentrated Liquid Fear]</span></td><td>25% increased Critical Damage Bonus<br>+10 to Strength</td></tr>
+          <tr><td><strong>Desensitisation</strong> <span class="notable-emotions">[Liquid Envy, Concentrated Liquid Suffering, Diluted Liquid Greed]</span></td><td>25% increased Critical Damage Bonus<br>Hits against you have 25% reduced Critical Damage Bonus</td></tr>
+          <tr><td><strong>Barbaric Strength</strong> <span class="notable-emotions">[Diluted Liquid Guilt, Liquid Despair, Liquid Envy]</span></td><td>45% increased Critical Damage Bonus<br>10% increased Mana Cost of Skills<br>+10 to Strength</td></tr>
+          <tr><td><strong>Throatseeker</strong> <span class="notable-emotions">[Diluted Liquid Greed, Liquid Envy, Concentrated Liquid Isolation]</span></td><td>60% increased Critical Damage Bonus<br>20% reduced Critical Hit Chance</td></tr>
+          <tr><td><strong>Moment of Truth</strong> <span class="notable-emotions">[Diluted Liquid Ire, Concentrated Liquid Suffering, Liquid Disgust]</span></td><td>25% increased Critical Damage Bonus if you've dealt a Non-Critical Hit Recently<br>15% increased Critical Hit Chance</td></tr>
+          <tr><td><strong>Erraticism</strong> <span class="notable-emotions">[Liquid Despair, Diluted Liquid Greed, Diluted Liquid Guilt]</span></td><td>16% increased Cast Speed if you've dealt a Critical Hit Recently<br>10% reduced Critical Hit Chance</td></tr>
+          <tr><td><strong>Mental Alacrity</strong> <span class="notable-emotions">[Concentrated Liquid Fear, Liquid Envy, Liquid Paranoia]</span></td><td>5% increased Cast Speed<br>15% increased Mana Regeneration Rate<br>+10 to Intelligence</td></tr>
+          <tr><td><strong>Spell Haste</strong> <span class="notable-emotions">[Diluted Liquid Ire, Diluted Liquid Guilt, Concentrated Liquid Isolation]</span></td><td>15% increased Evasion Rating<br>8% increased Cast Speed</td></tr>
+          <tr><td><strong>Spiral into Mania</strong> <span class="notable-emotions">[Diluted Liquid Ire, Liquid Envy, Concentrated Liquid Suffering]</span></td><td>10% increased Cast Speed<br>+13% to Chaos Resistance</td></tr>
+          <tr><td><strong>Overzealous</strong> <span class="notable-emotions">[Concentrated Liquid Fear, Liquid Despair, Concentrated Liquid Isolation]</span></td><td>16% increased Cast Speed<br>15% increased Mana Cost of Skills</td></tr>
+          <tr><td><strong>Lightning Quick</strong> <span class="notable-emotions">[Concentrated Liquid Fear, Concentrated Liquid Fear, Concentrated Liquid Isolation]</span></td><td>14% increased Lightning Damage<br>8% increased Attack and Cast Speed with Lightning Skills</td></tr>
+          <tr><td><strong>Efficient Casting</strong> <span class="notable-emotions">[Diluted Liquid Greed, Liquid Paranoia, Liquid Envy]</span></td><td>15% increased Mana Regeneration Rate<br>20% increased Mana Cost Efficiency</td></tr>
+          <tr><td><strong>Conservative Casting</strong> <span class="notable-emotions">[Liquid Disgust, Liquid Disgust, Diluted Liquid Ire]</span></td><td>20% increased Mana Regeneration Rate<br>15% increased Mana Cost Efficiency</td></tr>
+          <tr><td><strong>Mind Eraser</strong> <span class="notable-emotions">[Concentrated Liquid Fear, Diluted Liquid Ire, Liquid Paranoia]</span></td><td>20% increased Mana Regeneration Rate<br>15% increased Mana Cost Efficiency</td></tr>
+          <tr><td><strong>Brain Storm</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Diluted Liquid Guilt, Diluted Liquid Guilt]</span></td><td>20% increased Lightning Damage<br>15% increased Mana Cost Efficiency</td></tr>
+          <tr><td><strong>Efficient Killing</strong> <span class="notable-emotions">[Liquid Envy, Diluted Liquid Guilt, Liquid Paranoia]</span></td><td>15% increased Mana Regeneration Rate<br>Recover 2% of maximum Mana on Kill</td></tr>
+          <tr><td><strong>Arcane Remnants</strong> <span class="notable-emotions">[Liquid Despair, Diluted Liquid Guilt, Liquid Envy]</span></td><td>Recover 3% of Maximum Mana when you collect a Remnant</td></tr>
+          <tr><td><strong>Empowering Remnants</strong> <span class="notable-emotions">[Diluted Liquid Guilt, Concentrated Liquid Fear, Liquid Paranoia]</span></td><td>15% chance for Remnants you create to grant their effects twice</td></tr>
+          <tr><td><strong>Remnant Attraction</strong> <span class="notable-emotions">[Liquid Despair, Liquid Disgust, Concentrated Liquid Isolation]</span></td><td>10% chance to create an additional Remnant<br>Remnants can be collected from 50% further away</td></tr>
+          <tr><td><strong>Refocus</strong> <span class="notable-emotions">[Liquid Paranoia, Concentrated Liquid Suffering, Diluted Liquid Ire]</span></td><td>20% increased Mana Regeneration Rate<br>20% increased Mana Regeneration Rate while stationary</td></tr>
+          <tr><td><strong>Alternating Current</strong> <span class="notable-emotions">[Diluted Liquid Ire, Diluted Liquid Ire, Concentrated Liquid Suffering]</span></td><td>25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently<br>20% increased Magnitude of Shock you inflict</td></tr>
+          <tr><td><strong>Melding</strong> <span class="notable-emotions">[Diluted Liquid Guilt, Liquid Envy, Concentrated Liquid Suffering]</span></td><td>40% increased maximum Energy Shield<br>10% reduced maximum Mana</td></tr>
+          <tr><td><strong>Barrier of Venarius</strong> <span class="notable-emotions">[Liquid Despair, Diluted Liquid Greed, Liquid Envy]</span></td><td>20% increased maximum Energy Shield<br>25% reduced Armour Break taken<br>Defend with 120% of Armour while not on Low Energy Shield</td></tr>
+          <tr><td><strong>Ancient Aegis</strong> <span class="notable-emotions">[Liquid Despair, Liquid Paranoia, Liquid Envy]</span></td><td>60% increased Armour from Equipped Body Armour<br>60% increased Energy Shield from Equipped Body Armour</td></tr>
+          <tr><td><strong>Illuminated Crown</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Liquid Paranoia, Concentrated Liquid Suffering]</span></td><td>20% increased Light Radius<br>70% increased Energy Shield from Equipped Helmet</td></tr>
+          <tr><td><strong>Hallowed</strong> <span class="notable-emotions">[Liquid Despair, Liquid Disgust, Liquid Disgust]</span></td><td>Gain additional Ailment Threshold equal to 20% of maximum Energy Shield<br>Gain additional Stun Threshold equal to 20% of maximum Energy Shield</td></tr>
+          <tr><td><strong>Self Mortification</strong> <span class="notable-emotions">[Diluted Liquid Ire, Liquid Envy, Liquid Envy]</span></td><td>Gain additional Stun Threshold equal to 20% of maximum Energy Shield<br>20% increased Stun Threshold while on Full Life</td></tr>
+          <tr><td><strong>Eldritch Will</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Diluted Liquid Guilt, Concentrated Liquid Isolation]</span></td><td>3% increased maximum Life, Mana and Energy Shield<br>Gain additional Ailment Threshold equal to 15% of maximum Energy Shield<br>Gain additional Stun Threshold equal to 15% of maximum Energy Shield</td></tr>
+          <tr><td><strong>Spiral into Depression</strong> <span class="notable-emotions">[Liquid Envy, Liquid Despair, Concentrated Liquid Suffering]</span></td><td>3% increased Movement Speed<br>25% increased Armour<br>25% increased maximum Energy Shield</td></tr>
+          <tr><td><strong>Dependable Ward</strong> <span class="notable-emotions">[Diluted Liquid Ire, Concentrated Liquid Fear, Liquid Envy]</span></td><td>+8% to Chaos Resistance<br>12% faster start of Energy Shield Recharge</td></tr>
+          <tr><td><strong>Enhanced Barrier</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Liquid Paranoia, Concentrated Liquid Isolation]</span></td><td>25% increased maximum Energy Shield<br>5% of Maximum Life Converted to Energy Shield</td></tr>
+          <tr><td><strong>Storm Driven</strong> <span class="notable-emotions">[Diluted Liquid Ire, Diluted Liquid Ire, Concentrated Liquid Isolation]</span></td><td>15% of Elemental Damage taken Recouped as Energy Shield</td></tr>
+          <tr><td><strong>Glazed Flesh</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Concentrated Liquid Fear, Concentrated Liquid Fear]</span></td><td>3% of Damage Taken Recouped as Life, Mana and Energy Shield</td></tr>
+          <tr><td><strong>Turn the Clock Forward</strong> <span class="notable-emotions">[Liquid Despair, Concentrated Liquid Fear, Diluted Liquid Guilt]</span></td><td>20% increased Spell Damage<br>15% increased Projectile Speed for Spell Skills</td></tr>
+          <tr><td><strong>Lasting Incantations</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Diluted Liquid Greed, Liquid Disgust]</span></td><td>20% increased Spell Damage<br>15% increased Skill Effect Duration</td></tr>
+          <tr><td><strong>Preservation</strong> <span class="notable-emotions">[Liquid Disgust, Concentrated Liquid Suffering, Diluted Liquid Ire]</span></td><td>25% increased Skill Effect Duration</td></tr>
+          <tr><td><strong>Kite Runner</strong> <span class="notable-emotions">[Diluted Liquid Ire, Concentrated Liquid Isolation, Liquid Despair]</span></td><td>3% increased Movement Speed<br>15% increased Projectile Speed<br>15% increased Projectile Damage</td></tr>
+          <tr><td><strong>Trick Shot</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Concentrated Liquid Isolation, Diluted Liquid Guilt]</span></td><td>Projectiles have 15% chance to Chain an additional time from terrain</td></tr>
+          <tr><td><strong>Multi Shot</strong> <span class="notable-emotions">[Diluted Liquid Ire, Concentrated Liquid Isolation, Liquid Disgust]</span></td><td>+24% Surpassing chance to fire an additional Projectile</td></tr>
+          <tr><td><strong>Secrets of the Orb</strong> <span class="notable-emotions">[Liquid Disgust, Concentrated Liquid Suffering, Liquid Despair]</span></td><td>Orb Skills have +1 to Limit</td></tr>
+          <tr><td><strong>Echoing Thunder</strong> <span class="notable-emotions">[Liquid Despair, Concentrated Liquid Suffering, Diluted Liquid Ire]</span></td><td>30% increased Elemental Damage if you've Shocked an Enemy Recently</td></tr>
+          <tr><td><strong>Echoing Frost</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Diluted Liquid Guilt, Diluted Liquid Greed]</span></td><td>30% increased Elemental Damage if you've Chilled an Enemy Recently</td></tr>
+          <tr><td><strong>All Natural</strong> <span class="notable-emotions">[Concentrated Liquid Fear, Concentrated Liquid Fear, Diluted Liquid Greed]</span></td><td>+5% to all Elemental Resistances<br>30% increased Elemental Damage</td></tr>
+          <tr><td><strong>Lightning Storm</strong> <span class="notable-emotions">[Diluted Liquid Guilt, Liquid Despair, Concentrated Liquid Isolation]</span></td><td>Gain 6% of Lightning damage as Extra Cold damage<br>15% reduced effect of Shock on you<br>15% increased Magnitude of Shock you inflict</td></tr>
+          <tr><td><strong>Ice Storm</strong> <span class="notable-emotions">[Liquid Paranoia, Concentrated Liquid Isolation, Liquid Disgust]</span></td><td>15% reduced Effect of Chill on you<br>Gain 6% of Cold damage as Extra Lightning damage<br>15% increased Magnitude of Chill you inflict</td></tr>
+          <tr><td><strong>Stormcharged</strong> <span class="notable-emotions">[Concentrated Liquid Fear, Concentrated Liquid Fear, Liquid Envy]</span></td><td>Damage Penetrates 8% of Enemy Elemental Resistances<br>5% increased Attack and Cast Speed with Elemental Skills</td></tr>
+          <tr><td><strong>Exposed to the Storm</strong> <span class="notable-emotions">[Liquid Envy, Concentrated Liquid Isolation, Liquid Despair]</span></td><td>Damage Penetrates 18% Lightning Resistance<br>15% increased Critical Hit Chance against enemies with Exposure</td></tr>
+          <tr><td><strong>Stripped Defences</strong> <span class="notable-emotions">[Liquid Disgust, Concentrated Liquid Isolation, Liquid Disgust]</span></td><td>Exposure you inflict lowers Resistances by an additional 5%</td></tr>
+          <tr><td><strong>Overexposure</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Concentrated Liquid Isolation, Diluted Liquid Greed]</span></td><td>30% increased Exposure Effect</td></tr>
+          <tr><td><strong>Master of Hexes</strong> <span class="notable-emotions">[Concentrated Liquid Suffering, Concentrated Liquid Fear, Concentrated Liquid Suffering]</span></td><td>25% reduced Curse Duration<br>18% increased Curse Magnitudes</td></tr>
+          <tr><td><strong>Heavy Frost</strong> <span class="notable-emotions">[Liquid Despair, Concentrated Liquid Fear, Liquid Paranoia]</span></td><td>20% increased Freeze Buildup<br>Hits ignore non-negative Elemental Resistances of Frozen Enemies</td></tr>
+          <tr><td><strong>Biting Frost</strong> <span class="notable-emotions">[Diluted Liquid Guilt, Concentrated Liquid Isolation, Diluted Liquid Guilt]</span></td><td>20% reduced Freeze Duration on Enemies<br>Enemies Frozen by you take 20% increased Cold Damage</td></tr>
+          <tr><td><strong>Unimpeded</strong> <span class="notable-emotions">[Concentrated Liquid Isolation, Liquid Envy, Concentrated Liquid Isolation]</span></td><td>24% reduced Slowing Potency of Debuffs on You</td></tr>
+          <tr><td><strong>Light on your Feet</strong> <span class="notable-emotions">[Liquid Disgust, Concentrated Liquid Isolation, Diluted Liquid Greed]</span></td><td>3% increased Movement Speed<br>Immune to Hinder<br>Immune to Maim</td></tr>
+          <tr><td><strong>Dominion</strong> <span class="notable-emotions">[Potent Liquid Contempt, Concentrated Liquid Suffering, Concentrated Liquid Isolation]</span></td><td>50% reduced effect of Archon Buffs on you<br>Archon Buffs have no recovery period after you lose one</td></tr>
+        </tbody>
+      </table>
+    </section>
     <table class="crafting-recipe" data-craft-build="spark-comet" data-craft-stage="endgame" data-craft-category="weapon" aria-labelledby="sorcery-staff-base" hidden>
       <colgroup><col><col><col></colgroup>
       <thead>
@@ -3391,9 +4245,9 @@ function updateCraftingSelection() {
   });
   document.querySelector('.crafting-empty').hidden = hasRecipes;
   document.querySelector('.crafting-empty').textContent = build.dataset.build === 'sand-djinn'
-    ? 'Campaign crafting and SSF gearing are in Early Items. No endgame or mirror-tier recipe is prescribed for this campaign build.'
+    ? 'No recipe for this selection yet. Belt quick notes are in Endgame crafting > Belt; other gear priorities and the later checklist are in Early Items.'
     : 'No crafts added for this selection yet.';
-  document.querySelector('.crafting-guidance').hidden = !hasRecipes;
+  document.querySelector('.crafting-guidance').hidden = !hasRecipes || category.dataset.craftingCategory !== 'weapon';
 }
 updateCraftingSelection();
 
