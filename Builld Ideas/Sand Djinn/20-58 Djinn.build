@@ -537,6 +537,23 @@
       ]
     },
     {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Sceptre-granted Skeletal Warrior; no skill gem to cut.",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            1,
+            100
+          ]
+        }
+      ]
+    },
+    {
       "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
       "level_interval": [
         1,
