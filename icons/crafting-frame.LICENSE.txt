@@ -1,0 +1,13 @@
+crafting-frame.png
+
+From "Classic Dark Fantasy RPG UI Kit" by Amompharetus.
+Source: https://amompharetus.itch.io/classic-dark-fantasy-rpg-ui-kit
+Original file in the pack: png/windows_panels/panel_stone_ornate.png
+License: Creative Commons CC0 1.0 Universal (Public Domain)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The PNG is unchanged. CSS uses the author's 48-pixel nine-slice margins,
+omits the center, and displays the border at 20 pixels.
+
+crafting-grain.png is an original procedural charcoal texture created for
+this page, not an image from the third-party pack.

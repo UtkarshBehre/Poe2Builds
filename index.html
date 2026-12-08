@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PoE2 Builds - League Launch Guide</title>
+  <link rel="stylesheet" href="site-nav.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -595,6 +596,9 @@
     }
 
     .spark-early-items th, .spark-early-items td { overflow-wrap: anywhere; }
+    #spark-comet-wand-examples { table-layout: fixed; }
+    #spark-comet-wand-examples figure { margin: 0; }
+    #spark-comet-wand-examples img { width: 100%; height: auto; margin-bottom: 8px; }
 
     #pill-early-sand-djinn .spark-early-items { container-type: inline-size; }
 
@@ -658,6 +662,13 @@
 <body>
 
 <header class="site-header">
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="index.html" aria-current="page">League Start</a>
+  <a href="profit-crafting.html">Profit Crafting</a>
+  <a href="prices.html">Base Pricing</a>
+  <a href="ange-flipping.html">Ange Flipping</a>
+  <a href="patch-notes.html">Patch Notes</a>
+</nav>
 <div class="page-header">
   <h1 class="page-heading">PoE2 Builds - League Launch Guide</h1>
   <div class="pill-nav build-selector" role="group" aria-label="Build">
@@ -1266,6 +1277,11 @@
         </td>
       </tr>
       <tr>
+        <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressblazingcluster.webp" alt="Ember Fusillade" loading="lazy"></td>
+        <td><strong>Ember Fusillade</strong><br><em>Campaign</em></td>
+        <td></td>
+      </tr>
+      <tr>
         <td><img src="icons/Orb_of_Storms_skill_icon.webp" alt="Orb of Storms"></td>
         <td><strong>Orb of Storms</strong></td>
         <td>
@@ -1452,12 +1468,27 @@
         <span class="tier-chip" title="of the Despot"><span class="tc-tier">T1</span><span class="tc-lvl"><small>ilvl:</small> 41</span><span class="tc-val">+2</span></span>
       </div>
     </div>
+    <div id="djinn-support-sockets" class="dmg-tiers">
+      <h3 id="djinn-support-sockets-heading">Kelari - Built-in Skill Support Sockets</h3>
+      <p>These unlocks use <strong>character level</strong>, not the gear item levels used for modifier cutoffs above.</p>
+      <table aria-labelledby="djinn-support-sockets-heading">
+        <thead><tr><th scope="col">Character level</th><th scope="col">Support sockets</th><th scope="col">Link equivalent</th></tr></thead>
+        <tbody>
+          <tr><td>On unlocking below level 36</td><td>2</td><td>3-link</td></tr>
+          <tr><td>36</td><td>3</td><td>4-link</td></tr>
+          <tr><td>64</td><td>4</td><td>5-link</td></tr>
+          <tr><td>90</td><td>5</td><td>6-link</td></tr>
+        </tbody>
+      </table>
+      <p>Support sockets unlock automatically; no Jeweller's Orbs are required. Bonus skill levels from gear do not advance these character-level unlocks. Link equivalents count the skill plus its supports.</p>
+      <p><a href="https://www.poe2wiki.net/wiki/Gem_socket#Skills_granted_by_items_and_passive_skills" target="_blank" rel="noopener noreferrer">Reference: PoE2 Wiki - skills granted by items and passive skills</a></p>
+    </div>
   </div>
 </section>
 
 <section aria-labelledby="djinn-priority-heading">
   <h2 id="djinn-priority-heading" class="page-heading">Sand Djinn - Gem Cutting Priorities</h2>
-  <p>Follow each tier top to bottom, skipping unavailable or retired skills. A row with several destinations means <strong>move that support</strong>, not cut all copies. Source-explicit opening / reward order is preserved; spare utility and minion copies follow the source skill-list order. Slot numbers are our presentation, and slash-separated supports replace one another.</p>
+  <p>Follow each tier top to bottom, skipping unavailable or retired skills. A row with several destinations means <strong>move that support</strong>, not cut all copies, unless explicitly marked as separate copies. Source-explicit opening / reward order is preserved; spare utility and minion copies follow the source skill-list order. Slot numbers are our presentation, and slash-separated supports replace one another.</p>
   <div class="spark-priority-grid">
     <table>
       <caption>Tier 1</caption>
@@ -1478,6 +1509,12 @@
         <tr data-djinn-priority="1:13"><td><span class="int">Last Gasp</span></td><td><span class="int">Skeletal Storm Mage [1]</span> <em>[spare; Spirit permitting]</em></td></tr>
         <tr data-djinn-priority="1:14"><td><span class="int">Last Gasp</span></td><td><span class="int">Skeletal Brute [1]</span> <em>[spare; Spirit permitting]</em></td></tr>
         <tr data-djinn-priority="1:15"><td><span class="int">Last Gasp</span></td><td><span class="int">Skeletal Warrior [1]</span> <em>[sceptre-granted; post-swap snapshot]</em></td></tr>
+        <tr data-djinn-priority="1:16"><td><span class="str">Prolonged Duration I</span></td><td><span class="int">Thunderstorm [2]</span> <em>[spare utility; upgrade to II later]</em></td></tr>
+        <tr data-djinn-priority="1:17"><td><span class="int">Magnified Area I</span></td><td><span class="int">Thunderstorm [3]</span> <em>[spare utility; third socket; upgrade to II later]</em></td></tr>
+        <tr data-djinn-priority="1:18"><td><span class="str">Armour Demolisher I</span></td><td><span class="int">Skeletal Brute [2]</span> <em>[optional; requires an applicable armour-break source; upgrade to II]</em></td></tr>
+        <tr data-djinn-priority="1:19"><td><span class="str">Armour Demolisher I</span></td><td>Skeletal Warrior / Skeletal Sniper / Skeletal Reaver / bound Bloodthief Wasp [2] <em>[optional; requires an applicable armour-break source; separate copies for skills used together]</em></td></tr>
+        <tr data-djinn-priority="1:21"><td><span class="int">Concentrated Area</span></td><td>Shred <em>[optional; wolf talisman; available support sockets]</em></td></tr>
+        <tr data-djinn-priority="1:22"><td><span class="int">Magnified Area I</span></td><td>Shred <em>[optional; wolf talisman; available support sockets]</em></td></tr>
       </tbody>
     </table>
     <table>
@@ -1487,6 +1524,8 @@
         <tr data-djinn-priority="2:1"><td><span class="int">Bidding I</span></td><td><span class="int">Kelari's Deception [1]</span> <em>[first ascendancy]</em></td></tr>
         <tr data-djinn-priority="2:2"><td><span class="str">Mark for Death</span></td><td><span class="str">Pounce [1]</span></td></tr>
         <tr data-djinn-priority="2:3"><td><span class="int">Living Lightning</span></td><td><span class="int">Thunderstorm [1]</span></td></tr>
+        <tr data-djinn-priority="2:6"><td><span class="dex">Multishot II</span></td><td><span class="int">Skeletal Arsonist [2]</span> <em>[optional; spare socket or support swap]</em></td></tr>
+        <tr data-djinn-priority="2:7"><td><span class="str">Brutality II</span></td><td><span class="int">Kelari's Deception</span> <em>[optional; alternative to III / Pure Brutality, not alongside it]</em></td></tr>
       </tbody>
     </table>
     <table>
@@ -1494,11 +1533,13 @@
       <thead><tr><th scope="col">Gem</th><th scope="col">Skill</th></tr></thead>
       <tbody>
         <tr data-djinn-priority="3:1"><td><span class="int">Magnified Area II</span></td><td><span class="int">Kelari's Deception [2]</span> <em>[Act 3 upgrade]</em></td></tr>
-        <tr data-djinn-priority="3:2"><td><span class="int">Muster</span></td><td><span class="int">Kelari's Deception [3]</span> <em>[level 36 / third socket]</em></td></tr>
         <tr data-djinn-priority="3:3"><td><span class="str">Prolonged Duration II</span></td><td><span class="str">Pounce [2]</span> <em>[spare upgrade]</em></td></tr>
-        <tr data-djinn-priority="3:4"><td><span class="str">Prolonged Duration II</span></td><td><span class="int">Thunderstorm [2]</span> <em>[spare utility]</em></td></tr>
-        <tr data-djinn-priority="3:5"><td><span class="int">Magnified Area II</span></td><td><span class="int">Thunderstorm [3]</span> <em>[third ordinary socket]</em></td></tr>
-        <tr data-djinn-priority="3:6"><td><span class="str">Armour Demolisher II</span></td><td><span class="int">Skeletal Brute [3]</span> <em>[58-100; with Armour Break]</em></td></tr>
+        <tr data-djinn-priority="3:4"><td><span class="str">Prolonged Duration II</span></td><td><span class="int">Thunderstorm [2]</span> <em>[spare utility; upgrade from Prolonged Duration I]</em></td></tr>
+        <tr data-djinn-priority="3:5"><td><span class="int">Magnified Area II</span></td><td><span class="int">Thunderstorm [3]</span> <em>[third ordinary socket; upgrade from Magnified Area I]</em></td></tr>
+        <tr data-djinn-priority="3:6"><td><span class="str">Armour Demolisher II</span></td><td><span class="int">Skeletal Brute [2]</span> <em>[optional upgrade from I; requires an applicable armour-break source]</em></td></tr>
+        <tr data-djinn-priority="3:7"><td><span class="int">Muster</span> <em>[optional copies]</em></td><td>Other minion skills, including sceptre-granted Skeletal Warrior and bound Spectres, but not Kelari. After core links, use a spare socket or replace a support; each supported skill needs its own copy. Brute keeps Heft unless choosing its slot [3] alternative.</td></tr>
+        <tr data-djinn-priority="3:10"><td><span class="str">Armour Demolisher II</span></td><td>Skeletal Warrior / Skeletal Sniper / Skeletal Reaver / bound Bloodthief Wasp [2] <em>[optional upgrade from I; requires an applicable armour-break source; separate copies for skills used together]</em></td></tr>
+        <tr data-djinn-priority="3:11"><td><span class="int">Brittle Armour</span></td><td><span class="int">Skeletal Frost Mage</span> <em>[optional; requires its Freeze and physical hits against the Frozen target]</em></td></tr>
       </tbody>
     </table>
     <table>
@@ -1506,15 +1547,19 @@
       <thead><tr><th scope="col">Gem</th><th scope="col">Skill</th></tr></thead>
       <tbody>
         <tr data-djinn-priority="4:1"><td><span class="int">Bidding II</span></td><td><span class="int">Kelari's Deception [1]</span> <em>[Act 4 upgrade]</em></td></tr>
-        <tr data-djinn-priority="4:2"><td><span class="str">Armour Break III</span></td><td><span class="int">Skeletal Brute [2]</span> <em>[58-100]</em></td></tr>
         <tr data-djinn-priority="4:3"><td><span class="str">Efficiency II</span></td><td><span class="int">Vulnerability [1]</span> <em>[58-100]</em></td></tr>
+        <tr data-djinn-priority="4:5"><td><span class="int">Rapid Casting II</span></td><td><span class="int">Skeletal Storm Mage [2]</span> <em>[optional; spare socket or support swap]</em></td></tr>
+        <tr data-djinn-priority="4:6"><td><span class="int">Bidding II</span></td><td><span class="int">Skeletal Storm Mage</span> <em>[optional; spare socket or support swap]</em></td></tr>
       </tbody>
     </table>
     <table>
       <caption>Tier 5</caption>
       <thead><tr><th scope="col">Gem</th><th scope="col">Skill</th></tr></thead>
       <tbody>
-        <tr data-djinn-priority="5:1"><td><span class="str">Heft</span></td><td><span class="int">Skeletal Brute [4]</span> <em>[58-100; Greater Jeweller]</em></td></tr>
+        <tr data-djinn-priority="5:1"><td><span class="str">Heft</span></td><td><span class="int">Skeletal Brute [3]</span> <em>[58-100; Lesser Jeweller]</em></td></tr>
+        <tr data-djinn-priority="5:2"><td><span class="str">Heft</span></td><td><span class="int">Kelari's Deception [3]</span> <em>[later; third support socket unlocked; separate copy]</em></td></tr>
+        <tr data-djinn-priority="5:3"><td><span class="int">Minion Mastery</span></td><td>Kelari, Skeletal Warrior / Sniper / Arsonist / Frost Mage / Reaver / Storm Mage / Cleric / Brute, and bound Spectre <em>[optional; spare socket or support swap; separate copies for skills used together; existing priorities unchanged]</em></td></tr>
+        <tr data-djinn-priority="5:4"><td><span class="str">Brutality III</span> <em>[Pure Brutality in 1.0]</em></td><td><span class="int">Kelari's Deception</span> <em>[optional; alternative to II, not alongside it]</em></td></tr>
       </tbody>
     </table>
     <table><caption>Campaign Jeweler's Orb/Gemcutter's Prism</caption><thead><tr><th scope="col">Skill</th></tr></thead><tbody>
@@ -1537,7 +1582,7 @@
       <tbody><tr><td>1</td><td><span class="int">Skeletal Brute</span></td></tr></tbody>
     </table>
   </div>
-  <p><a href="https://poe2db.tw/us/Lesser_Jewellers_Orb">Lesser</a>: 3 support sockets (4-link) for Last Gasp, Armour Break III and Armour Demolisher II. <a href="https://poe2db.tw/us/Greater_Jewellers_Orb">Greater</a>: 4 support sockets (5-link), adding Heft.</p>
+  <p><a href="https://poe2db.tw/us/Lesser_Jewellers_Orb">Lesser</a>: 3 support sockets (4-link) accommodate Last Gasp, an optional Armour Demolisher tier and Heft (or Muster instead of Heft). Demolisher requires an applicable armour-break source and does not generate break itself. <a href="https://poe2db.tw/us/Greater_Jewellers_Orb">Greater</a>: an optional later upgrade to 4 support sockets (5-link); no fourth support is prescribed by this reduced recommendation pool.</p>
 </section>
 
 <h2 class="page-heading">Sand Djinn - Gems and Supports</h2>
@@ -1549,9 +1594,11 @@
   <button class="pill-btn" type="button" aria-pressed="false" aria-controls="djinn-gems-phaze" onclick="selectDjinnGems(this)">PhazePlays - Sandscorcher</button>
 </div>
 <p><strong>Endgame comparison:</strong> shortlisted for an SSF / minimal-trade league-start path toward <strong>Arbiter of Divinity</strong> under 0.5.5. These are sourced gem setups, not independently verified kills of that boss with these exact links or budgets. Start with the SSF entry setup; the other selectors show progression options, not required purchases.</p>
-<p>Sources checked 14 October 2026. Endgame supports below belong to the <strong>parent Djinn</strong> (Kelari / Ruzhan / Navira); command skills share those links and are not separate six-links. Each row is one skill's setup; alternatives share a numbered slot. Endgame slot numbers follow the source's listed order, not campaign cutting priorities. Support colors follow <a href="https://poe2db.tw/us/Support_Gems">attribute requirements</a>; gold names are drop / trade-only Lineage supports. Endgame setups are separate from the campaign priorities and downloadable snapshots.</p>
+<p>Sources checked 14 October 2026. Endgame supports below belong to the <strong>parent Djinn</strong> (Kelari / Ruzhan / Navira); command skills share those links and are not separate six-links. Each row is one skill's setup; alternatives share a numbered slot. Endgame slot numbers preserve the remaining source order after support removals, not campaign cutting priorities. Retained Armour Demolisher recommendations are optional and require an applicable armour-break source; Demolisher does not generate break itself. Support colors follow <a href="https://poe2db.tw/us/Support_Gems">attribute requirements</a>; gold names are drop / trade-only Lineage supports. Endgame setups are separate from the campaign priorities and downloadable snapshots.</p>
+<p><strong>Our support progression:</strong> use Magnified Area I or Prolonged Duration I until the corresponding rank II is available, then replace rank I in the same numbered slot. Never socket both ranks together. These earlier alternatives are our additions to the sourced setups.</p>
+<p><strong>Shared minion option:</strong> <a href="https://poe2db.tw/us/Muster">Muster</a> remains an optional damage support in the listed minion recommendations, including sceptre-granted Warrior, but excluding Kelari and the campaign Cleric's utility pool. Keep existing links unless you choose a spare socket or a replacement; do not exceed the available sockets or add a second Muster to one skill. Its damage bonus depends on different active reviving minion types; it is not part of our Kelari setup. For Bind Spectre, this means the summoned minion after binding, not the capture action. Compatibility does not make it a healing, blessing, revival or Offering-buff upgrade.</p>
 <section id="djinn-gems-campaign" data-djinn-gem-panel aria-label="Campaign gem setup">
-<p>Numbered slots match the cutting table. Earlier support ranks remain useful until you find an upgrade. The table shows the intended progression: <strong>14-18 spells, 19+ Djinn after the trial</strong>. All four downloadable snapshots show every included skill and support at <strong>character levels 1-100</strong>, even before a gem is usable. Their names describe the intended stage, not visibility filters: manually choose the spell snapshot until the trial is complete, then the Djinn swap snapshot, then the later campaign snapshot. Entries marked <strong>58-100</strong> are our continuation additions, not changes to the earlier files. Recommendations are preparation targets, not guaranteed unlocks, rewards or available sockets.</p>
+<p>Numbered slots match the cutting table. Earlier support ranks remain useful until you find an upgrade. The table shows the intended progression: <strong>14-18 spells, 19+ Djinn after the trial</strong>. All four downloadable snapshots generally show included skills and supports at <strong>character levels 1-100</strong>, even before a gem is usable; Kelari's three additional 20+ support options in the two later planners appear at <strong>character levels 20-100</strong>. Their names describe the intended stage, not visibility filters: manually choose the spell snapshot until the trial is complete, then the Djinn swap snapshot, then the later campaign snapshot. Entries marked <strong>58-100</strong> are our continuation additions, not changes to the earlier files. Recommendations are preparation targets, not guaranteed unlocks, rewards or available sockets.</p>
 <table class="spark-skills" aria-label="Sand Djinn gems and supports">
   <thead><tr><th scope="col">Icon</th><th scope="col">Skill</th><th scope="col">Supports</th></tr></thead>
   <tbody>
@@ -1559,6 +1606,8 @@
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressspark.webp" alt="Spark" loading="lazy"></td>
         <td><strong>Spark</strong><br><em>Levels 1-5</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Unleash</span></div>
+          <div class="support-slot"><span class="int">Controlled Destruction</span></div>
+          <div class="support-slot"><span class="int">Zenith I</span></div>
           <p>Opening clear. At level 6, replace with Essence Drain. Move Unleash between this and the weapon spell for bossing.</p>
         </td>
       </tr>
@@ -1566,20 +1615,23 @@
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/fireballskillstaff.webp" alt="Firebolt" loading="lazy"></td>
         <td><strong>Firebolt</strong><br><em>Levels 1-13; weapon-granted</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Unleash</span></div>
+          <div class="support-slot"><span class="int">Controlled Destruction</span></div>
+          <div class="support-slot"><span class="int">Zenith I</span></div>
           <p>Weapon-granted option, not a normal skill-gem cut. Use a strong available weapon spell for early bosses; Chaos Bolt becomes the default fallback after the Rust King.</p>
         </td>
       </tr>
       <tr data-djinn-skill="Frost Bomb">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressfrostbomb.webp" alt="Frost Bomb" loading="lazy"></td>
         <td><strong>Frost Bomb</strong><br><em>Levels 1-5</em></td>
-        <td><em>No supports specified.</em>
-          <p>Opening utility from Renly. Not part of the later stage-specific skill lists; no support investment.</p>
+        <td><div class="support-slot"><span class="int">Magnified Area I</span></div>
+          <p>Opening utility from Renly. Not part of the later stage-specific skill lists.</p>
         </td>
       </tr>
       <tr data-djinn-skill="Contagion">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchcontagion.webp" alt="Contagion" loading="lazy"></td>
         <td><strong>Contagion</strong><br><em>Levels 1-18</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Unleash</span></div>
+          <div class="support-slot"><span class="int">Magnified Area I</span></div>
           <p>Clearfell skill reward. From level 6, use with Essence Drain and move Unleash here for clear. Do not spend skill-gem upgrades on it.</p>
         </td>
       </tr>
@@ -1598,10 +1650,19 @@
           <p>Shown in our build's recommendations from level 1 for pre-cutting when a suitable uncut gem is available. Equip from level 6 for main clear with Contagion. Upgrade ahead of Orb of Storms. From level 14, move the same Zenith I between ED for clear and Ember Fusillade for bosses.</p>
         </td>
       </tr>
+      <tr data-djinn-skill="Shred">
+        <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/druidfrozenclaws.webp" alt="Shred" loading="lazy"></td>
+        <td><strong>Shred</strong><br><em>Wolf talisman; weapon-granted</em></td>
+        <td><div class="support-slot"><span class="int">Concentrated Area</span> <em>[optional; Tier 1]</em></div>
+          <div class="support-slot"><span class="int">Magnified Area I</span> <em>[optional; Tier 1]</em></div>
+          <p>Granted by the wolf talisman used for Pounce, not a skill-gem cut. Included for preparation in all four campaign snapshots; use it only with the appropriate weapon equipped. These supports use available sockets and belong to different categories; do not duplicate a support category within a skill.</p>
+          <p>Area-support compatibility is checked through Shred's linked Ice Fragments effect. This does not change the campaign's main-skill rotation or Pounce links. Weapon-granted planner display still needs in-game confirmation; socket manually if necessary.</p>
+        </td>
+      </tr>
       <tr data-djinn-skill="Pounce">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/druidwolfleapattack.webp" alt="Pounce" loading="lazy"></td>
         <td><strong>Pounce</strong><br><em>Levels 6-100</em></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Mark for Death</span></div>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Mark for Death</span> / <span class="str">Mark for Death II</span> <em>[alternative tiers]</em></div>
           <div class="support-slot"><code>[2]</code> <span class="str">Prolonged Duration I</span> / <span class="str">Prolonged Duration II</span></div>
           <p>Cut from Lachlann reward; wolf talisman on weapon set 2. Do not spend gem upgrades on Pounce. At the Djinn swap add Mark for Death and duration. Meta gem: socket manually if the planner does not display it.</p>
         </td>
@@ -1616,8 +1677,8 @@
       <tr data-djinn-skill="Orb of Storms">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sorceressorbofstorms.webp" alt="Orb of Storms" loading="lazy"></td>
         <td><strong>Orb of Storms</strong><br><em>Levels 14-18</em></td>
-        <td><em>No supports specified.</em>
-          <p>Prepare with the Crowbell reward, use in the Ember stage. Upgrade after Essence Drain. The level 14-19 skill list assigns no supports, so none are added here.</p>
+        <td><div class="support-slot"><span class="dex">Overabundance I</span> <em>[optional]</em></div>
+          <p>Prepare with the Crowbell reward, use in the Ember stage. Upgrade after Essence Drain.</p>
         </td>
       </tr>
       <tr data-djinn-skill="Ember Fusillade">
@@ -1632,79 +1693,136 @@
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/lightningstormskill.webp" alt="Thunderstorm" loading="lazy"></td>
         <td><strong>Thunderstorm</strong><br><em>Levels 14-100</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Living Lightning</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="str">Prolonged Duration II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Magnified Area II</span></div>
-          <p>Cut from Vastiri Outskirts completion when available. KEEP GEM LEVEL 5: further levels increase attribute requirements without benefiting this utility setup. From the Djinn swap, use Living Lightning; later add duration and area with spare gems/sockets.</p>
+          <div class="support-slot"><code>[2]</code> <span class="str">Prolonged Duration I</span> / <span class="str">Prolonged Duration II</span></div>
+          <div class="support-slot"><code>[3]</code> <span class="int">Magnified Area I</span> / <span class="int">Magnified Area II</span></div>
+          <p>Cut from Vastiri Outskirts completion when available. KEEP GEM LEVEL 5: further levels increase attribute requirements without benefiting this utility setup. From the Djinn swap, use Living Lightning; later add Prolonged Duration I and Magnified Area I with spare gems/sockets, upgrading each to II when available.</p>
         </td>
       </tr>
       <tr data-djinn-skill="Kelari's Deception">
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Rolldodge.webp" alt="Kelari's Deception" loading="lazy"></td>
         <td><strong>Kelari's Deception</strong><br><em>Levels 19-100; ascendancy-granted</em></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="int">Bidding I</span> / <span class="int">Bidding II</span></div>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Bidding I</span> / <span class="int">Bidding II</span> <em>[II upgrades I; use one tier, never both]</em></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Magnified Area I</span> / <span class="int">Concentrated Area</span> / <span class="int">Magnified Area II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span></div>
-          <p>FIRST ASCENDANCY REQUIRED: level 19 is GuyThatDies's swap checkpoint, not an automatic unlock. Granted by the Kelari ascendancy setup, not cut. [1] Bidding; [2] Magnified Area for clear OR Concentrated Area for bosses; [3] Muster at level 36 once the socket is available. No second Fire Djinn is prescribed by this campaign guide.</p>
+          <div class="support-slot"><code>[3]</code> <span class="str">Heft</span> <em>[later; third support socket unlocked]</em></div>
+          <div class="support-slot"><span class="str">Brutality II</span> / <span class="str">Brutality III</span> <em>[optional alternatives; III becomes Pure Brutality in 1.0; use one tier in an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>20+ support options:</strong> <a href="https://poe2db.tw/us/Kurgals_Leash" class="lineage" title="Drop / trade only">Kurgal's Leash</a> and <a href="https://poe2db.tw/us/Voranas_Siege" class="lineage" title="Drop / trade only">Vorana's Siege</a>. These are replacements within available sockets, not extra simultaneous links.</p>
+          <p>Vorana's Siege replaces Magnified Area / Concentrated Area in slot [2], not alongside them. The Lineage gems are drop/trade options, not normal uncut supports: Kurgal's Leash requires level 25 and Vorana's Siege level 65. Recommendation visibility from level 20 is not an equip requirement.</p>
+          <p>FIRST ASCENDANCY REQUIRED: level 19 is GuyThatDies's swap checkpoint, not an automatic unlock. Granted by the Kelari ascendancy setup, not cut. [1] Bidding; [2] Magnified Area for clear OR Concentrated Area for bosses; [3] Heft once available and the third support socket is unlocked. Heft is our added progression target, not an extra available socket at the level-19 swap. No second Fire Djinn is prescribed by this campaign guide.</p>
         </td>
       </tr>
       <tr data-djinn-skill="Skeletal Warrior">
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchWarriorSkeleton.webp" alt="Skeletal Warrior" loading="lazy"></td>
         <td><strong>Skeletal Warrior</strong><br><em>Levels 20-100; sceptre-granted</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher I</span> / <span class="str">Armour Demolisher II</span> <em>[optional; requires an applicable armour-break source]</em></div>
+          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span> <em>[optional full-layout slot]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
           <p>Granted by the Rattling Sceptre, not cut from a gem. Included in the updated 20-58 snapshot and its 58-100 continuation.</p>
-        </td>
+          <p>Armour Demolisher remains an optional utility support only with an applicable armour-break source; it strengthens break rather than generating it. Use one tier as sockets allow; II replaces I, not an additional link.</p>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr data-djinn-skill="Skeletal Sniper">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witcharcherskeleton.webp" alt="Skeletal Sniper" loading="lazy"></td>
         <td><strong>Skeletal Sniper</strong><br><em>Levels 19-100</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="dex">Deadly Poison II</span> <em>[optional; Tier 4; 19 swap / 20-58 / 58-100 planners]</em></div>
+          <div class="support-slot"><span>Corrosion</span> <em>[optional; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Bidding II</span> <em>[optional; Tier 4; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher I</span> / <span class="str">Armour Demolisher II</span> <em>[optional; requires an applicable armour-break source]</em></div>
+          <div class="support-slot"><span class="str">Persistent Ground II</span> <em>[optional; Tier 5 in 1.0; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span> <em>[optional full-layout slot]</em></div>
           <p>First reviving minion at the swap. Last Gasp is a spare T1 investment. Level minion gems as useful; reserve Spirit for different active types once Muster is available.</p>
-        </td>
+          <p><a href="https://poe2db.tw/us/Persistent_Ground_II">Persistent Ground II</a> is the highest surviving tier in 1.0, with no added cost multiplier in the checked data. Ground surfaces cannot end before expiry, so poison clouds cannot be detonated. It replaces the previous ground-support option in all three Sniper planners.</p>
+          <p>Armour Demolisher remains an optional utility support only with an applicable armour-break source; it does not generate break itself. Its interaction with Corrosion's poison-based break is unverified. Use one tier as sockets allow; II replaces I, not an additional link.</p>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr data-djinn-skill="Skeletal Arsonist">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witcharsonistskeleton.webp" alt="Skeletal Arsonist" loading="lazy"></td>
         <td><strong>Skeletal Arsonist</strong><br><em>Levels 20-100</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="int">Feeding Frenzy II</span> <em>[optional]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="dex">Multishot II</span> <em>[optional]</em></div>
+          <div class="support-slot"><span class="int">Bidding II</span> <em>[optional; Tier 4; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
           <p>Add one if Spirit permits in the post-swap roster. Different active reviving types increase Muster damage; duplicates of one type do not add another type.</p>
-        </td>
+          <p>Multishot II adds projectiles with damage and skill-speed penalties. Last Gasp and Muster remain options; use only available sockets or swap a support rather than assuming every recommendation is equipped.</p>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr data-djinn-skill="Skeletal Frost Mage">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchfrostskeleton.webp" alt="Skeletal Frost Mage" loading="lazy"></td>
         <td><strong>Skeletal Frost Mage</strong><br><em>Levels 20-100</em></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Brittle Armour</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Freeze</span></div>
+          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span></div>
+          <div class="support-slot"><code>[4]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><code>[5]</code> <span class="int">Feeding Frenzy II</span> <em>[Tier 4; 1.0: 35% more minion damage, 30% more damage taken]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[alternative; later]</em></div>
           <p>Add one if Spirit permits. Campaign roster option, not a requirement to reserve every listed minion immediately.</p>
-        </td>
+          <p>Numbered supports show the priority order as gems and sockets become available, not five immediately available links. Alternatives replace a recommendation within available sockets; the whole pool is not equipped simultaneously.</p>
+          <p>Minion Mastery grants +1 level to the supported Minion skill.</p>
+          <p>Brittle Armour: Physical hits against enemies Frozen by the supported skill break armour while they remain Frozen. Do not combine with another Armour Break-category support.</p></td>
       </tr>
       <tr data-djinn-skill="Bind Spectre">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchbindspectre.webp" alt="Bind Spectre" loading="lazy"></td>
         <td><strong>Bind Spectre</strong><br><em>Levels 22-100</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
-          <p>Use the cheap wasp in Sandswept Marsh recommended by GuyThatDies. It adds a reviving minion type for Muster; no Powered Zealot farming or projectile-spell supports in this route. The gem unlock and reaching the zone are separate gates.</p>
-        </td>
+          <div class="support-slot"><span class="int">Feeding Frenzy II</span> <em>[optional; damageable bound minion]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher I</span> / <span class="str">Armour Demolisher II</span> <em>[optional; requires an applicable armour-break source]</em></div>
+          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span> <em>[optional full-layout slot]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p>Use Bloodthief Wasp in Sandswept Marsh. It adds a reviving minion type for Muster; no Powered Zealot farming or projectile-spell supports in this route. The gem unlock and reaching the zone are separate gates.</p>
+          <p>Armour Demolisher is an optional support for the bound Wasp, not the capture action. It requires an applicable armour-break source and does not generate break itself. Use one tier as sockets allow; II replaces I in the same slot. The capture-gem mapping failed for Bloodthief Wasp in-game. The planner now keeps Bind Spectre for cutting/capture and attaches six support options, including Minion Mastery, to the separate Summon Spectre base item; this corrected mapping still needs in-game confirmation.</p>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support for the bound minion, not the capture action; use a spare socket or replace a support.</p></td>
       </tr>
       <tr data-djinn-skill="Skeletal Reaver">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchreaverskeleton.webp" alt="Skeletal Reaver" loading="lazy"></td>
         <td><strong>Skeletal Reaver</strong><br><em>Levels 31-100</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="int">Feeding Frenzy II</span> <em>[optional]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher I</span> / <span class="str">Armour Demolisher II</span> <em>[optional; requires an applicable armour-break source]</em></div>
+          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span> <em>[optional full-layout slot]</em></div>
           <p>Another reviving type when a level 9 skill gem and sufficient Spirit are available.</p>
-        </td>
+          <div class="support-slot"><span class="int">Bidding II</span> <em>[optional; Tier 4; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p>Armour Demolisher remains an optional utility support only with an applicable armour-break source; it strengthens break rather than generating it. Use one tier as sockets allow; II replaces I, not an additional link.</p>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr data-djinn-skill="Skeletal Storm Mage">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchstormskeleton.webp" alt="Skeletal Storm Mage" loading="lazy"></td>
         <td><strong>Skeletal Storm Mage</strong><br><em>Levels 41-100</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="int">Feeding Frenzy II</span> <em>[optional]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Rapid Casting II</span> <em>[optional]</em></div>
+          <div class="support-slot"><span class="int">Bidding II</span> <em>[optional; Tier 4; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
           <p>Another reviving type when a level 11 skill gem and sufficient Spirit are available.</p>
+          <p>Rapid Casting II, Bidding II and Minion Mastery are additional recommendations, not automatic links. Last Gasp and Muster remain available; equip only what the current sockets permit.</p>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
+      </tr>
+      <tr data-djinn-skill="Skeletal Cleric">
+        <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchClericSkeleton.webp" alt="Skeletal Cleric" loading="lazy"></td>
+        <td><strong>Skeletal Cleric</strong><br><em>Optional later minion</em></td>
+        <td><div class="support-slot"><span class="str">Meat Shield II</span> <em>[optional; Tier 3]</em></div>
+          <div class="support-slot"><span class="int">Last Gasp</span> <em>[optional]</em></div>
+          <div class="support-slot"><span class="int">Deathmarch</span> <em>[optional; Tier 2]</em></div>
+          <div class="support-slot"><span class="int">Rapid Casting II</span> <em>[optional; Tier 4]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5]</em></div>
+          <p>All five options are actual support recommendations in the 20-58 and 58-100 planners, not five automatic links. Obtain each support and use an available socket or replace a support; early visibility is preparation, not availability.</p>
         </td>
       </tr>
       <tr data-djinn-skill="Skeletal Brute">
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchbruteskeleton.webp" alt="Skeletal Brute" loading="lazy"></td>
         <td><strong>Skeletal Brute</strong><br><em>Levels 52-100</em></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="str">Armour Break III</span> <em>[58-100]</em></div>
-          <div class="support-slot"><code>[3]</code> <span class="str">Armour Demolisher II</span> <em>[58-100]</em></div>
-          <div class="support-slot"><code>[4]</code> <span class="str">Heft</span> <em>[58-100; selected]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher I</span> / <span class="str">Armour Demolisher II</span> <em>[optional; II replaces I; requires an applicable armour-break source]</em></div>
+          <div class="support-slot"><code>[3]</code> <span class="str">Heft</span> <em>[later default]</em> / <span class="int">Muster</span> <em>[replacement option]</em></div>
+          <div class="support-slot"><span class="int">Bidding II</span> <em>[optional; Tier 4; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
           <p>Another reviving type when a level 13 skill gem and sufficient Spirit are available.</p>
-          <p>58-100: armour-breaking utility; first Lesser / Greater Jeweller target.</p>
-          <p><strong>Slot [4] alternatives - replace Heft, not extra links:</strong> <a href="https://poe2db.tw/us/Muster">Muster</a> (damage; 7% more per active reviving minion type, no added Spirit) / <a href="https://poe2db.tw/us/Blind_II">Blind II</a> (temporary defence) / <a href="https://poe2db.tw/us/Hulking_Minions">Hulking Minions</a> (last / future option; 30% more Spirit, only if no different minion type is sacrificed).</p>
+          <p>Both the 20-58 and 58-100 planners contain seven recommendation options, not seven simultaneous links. Start with Last Gasp and add supports as gems and sockets allow. Armour Demolisher tiers are alternatives in slot [2]; the support strengthens existing armour break but does not generate it.</p>
+          <p>Heft remains the preferred damage option in slot [3]; Muster replaces it, not an extra simultaneous support. Brute remains first for a Lesser Jeweller; Greater is an optional later upgrade with no fourth support prescribed here.</p>
         </td>
       </tr>
       <tr data-djinn-skill="Vulnerability">
@@ -1728,10 +1846,11 @@
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SorceressSummonSandDjinn.webp" alt="Kelari, the Tainted Sands" loading="lazy"></td>
         <td><strong>Kelari, the Tainted Sands</strong><br><em>Deception / Brutality</em></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="int">Bidding II</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="int">Muster</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Magnified Area II</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="str">Heft</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Bidding I</span> / <span class="int">Bidding II</span> <em>[II upgrades I; use one tier, never both]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Magnified Area I</span> / <span class="int">Magnified Area II</span></div>
+          <div class="support-slot"><code>[3]</code> <span class="str">Heft</span></div>
+          <div class="support-slot"><span class="str">Brutality II</span> / <span class="str">Brutality III</span> <em>[optional alternatives; III becomes Pure Brutality in 1.0; use one tier in an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SorceressSummonFireDjinn.webp" alt="Ruzhan, the Blazing Sword" loading="lazy"></td>
@@ -1739,55 +1858,66 @@
         <td><div class="support-slot"><code>[1]</code> <span class="int">Bidding II</span></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Muster</span></div>
           <div class="support-slot"><code>[3]</code> <span class="int">Concentrated Area</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="str">Fire Penetration II</span></div></td>
+          <div class="support-slot"><code>[4]</code> <span class="str">Fire Penetration II</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchPainOffering.webp" alt="Pain Offering" loading="lazy"></td>
         <td><strong>Pain Offering</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="int">Magnified Area II</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="str">Prolonged Duration II</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Magnified Area I</span> / <span class="int">Magnified Area II</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="str">Prolonged Duration I</span> / <span class="str">Prolonged Duration II</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Compatible with the summoned spike, but does not improve its Offering buff on other minions; not recommended as a buff upgrade.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/DruidSummonWolf.webp" alt="Wolf Pack" loading="lazy"></td>
         <td><strong>Wolf Pack</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Loyalty</span></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Last Gasp</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="str">Meat Shield II</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="str">Meat Shield II</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witcharcherskeleton.webp" alt="Skeletal Sniper" loading="lazy"></td>
         <td><strong>Skeletal Sniper</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
           <div class="support-slot"><code>[2]</code> <span class="dex">Rapid Attacks II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchWarriorSkeleton.webp" alt="Skeletal Warrior" loading="lazy"></td>
         <td><strong>Skeletal Warrior</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
           <div class="support-slot"><code>[2]</code> <span class="str">Meat Shield II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchreaverskeleton.webp" alt="Skeletal Reaver" loading="lazy"></td>
         <td><strong>Skeletal Reaver</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
           <div class="support-slot"><code>[2]</code> <span class="str">Meat Shield II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchClericSkeleton.webp" alt="Skeletal Cleric" loading="lazy"></td>
         <td><strong>Skeletal Cleric</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
           <div class="support-slot"><code>[2]</code> <span class="str">Meat Shield II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Compatible, but damage-only; does not improve healing or reviving. Keep the utility links unless deliberately choosing a replacement.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchstormskeleton.webp" alt="Skeletal Storm Mage" loading="lazy"></td>
         <td><strong>Skeletal Storm Mage</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Rapid Casting II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="dex">Shock</span></div></td>
+          <div class="support-slot"><span class="int">Bidding II</span> <em>[optional; Tier 4; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchbindspectre.webp" alt="Bind Spectre" loading="lazy"></td>
@@ -1795,18 +1925,20 @@
         <td><div class="support-slot"><code>[1]</code> <span class="int">Wildshards II</span></div>
           <div class="support-slot"><code>[2]</code> <span class="dex">Pierce II</span></div>
           <div class="support-slot"><code>[3]</code> <span class="dex">Shock</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="dex">Projectile Acceleration III</span></div></td>
+          <div class="support-slot"><code>[4]</code> <span class="dex">Projectile Acceleration III</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support for the bound minion, not the capture action; use a spare socket or replace a support.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/convalescenceskillicon.webp" alt="Convalescence" loading="lazy"></td>
         <td><strong>Convalescence</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Prolonged Duration II</span></div>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Prolonged Duration I</span> / <span class="str">Prolonged Duration II</span></div>
           <div class="support-slot"><code>[2]</code> <span class="dex">Second Wind III</span></div>
           <div class="support-slot"><code>[3]</code> <span class="dex">Cooldown Recovery II</span></div></td>
       </tr>
     </tbody>
   </table>
-  <p><strong>Crucial:</strong> use one of each listed minion type for Muster, within your Spirit budget. The spectre is the lightning-projectile Powered Zealot from Etched Ravine, not an arbitrary spectre. The source drops Pounce / Thunderstorm only after anointing <strong>Splintering Force</strong>; until then retain their campaign utility. Its CI transition also requires enough Spirit for Convalescence on both weapon sets. Do not copy CI before your ES gear is ready.</p>
+  <p><strong>Crucial:</strong> use one of each listed minion type for the remaining Muster-supported minions, within your Spirit budget; this is not a Kelari support recommendation. The spectre is the lightning-projectile Powered Zealot from Etched Ravine, not an arbitrary spectre. The source drops Pounce / Thunderstorm only after anointing <strong>Splintering Force</strong>; until then retain their campaign utility. Its CI transition also requires enough Spirit for Convalescence on both weapon sets. Do not copy CI before your ES gear is ready.</p>
   <p><strong>Bossing:</strong> wait for Archon of Undeath, apply Pain Offering and Kelari's Brutality, then chain Deception. The author's later stages add Lineage gems and Dominion; those are not included in this budget snapshot.</p>
 </section>
 
@@ -1819,23 +1951,28 @@
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SorceressSummonSandDjinn.webp" alt="Kelari, the Tainted Sands" loading="lazy"></td>
         <td><strong>Kelari, the Tainted Sands</strong><br><em>Deception / Brutality</em></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="int">Muster</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="int">Bidding III</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Hulking Minions</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="int">Magnified Area II</span> <em>[clear]</em> / <span class="int">Concentrated Area</span> <em>[boss swap]</em></div>
-          <div class="support-slot"><code>[5]</code> <span class="lineage" title="Drop / trade only">Kurgal's Leash</span> / <span class="str">Execute II</span> <em>[SSF substitution from author]</em></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Bidding I</span> / <span class="int">Bidding II</span> / <span class="int">Bidding III</span> <em>[I remains an option; II upgrades I; III is the source target; use only one tier]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Hulking Minions</span></div>
+          <div class="support-slot"><code>[3]</code> <span class="int">Magnified Area I</span> / <span class="int">Magnified Area II</span> <em>[clear]</em> / <span class="int">Concentrated Area</span> <em>[boss swap]</em></div>
+          <div class="support-slot"><code>[4]</code> <span class="lineage" title="Drop / trade only">Kurgal's Leash</span></div>
+          <div class="support-slot"><span class="str">Brutality II</span> / <span class="str">Brutality III</span> <em>[optional alternatives; III becomes Pure Brutality in 1.0; use one tier in an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SorceressSummonWaterDjinn.webp" alt="Navira, the Last Mirage" loading="lazy"></td>
         <td><strong>Navira, the Last Mirage</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Prolonged Duration II</span></div>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Prolonged Duration I</span> / <span class="str">Prolonged Duration II</span></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Rapid Casting II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Bidding III</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="int">Bidding III</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Compatible, but damage-only; not a healing or blessing upgrade. Keep the utility links unless deliberately choosing a replacement.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SorceressSummonFireDjinn.webp" alt="Ruzhan, the Blazing Sword" loading="lazy"></td>
         <td><strong>Ruzhan, the Blazing Sword</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Efficiency II</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Efficiency II</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchbindspectre.webp" alt="Bind Spectre" loading="lazy"></td>
@@ -1844,75 +1981,84 @@
           <div class="support-slot"><code>[2]</code> <span class="int">Wildshards II</span></div>
           <div class="support-slot"><code>[3]</code> <span class="dex">Pierce III</span></div>
           <div class="support-slot"><code>[4]</code> <span class="dex">Overcharge</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="lineage" title="Drop / trade only">Tecrod's Revenge</span></div></td>
+          <div class="support-slot"><code>[5]</code> <span class="lineage" title="Drop / trade only">Tecrod's Revenge</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witcharsonistskeleton.webp" alt="Skeletal Arsonist" loading="lazy"></td>
         <td><strong>Skeletal Arsonist</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Break III</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Last Gasp</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Demolisher II</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchreaverskeleton.webp" alt="Skeletal Reaver" loading="lazy"></td>
         <td><strong>Skeletal Reaver</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Break III</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Last Gasp</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Demolisher II</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witcharcherskeleton.webp" alt="Skeletal Sniper" loading="lazy"></td>
         <td><strong>Skeletal Sniper</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Break III</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Last Gasp</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Demolisher II</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchbruteskeleton.webp" alt="Skeletal Brute" loading="lazy"></td>
         <td><strong>Skeletal Brute</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Break III</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Last Gasp</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Demolisher II</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchWarriorSkeleton.webp" alt="Skeletal Warrior" loading="lazy"></td>
         <td><strong>Skeletal Warrior</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Break III</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="str">Armour Demolisher II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Last Gasp</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Armour Demolisher II</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Last Gasp</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Optional damage support: use a spare socket or replace a support, not an extra link.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchstormskeleton.webp" alt="Skeletal Storm Mage" loading="lazy"></td>
         <td><strong>Skeletal Storm Mage</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="dex">Shock</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="dex">Overcharge</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Muster</span></div>
+          <div class="support-slot"><span class="int">Bidding II</span> <em>[optional; Tier 4; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchClericSkeleton.webp" alt="Skeletal Cleric" loading="lazy"></td>
         <td><strong>Skeletal Cleric</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Rapid Casting II</span></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Last Gasp</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="str">Meat Shield II</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="str">Meat Shield II</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Compatible, but damage-only; does not improve healing or reviving. Keep the utility links unless deliberately choosing a replacement.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchfrostskeleton.webp" alt="Skeletal Frost Mage" loading="lazy"></td>
         <td><strong>Skeletal Frost Mage</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Last Gasp</span></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Feeding Frenzy II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/ExpeditionRunicFortress.webp" alt="Refutation" loading="lazy"></td>
         <td><strong>Refutation</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="str">Prolonged Duration II</span></div>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Prolonged Duration I</span> / <span class="str">Prolonged Duration II</span></div>
           <div class="support-slot"><code>[2]</code> <span class="dex">Cooldown Recovery II</span></div>
           <div class="support-slot"><code>[3]</code> <span class="int">Rapid Casting II</span></div></td>
       </tr>
     </tbody>
   </table>
   <p><strong>Crucial:</strong> Dominion is the gate for the advertised continuous Archon / Deception playstyle. It uses <strong>Potent Liquid Contempt + Concentrated Liquid Suffering + Concentrated Liquid Isolation</strong>, not Ancient emotions. Without it, use the source's Fire/Sand Pre Dominion variant rather than assuming permanent uptime. Use Ruzhan's Brand to trigger Archon when needed; keep casting Kelari's Brutality for Critical Weakness and to activate Kurgal's Leash if equipped.</p>
-  <p><strong>SSF / low-trade:</strong> the author explicitly offers Execute II instead of Kurgal's Leash. Tecrod's Revenge is still a Lineage drop in the displayed spectre setup; do not treat this exact five-support spectre as a guaranteed league-start loadout. Use one of each minion; Powered Zealot is the Spark variant from Etched Ravine. The author allows replacing a skeleton with Convalescence for recovery. Unspec Heavy Buffer when switching to CI. Expensive showcased gear such as Mageblood is not a purchase requirement here; follow the source's rare-gear alternatives.</p>
+  <p><strong>SSF / low-trade:</strong> Kurgal's Leash and Tecrod's Revenge are Lineage drops in the displayed setups; do not treat these exact links as guaranteed league-start loadouts. Kelari's optional Brutality tiers are our additions, not source-author defaults or equivalent replacements for Lineage effects. Use one of each minion; Powered Zealot is the Spark variant from Etched Ravine. The author allows replacing a skeleton with Convalescence for recovery. Unspec Heavy Buffer when switching to CI. Expensive showcased gear such as Mageblood is not a purchase requirement here; follow the source's rare-gear alternatives.</p>
 </section>
 
 <section id="djinn-gems-phaze" data-djinn-gem-panel aria-labelledby="djinn-phaze-heading" hidden>
@@ -1924,11 +2070,12 @@
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SorceressSummonSandDjinn.webp" alt="Kelari, the Tainted Sands" loading="lazy"></td>
         <td><strong>Kelari, the Tainted Sands</strong><br><em>Deception / Brutality</em></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="int">Bidding II</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="int">Muster</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Hulking Minions</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="lineage" title="Drop / trade only">Kurgal's Leash</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="lineage" title="Drop / trade only">Vorana's Siege</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Bidding I</span> / <span class="int">Bidding II</span> <em>[II upgrades I; use one tier, never both]</em></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Hulking Minions</span></div>
+          <div class="support-slot"><code>[3]</code> <span class="lineage" title="Drop / trade only">Kurgal's Leash</span></div>
+          <div class="support-slot"><code>[4]</code> <span class="lineage" title="Drop / trade only">Vorana's Siege</span></div>
+          <div class="support-slot"><span class="str">Brutality II</span> / <span class="str">Brutality III</span> <em>[optional alternatives; III becomes Pure Brutality in 1.0; use one tier in an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SorceressSummonFireDjinn.webp" alt="Ruzhan, the Blazing Sword" loading="lazy"></td>
@@ -1937,7 +2084,8 @@
           <div class="support-slot"><code>[2]</code> <span class="int">Muster</span></div>
           <div class="support-slot"><code>[3]</code> <span class="str">Long Fuse II</span></div>
           <div class="support-slot"><code>[4]</code> <span class="int">Hulking Minions</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="int">Magnified Area II</span></div></td>
+          <div class="support-slot"><code>[5]</code> <span class="int">Magnified Area I</span> / <span class="int">Magnified Area II</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchreaverskeleton.webp" alt="Skeletal Reaver" loading="lazy"></td>
@@ -1946,16 +2094,17 @@
           <div class="support-slot"><code>[2]</code> <span class="int">Muster</span></div>
           <div class="support-slot"><code>[3]</code> <span class="int">Feeding Frenzy II</span></div>
           <div class="support-slot"><code>[4]</code> <span class="str">Minion Splash II</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="str">Armour Break III</span></div></td>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          </td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchstormskeleton.webp" alt="Skeletal Storm Mage" loading="lazy"></td>
         <td><strong>Skeletal Storm Mage</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="dex">Shock</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="dex">Overcharge</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Muster</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="int">Feeding Frenzy II</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="dex">Lightning Attunement</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Muster</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Feeding Frenzy II</span></div>
+          <div class="support-slot"><code>[3]</code> <span class="dex">Lightning Attunement</span></div>
+          <div class="support-slot"><span class="int">Bidding II</span> <em>[optional; Tier 4; use an available socket or replace a support]</em></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchbindspectre.webp" alt="Bind Spectre" loading="lazy"></td>
@@ -1964,25 +2113,26 @@
           <div class="support-slot"><code>[2]</code> <span class="dex">Pierce III</span></div>
           <div class="support-slot"><code>[3]</code> <span class="int">Feeding Frenzy II</span></div>
           <div class="support-slot"><code>[4]</code> <span class="int">Wildshards II</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="dex">Projectile Acceleration II</span></div></td>
+          <div class="support-slot"><code>[5]</code> <span class="dex">Projectile Acceleration II</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witcharcherskeleton.webp" alt="Skeletal Sniper" loading="lazy"></td>
         <td><strong>Skeletal Sniper</strong></td>
         <td><div class="support-slot"><code>[1]</code> <span class="int">Muster</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="int">Feeding Frenzy II</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="dex">Deadly Poison II</span></div>
           <div class="support-slot"><code>[3]</code> <span class="dex">Multishot II</span></div>
           <div class="support-slot"><code>[4]</code> <span class="str">Heft</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="str">Armour Break III</span></div></td>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          </td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witchfrostskeleton.webp" alt="Skeletal Frost Mage" loading="lazy"></td>
         <td><strong>Skeletal Frost Mage</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="int">Rapid Casting II</span></div>
-          <div class="support-slot"><code>[2]</code> <span class="int">Muster</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Cold Attunement</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="dex">Multishot II</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="int">Concentrated Area</span></div></td>
+        <td><div class="support-slot"><code>[1]</code> <span class="int">Muster</span></div>
+          <div class="support-slot"><code>[2]</code> <span class="int">Cold Attunement</span></div>
+          <div class="support-slot"><code>[3]</code> <span class="int">Concentrated Area</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/witcharsonistskeleton.webp" alt="Skeletal Arsonist" loading="lazy"></td>
@@ -1991,14 +2141,16 @@
           <div class="support-slot"><code>[2]</code> <span class="int">Muster</span></div>
           <div class="support-slot"><code>[3]</code> <span class="dex">Multishot II</span></div>
           <div class="support-slot"><code>[4]</code> <span class="int">Feeding Frenzy II</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="str">Heft</span></div></td>
+          <div class="support-slot"><code>[5]</code> <span class="str">Heft</span></div>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchClericSkeleton.webp" alt="Skeletal Cleric" loading="lazy"></td>
         <td><strong>Skeletal Cleric</strong></td>
-        <td><div class="support-slot"><code>[1]</code> <span class="lineage" title="Drop / trade only">Brutus' Brain</span></div>
+        <td><div class="support-slot"><code>[1]</code> <span class="str">Meat Shield II</span></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Rapid Casting II</span></div>
-          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div></td>
+          <div class="support-slot"><code>[3]</code> <span class="int">Minion Mastery</span></div>
+          <p><strong>Support option:</strong> <span class="int">Muster</span> - Compatible, but damage-only; does not improve healing or reviving. Keep the utility links unless deliberately choosing a replacement.</p></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/4K/elementalweakness.webp" alt="Elemental Weakness" loading="lazy"></td>
@@ -2006,7 +2158,7 @@
         <td><div class="support-slot"><code>[1]</code> <span class="int">Heightened Curse</span></div>
           <div class="support-slot"><code>[2]</code> <span class="str">Efficiency II</span></div>
           <div class="support-slot"><code>[3]</code> <span class="int">Focused Curse</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="int">Magnified Area II</span></div>
+          <div class="support-slot"><code>[4]</code> <span class="int">Magnified Area I</span> / <span class="int">Magnified Area II</span></div>
           <div class="support-slot"><code>[5]</code> <span class="int">Cursed Ground</span></div></td>
       </tr>
       <tr>
@@ -2016,7 +2168,7 @@
           <div class="support-slot"><code>[2]</code> <span class="dex">Overabundance I</span></div>
           <div class="support-slot"><code>[3]</code> <span class="int">Spell Echo</span></div>
           <div class="support-slot"><code>[4]</code> <span class="dex">Cooldown Recovery II</span></div>
-          <div class="support-slot"><code>[5]</code> <span class="int">Magnified Area II</span></div></td>
+          <div class="support-slot"><code>[5]</code> <span class="int">Magnified Area I</span> / <span class="int">Magnified Area II</span></div></td>
       </tr>
       <tr>
         <td><img src="https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/WitchWarriorSkeleton.webp" alt="Skeletal Warrior" loading="lazy"></td>
@@ -2024,12 +2176,13 @@
         <td><div class="support-slot"><code>[1]</code> <span class="dex">Culling Strike II</span></div>
           <div class="support-slot"><code>[2]</code> <span class="int">Hulking Minions</span></div>
           <div class="support-slot"><code>[3]</code> <span class="int">Muster</span></div>
-          <div class="support-slot"><code>[4]</code> <span class="str">Armour Break III</span></div></td>
+          <div class="support-slot"><span class="int">Minion Mastery</span> <em>[optional; Tier 5; use an available socket or replace a support]</em></div>
+          </td>
       </tr>
     </tbody>
   </table>
   <p><strong>Crucial:</strong> one of each minion, but <strong>two Clerics</strong>; spare Spirit goes to spectres. Use the Spark Powered Zealot from Etched Ravine. This version adds curse / exposure buttons for bossing. The guide reports Ruzhan's triggered exposure overriding Frost Bomb's stronger exposure and advises placing Frost Bomb slightly away from the boss so Ruzhan's attack misses; treat this as a source-reported, patch-sensitive caveat.</p>
-  <p><strong>SSF / low-trade:</strong> Kurgal's Leash and Vorana's Siege are acquisition gates for these exact main links, not ordinary gem cuts; stay with the SSF entry links while farming. Brutus' Brain on Cleric is also a later upgrade. Preserve reliable armour break: the author recommends Armour Break III on Kelari early, then Splintering Force, and only later Dominion with another armour-break source. Do not assume the listed skeleton links fully replace Kelari's instant armour break. Uul-Netol's Embrace is an expensive alternative, not a league-start requirement.</p>
+  <p><strong>SSF / low-trade:</strong> Kurgal's Leash and Vorana's Siege are acquisition gates for these exact main links, not ordinary gem cuts; stay with the SSF entry links while farming. Cleric now recommends Meat Shield II, an ordinary Tier 3 support. Preserve reliable armour break: the source's later progression uses Splintering Force, then Dominion with another armour-break source. The obsolete early support recommendation has been removed; no replacement is prescribed here. Do not assume the listed skeleton links fully replace Kelari's instant armour break. Uul-Netol's Embrace is an expensive alternative, not a league-start requirement.</p>
 </section>
 </div><!-- #djinn-gem-variants -->
 
@@ -2041,8 +2194,8 @@
     <tr><td>Levels 6-13</td><td>Replace Spark with Essence Drain + Contagion. ED gets Zenith I / Chain I; move Unleash onto Contagion for clear or onto your weapon spell for bosses. Cut Pounce from Lachlann and prepare Orb of Storms from Crowbell.</td><td>Upgrade ED before Orb of Storms. Do not spend upgrades on Contagion or Pounce. Add Arctic Armour at 10 if Spirit permits.</td></tr>
     <tr><td>Level 14 to first trial</td><td>Cut Ember Fusillade from Leitis for single target with Controlled Destruction. Move Zenith I from ED to Ember for bosses and back for clear. Use the prepared Orb of Storms.</td><td>Save the Executioner / Gallows support rewards for Magnified Area I and Concentrated Area at the Djinn swap. These are alternatives in one slot.</td></tr>
     <tr><td>Act 2, first ascendancy around 19</td><td>Swap to Kelari / Deception, Pounce, Thunderstorm and Skeletal Sniper. Follow the author's swap tree, equip sceptre + shield and prioritize +1 minion level on sceptre / helmet.</td><td>Complete the trial first, then manually select the level-19 snapshot. If delayed past 19, keep the spell snapshot selected until ready; its gem recommendations remain visible at all levels.</td></tr>
-    <tr><td>After the swap</td><td>Bidding I goes in Deception [1]. Use Magnified Area I in [2] for clear or Concentrated Area for bosses. Pounce uses Mark for Death / duration; Thunderstorm uses Living Lightning.</td><td>Keep Thunderstorm at gem level 5. Pounce needs the wolf talisman on weapon swap. Retire Arctic Armour to free Spirit for the new roster.</td></tr>
-    <tr><td>Act 3 / level 36</td><td>Source T3 order: Magnified Area II from the Sandswept Marsh league reward, then Muster from the Venom Crypts sarcophagus. Add Muster in Deception [3] at 36, once the socket is unlocked.</td><td>Use a cheap Sandswept Marsh wasp for Bind Spectre. Muster counts different active reviving types, not repeated copies of one type. A league reward may differ outside this event.</td></tr>
+    <tr><td>After the swap</td><td>Bidding I goes in Deception [1]. Use Magnified Area I in [2] for clear or Concentrated Area for bosses. Pounce uses Mark for Death / Prolonged Duration I, upgrading to II; Thunderstorm starts with Living Lightning, then adds Prolonged Duration I and Magnified Area I in spare sockets before their II upgrades.</td><td>Keep Thunderstorm at gem level 5. Pounce needs the wolf talisman on weapon swap. Retire Arctic Armour to free Spirit for the new roster.</td></tr>
+    <tr><td>Act 3 / level 36</td><td>Upgrade Deception's area slot with Magnified Area II from the source's Sandswept Marsh league reward. Muster from the Venom Crypts sarcophagus remains an option for the other listed minions, not Kelari.</td><td>Use a cheap Sandswept Marsh wasp for Bind Spectre. Follow the remaining minions' support recommendations within available sockets. A league reward may differ outside this event.</td></tr>
     <tr><td>Act 4 / interludes</td><td>Take Bidding II from Isle of Kin's Beast Pen. Add different minion types as skill gems and Spirit allow: Sniper, Arsonist, Frost Mage, Spectre, Reaver, Storm Mage and Brute.</td><td>Don't try to reserve the whole roster before you can afford it. Thunderstorm's extra duration / area links are spare-gem utility, not a reason to delay core damage.</td></tr>
     <tr><td>Passive routing / campaign exit</td><td>Use the author's target trees included in our three snapshots. The later guide routes through Bringer of Order, then Pure Energy / Dampening Shield, then Heavy Buffer, refunding the superseded travel attributes.</td><td>No Fire Djinn, Pain Offering, Powered Zealot farming or Lineage shopping is added to this campaign setup. Choose an endgame transition separately.</td></tr>
   </tbody>
@@ -2050,7 +2203,7 @@
 <div class="meta">
   <p><strong>Before ascendancy:</strong> ED + Contagion clears packs; weapon spells, then Ember Fusillade, handle single target. Unleash and Zenith destinations in the table are <strong>gem transfers</strong>, not instructions to cut duplicates for every opening skill.</p>
   <p><strong>After ascendancy:</strong> use Pounce to mark, Thunderstorm for lightning utility / Living Lightning, then Deception. Swap the area support for bossing. Consecutive Deception casts benefit from surviving clones; learn the cooldown rhythm rather than importing a different build's rotation.</p>
-  <p><strong>Spirit:</strong> one of each affordable reviving minion type improves Muster. Last Gasp supports those minions; it is not a support for the invulnerable Djinn itself. The level-20-to-58 source list is a progression target, not a claim that every minion fits at level 20.</p>
+  <p><strong>Spirit:</strong> the remaining Muster-supported minions use the affordable reviving roster; Kelari no longer has a Muster recommendation. Last Gasp supports those minions; it is not a support for the invulnerable Djinn itself. The level-20-to-58 source list is a progression target, not a claim that every minion fits at level 20.</p>
 </div>
 
 <h2 class="page-heading">Sand Djinn - Scaling and Gear Checks</h2>
@@ -2065,18 +2218,31 @@
   <ul>
     <li><a href="Builld%20Ideas/Sand%20Djinn/1%20to%2019%20Djinn.build" download>1 to 19 Djinn</a>: combines all skills and supports from the first three exports, with duplicate entries merged, plus Thunderstorm / Living Lightning from the Djinn swap snapshot and Prolonged Duration I for Pounce for early preparation. Keep Thunderstorm at gem level 5. Uses the final pre-Djinn (14-19) tree as one static target. Equipment notes preserve the three stages' recommendations together.</li>
     <li><a href="Builld%20Ideas/Sand%20Djinn/19%20Djinn%20swap.build" download>19 Djinn swap</a>: the author's swap snapshot, renamed with all skill/support ranges set to 1-100. Tree and equipment recommendations are copied unchanged.</li>
-    <li><a href="Builld%20Ideas/Sand%20Djinn/20-58%20Djinn.build" download>20-58 Djinn</a>: the author's later campaign snapshot, renamed with all skill/support ranges set to 1-100. Now includes the sceptre-granted Skeletal Warrior with Last Gasp. Pounce and Thunderstorm also recommend Prolonged Duration I as an alternative until Prolonged Duration II is available; do not equip both ranks together. Tree and equipment recommendations are copied unchanged.</li>
-    <li><a href="Builld%20Ideas/Sand%20Djinn/58-100%20Djinn.build" download>58-100 Djinn</a>: our continuation of the updated 20-58 snapshot. Adds Armour Break III, Armour Demolisher II and Heft alongside Skeletal Brute's existing Last Gasp, plus Vulnerability / Efficiency II. Brute is first for Lesser and Greater Jeweller's Orbs. Slot [4] alternatives are notes only, not additional equipped supports. Tree, equipment and level filters remain unchanged.</li>
+    <li><a href="Builld%20Ideas/Sand%20Djinn/20-58%20Djinn.build" download>20-58 Djinn</a>: the author's later campaign snapshot, renamed with all skill/support ranges set to 1-100. Now includes the sceptre-granted Skeletal Warrior with Last Gasp. Kelari and Thunderstorm recommend Magnified Area I before II; Pounce and Thunderstorm recommend Prolonged Duration I before II. Each rank pair is an alternative for one slot, never simultaneous links. Tree and equipment recommendations are copied unchanged.</li>
+    <li><a href="Builld%20Ideas/Sand%20Djinn/58-100%20Djinn.build" download>58-100 Djinn</a>: our continuation of the updated 20-58 snapshot. Retains Last Gasp and Heft for Brute, optional Armour Demolisher I / II where an applicable armour-break source exists, and Muster as an alternative to Heft, plus Vulnerability / Efficiency II. Brute is first for a Lesser Jeweller; Greater remains an optional later upgrade with no fourth support prescribed. Both later planners contain seven Brute options, including optional Bidding II and Minion Mastery; Demolisher tiers share a slot. Tree, equipment and level filters remain unchanged.</li>
   </ul>
-  <p><strong>How to read these:</strong> trees are full source targets, not an instruction to allocate every node at the stage's first level. Only gem recommendations are unfiltered across levels 1-100; equipment retains its existing level filters. Shared Unleash / Zenith recommendations are gem transfers, and Concentrated / Magnified Area are alternatives, not simultaneous links.</p>
+  <p><strong>Planner support options:</strong> the 19 swap, 20-58 and 58-100 files retain actual Muster support recommendation entries for their other minion-summoning skills, excluding Kelari and Cleric. Cleric's options are Meat Shield II, Last Gasp, Deathmarch, Rapid Casting II and Minion Mastery. Notes explain optional use rather than extra simultaneous links. The 58-100 Brute retains Heft as its preferred damage option; Muster is a replacement for Heft. Bound-Spectre supports now use the separate Summon Spectre item entry, while Bind Spectre remains a capture recommendation without minion supports. The two later files also list Magnified Area I / II and Prolonged Duration I / II as same-slot alternatives, with no automatic level-based switching.</p>
+  <p><strong>How to read these:</strong> trees are full source targets, not an instruction to allocate every node at the stage's first level. Gem recommendations generally span levels 1-100; Kelari's Kurgal's Leash and Vorana's Siege options use character levels 20-100 in the two later planners. Equipment retains its existing level filters. Shared Unleash / Zenith recommendations are gem transfers, and Concentrated / Magnified Area are alternatives, not simultaneous links.</p>
+  <p><strong>Kelari slot [3]:</strong> the 19 swap, 20-58 and 58-100 planners retain Heft after Bidding [1] and the Magnified Area / Concentrated Area alternatives [2]. Rank and clear/boss alternatives do not consume extra numbered slots. Obtain Heft and unlock Kelari's third support socket before using it. Muster and Execute II have been removed from Kelari, including the maintained endgame comparison rows; remaining supports keep their relative order.</p>
+  <p><strong>Shred preparation:</strong> all four Sand Djinn planners include <a href="https://poe2db.tw/us/Shred">Shred</a> under <code>Metadata/Items/Gem/SkillGemWolfShred</code>, with actual <a href="https://poe2db.tw/us/Concentrated_Area">Concentrated Area</a> and <a href="https://poe2db.tw/us/Magnified_Area_I">Magnified Area I</a> support entries at levels 1-100. <a href="https://www.poe2wiki.net/wiki/Shred">The wiki identifies it as an inherent talisman skill</a>; our existing wolf/Pounce setup determines its placement, not a new gem unlock. PoE2DB recommends Magnified Area I, while its parent-only compatibility list omits the area supports. <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Data/Gems.lua">Public PoB gem data</a> links Shred to Ice Fragments; <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Data/Skills/other.lua">that effect has the Area type</a> required by both supports. This supports the recommendations, but does not confirm the game's weapon-granted recommendation display.</p>
+  <p><strong>Kelari's Bidding options:</strong> Bidding I is an actual recommendation in every post-trial planner, visible at levels 1-100 for preparation. The 20-58 and 58-100 files also retain Bidding II as its upgrade alternative in slot [1]; use one tier, never both. The swap file keeps its existing Bidding I entry. Lower-tier choices in the endgame comparisons are our preparation options, not changes to source-author targets.</p>
+  <p><strong>Kelari's Brutality options:</strong> all three post-trial planners contain actual <a href="https://poe2db.tw/us/Brutality_II">Brutality II</a> (Tier 2) and <a href="https://poe2db.tw/us/Brutality_III">Brutality III</a> (Tier 5; renamed <strong>Pure Brutality</strong> in 1.0) entries under Kelari's parent skill. PoE2DB lists Kelari as supported by both. These are optional same-category alternatives, never simultaneous links: use one in an available socket or replace a support. Early planner visibility is preparation, not availability. The additions to comparison rows are ours, not new source-author defaults; III is not restored on other minions.</p>
+  <p><strong>Kelari's Lineage recommendations:</strong> the 20-58 and 58-100 files include Kurgal's Leash and Vorana's Siege as actual support entries using their base-item IDs, just like ordinary supports. Both options are compatible with Kelari in PoE2DB. The files retain the remaining default supports; actual in-game display of these Lineage recommendations still needs confirmation.</p>
+  <p><strong>Feeding Frenzy / Cleric options:</strong> the two later planners retain <a href="https://poe2db.tw/us/Feeding_Frenzy_II">Feeding Frenzy II</a> for Arsonist, Reaver, Storm Mage and the bound Spectre, as well as Frost Mage's priority listed below. Use a spare socket or replace a support, not extra simultaneous links. The bound Wasp meets the support's damageable-minion condition, but custom bound-gem display remains unconfirmed. Sniper instead recommends <a href="https://poe2db.tw/us/Deadly_Poison_II">Deadly Poison II</a> (Tier 4) as an actual support entry in the 19-swap, 20-58 and 58-100 planners; early visibility is preparation, not availability. <a href="https://poe2db.tw/us/Skeletal_Cleric">Skeletal Cleric</a> now includes <a href="https://poe2db.tw/us/Meat_Shield_II">Meat Shield II</a>, <a href="https://poe2db.tw/us/Last_Gasp">Last Gasp</a>, <a href="https://poe2db.tw/us/Deathmarch">Deathmarch</a>, <a href="https://poe2db.tw/us/Rapid_Casting_II">Rapid Casting II</a> and <a href="https://poe2db.tw/us/Minion_Mastery">Minion Mastery</a> as actual support entries in both later planners. PoE2DB lists Cleric as supported by each; in-game recommendation display has not been tested.</p>
+  <p><strong>Brute recommendation options:</strong> the 20-58 and 58-100 files each retain Last Gasp, Armour Demolisher I / II, Muster and Heft, plus <a href="https://poe2db.tw/us/Bidding_II">Bidding II</a> (Tier 4) and <a href="https://poe2db.tw/us/Minion_Mastery">Minion Mastery</a> (Tier 5) as actual support entries. These seven options are a recommendation pool, not simultaneous links. Optional supports use available sockets or replace a support; the existing priorities remain unchanged. Demolisher is optional, requires an applicable armour-break source and does not generate break itself. Its tiers replace one another; Muster replaces Heft. The lower-tier Demolisher ID was checked against <a href="https://poe2db.tw/us/Armour_Demolisher_I">Armour Demolisher I</a>.</p>
+  <p><strong>Minion Mastery coverage:</strong> the Sand Djinn planners include one optional Tier 5 Minion Mastery entry for each included minion parent: Kelari, the eight skeletal types and the bound Spectre wherever present. It is not attached to the capture-only Bind Spectre entry. The website's minion rows, including sourced comparisons, also offer it without changing their numbered priorities; these optional additions are ours, not new source-author defaults. Use an available socket or replace a support, and use only one support from its category per skill. Existing gem display limitations still apply to the bound Spectre and item-granted skills.</p>
+  <p><strong>Additional minion armour options:</strong> sceptre-granted Skeletal Warrior, Skeletal Sniper, Skeletal Reaver and the bound Spectre retain both Armour Demolisher tiers as actual optional recommendations wherever those skills appear in the post-trial planners, including the 19-swap Sniper. Last Gasp and Muster remain. Demolisher strengthens armour break rather than supplying it alone, so it requires an applicable source; its interaction with Corrosion's poison-based break is unverified. The corrected bound-Wasp item mapping still needs in-game confirmation.</p>
+  <p><strong>Bound Spectre item mapping:</strong> the previous custom recommendations under <code>Metadata/Items/Gems/SkillGemBindSpectre</code> did not appear for Bloodthief Wasp, although the game's default suggestions did. The 20-58 and 58-100 files now attach six supports, including Minion Mastery, to <code>Metadata/Items/Gems/SkillGemSummonSpectre</code>. <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/HEAD/src/Classes/ImportTab.lua#L1144-L1145">PoB's importer maps Spectre-named items to this ID</a>; <a href="https://github.com/OrderedSet86/python-pob2/blob/HEAD/src/Data/Gems.lua#L446-L451">public gem data</a> identifies it as the game item ID, distinct from the active effect <code>SummonSpectrePlayer</code>. The supplied PoB export independently confirms this <code>gemId</code> for <strong>Spectre: Bloodthief Wasp</strong>. This is a shared bound-Spectre base item, not a Bloodthief-specific selector. To confirm the correction, select the updated Djinn planner and check its support recommendations for the bound Wasp, rather than the game's default recommendation list.</p>
   <p><strong>Source attribution:</strong> our campaign snapshots are derived from the five stage exports downloaded from <a href="https://mobalytics.gg/poe-2/profile/guythatdies/builds/0-4-varashta-levelling">GuyThatDies's guide</a> on 12 October 2026. The separate original files have been retired in favor of the three campaign snapshots above; 58-100 contains our additions, not a new progression from the author. See the author's guide for the original progression; our range changes, merged preparation recommendations and Kelari metadata adjustment are documented here.</p>
-  <p><strong>Source precedence:</strong> the stage-specific skill lists and instructions are used where the initial overview differs. In particular, the Ember stage has an unsupported Orb of Storms, and its instructions transfer Zenith between ED and Ember. Concentrated / Magnified Area are explicitly a swap, despite appearing together in exported support arrays. The T3 core order is Magnified Area II, then Muster.</p>
+  <p><strong>Source precedence:</strong> the stage-specific skill lists and instructions are used where the initial overview differs. In particular, the Ember stage has an unsupported Orb of Storms, and its instructions transfer Zenith between ED and Ember. Concentrated / Magnified Area are explicitly a swap, despite appearing together in exported support arrays. Magnified Area II remains Kelari's T3 area upgrade; the source's subsequent Muster recommendation is no longer part of our Kelari setup.</p>
   <p><strong>Speed evidence:</strong> <a href="https://www.youtube.com/watch?v=Jla2a4H8XKI">the author's 3:35 full campaign video</a> links directly to this guide. The timestamp and guide were checked, not every minute independently replayed; no additional assertion about race rules, trading or permanent bonuses is made.</p>
   <p><strong>Mechanics:</strong> <a href="https://poe2db.tw/us/Kelaris_Deception">Deception</a>, <a href="https://poe2db.tw/us/Muster">Muster</a>, <a href="https://poe2db.tw/us/Zenith_I">Zenith I</a> and the other skill/support metadata were checked on PoE2DB. The new files deliberately show higher-tier supports early; follow actual drops and sockets before equipping them.</p>
   <p><strong>Sniper metadata:</strong> <a href="https://poe2db.tw/us/Skeletal_Sniper">PoE2DB's Sniper entry</a> uses the legacy <code>SkillGemSkeletalWarrior</code> item ID and documents the old Warrior gem's conversion to Sniper in 0.2. The new snapshots retain the author's <code>SkillGemSkeletalSniper</code> ID rather than remapping it; this refers to Skeletal Sniper, not an extra Warrior gem to cut.</p>
   <p><strong>Warrior metadata:</strong> the sceptre-granted <a href="https://poe2db.tw/us/Skeletal_Warrior">Skeletal Warrior</a> uses <code>Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill</code>. <a href="https://poe2db.tw/us/Last_Gasp">Last Gasp</a> explicitly supports it and uses <code>Metadata/Items/Gem/SupportGemLastGasp</code>.</p>
-  <p><strong>58-100 additions:</strong> <a href="https://poe2db.tw/us/Armour_Break_III">Armour Break III</a> breaks armour from Brute's physical hits; <a href="https://poe2db.tw/us/Armour_Demolisher_II">Armour Demolisher II</a> makes that break 70% stronger. <a href="https://poe2db.tw/us/Vulnerability">Vulnerability</a> and <a href="https://poe2db.tw/us/Efficiency_II">Efficiency II</a> are a supported pairing. Gem IDs and tiers checked against PoE2DB.</p>
-  <p><strong>Brute slot [4]:</strong> <a href="https://poe2db.tw/us/Heft">Heft</a> raises maximum physical hit damage by 30%, not all damage by 30%. <a href="https://poe2db.tw/us/Muster">Muster</a> is compatible (Tier 3; <code>Metadata/Items/Gem/SupportGemMuster</code>) and has no added Spirit reservation. Five active reviving types give 35% more damage; all eight ordinary reviving types listed here give 56% if actually summoned. Repeated copies of one type add nothing. A separate Muster copy on Brute can coexist with Kelari's: <a href="https://www.poe2wiki.net/wiki/Support_gem">same-category restrictions apply within a skill</a>. It is a damage alternative, while Blind II provides utility; Heft remains selected.</p>
+  <p><strong>Arsonist / Storm Mage options:</strong> both later planners include <a href="https://poe2db.tw/us/Multishot_II">Multishot II</a> for Arsonist, and <a href="https://poe2db.tw/us/Rapid_Casting_II">Rapid Casting II</a> and <a href="https://poe2db.tw/us/Bidding_II">Bidding II</a> for Storm Mage as actual support entries. Both also include optional Minion Mastery. Names, item IDs and compatibility were checked against PoE2DB; Bidding II is Tier 4. Existing Last Gasp and Muster recommendations remain. The optional Bidding II additions to Storm Mage comparison rows are our recommendations, not new source-author defaults.</p>
+  <p><strong>Frost Mage options:</strong> both later planners retain this priority: [1] <a href="https://poe2db.tw/us/Brittle_Armour">Brittle Armour</a>, [2] Freeze, [3] Muster, [4] Last Gasp, [5] Feeding Frenzy II. <a href="https://poe2db.tw/us/Minion_Mastery">Minion Mastery</a> remains an alternative. These six entries are a recommendation pool, not simultaneous links; use only available sockets. Brittle Armour and Minion Mastery have no rank suffix.</p>
+  <p><strong>Brute's later armour option:</strong> <a href="https://poe2db.tw/us/Armour_Demolisher_II">Armour Demolisher II</a> remains available as an optional recommendation, not an armour-break generator. Use it only with an applicable armour-break source. The separate 58-100 addition, <a href="https://poe2db.tw/us/Vulnerability">Vulnerability</a> with <a href="https://poe2db.tw/us/Efficiency_II">Efficiency II</a>, is a supported pairing. Gem IDs and tiers checked against PoE2DB.</p>
+  <p><strong>Brute slot [3]:</strong> <a href="https://poe2db.tw/us/Heft">Heft</a> raises maximum physical hit damage by 30%, not all damage by 30%. <a href="https://poe2db.tw/us/Muster">Muster</a> is compatible (Tier 3; <code>Metadata/Items/Gem/SupportGemMuster</code>) and has no added Spirit reservation. Five active reviving types give 35% more damage; all eight ordinary reviving types listed here give 56% if actually summoned. Repeated copies of one type add nothing. Separate Muster copies can support the other recommended minions: <a href="https://www.poe2wiki.net/wiki/Support_gem">same-category restrictions apply within a skill</a>. Muster is the damage alternative for this slot; Heft remains selected by default.</p>
   <p><strong>Planner limitations:</strong> <a href="https://www.pathofexile.com/developer/docs/game">GGG's experimental format</a> does not support meta gems. Pounce, weapon-granted skills and ascendancy-granted skills may need manual setup. Our post-trial snapshots attach Kelari's supports to the parent <a href="https://www.poe2wiki.net/wiki/Kelari,_the_Tainted_Sands">Kelari, the Tainted Sands</a> metadata ID, <code>Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn</code>, instead of the author's Deception command ID. This parent-skill mapping was confirmed working in-game on 14 October 2026. Refer to the tables above for manual links and keep Thunderstorm at gem level 5. File synchronization alone does not prove in-game rendering of other skills.</p>
 </section>
 </div><!-- #sand-djinn-details -->
@@ -2406,6 +2572,30 @@
 <h2 class="page-heading">Items by Equipment Slot</h2>
 <div class="spark-early-items">
 <table>
+  <caption>Essentials for swap from Varashta</caption>
+  <thead>
+    <tr><th>Item</th><th>Modifier / Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Maligaro's Virtuosity</strong> <em>(Fine Bracers)</em></td>
+      <td>Fixed 250% crit dmg bonus, perfect with Pinpoint</td>
+    </tr>
+    <tr>
+      <td><strong>Adonia's Ego</strong> <em>(+3)</em></td>
+      <td>Pinnacle of Power consumes all power charges for 15% more spell damage per charge consumed</td>
+    </tr>
+    <tr>
+      <td><strong>Sacred Flame</strong></td>
+      <td>Gain (40—60)% of Damage as Extra Fire Damage</td>
+    </tr>
+    <tr>
+      <td>45 spirit on body or amulet</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<table>
   <caption>Belts</caption>
   <thead>
     <tr><th>Item</th><th>Modifier / Notes</th></tr>
@@ -2414,6 +2604,10 @@
     <tr>
       <td><strong>Mageblood</strong></td>
       <td>Get with <strong>Legacy of Diamond</strong>.<br><strong>Key build-switch prerequisite:</strong> Start with Sand Djinn; obtain this setup before switching to Spark-Comet.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://poe2db.tw/us/Cowards_Legacy" target="_blank" rel="noopener noreferrer">Coward's Legacy</a></strong></td>
+      <td></td>
     </tr>
   </tbody>
 </table>
@@ -2477,10 +2671,6 @@
   </thead>
   <tbody>
     <tr>
-      <td><strong>Maligaro's Virtuosity</strong> <em>(Fine Bracers)</em></td>
-      <td>Fixed 250% crit dmg bonus, perfect with Pinpoint</td>
-    </tr>
-    <tr>
       <td><strong>Doedre's Tenure</strong></td>
       <td>100% increased spell damage but 25% reduced cast speed</td>
     </tr>
@@ -2498,6 +2688,10 @@
   <tbody>
     <tr>
       <td><strong>Dream Fragments</strong></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><strong>Seed of Cataclysm</strong> <em>(Ring)</em></td>
       <td></td>
     </tr>
     <tr>
@@ -2574,15 +2768,19 @@
     </tr>
   </tbody>
 </table>
-<table>
-  <caption>Weapons</caption>
+<table id="spark-comet-wand-examples">
+  <caption>Wands</caption>
   <thead>
-    <tr><th>Item</th><th>Modifier / Notes</th></tr>
+    <tr><th>Example</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Adonia's Ego</strong></td>
-      <td>Pinnacle of Power consumes all power charges for 15% more spell damage per charge consumed</td>
+      <td>
+        <figure>
+          <img src="icons/spark-comet-wand-runeseekers-call-example.png" alt="Runeseeker's Call, Runemastered Runic Fork wand example" width="999" height="725">
+          <figcaption>Runeseeker's Call &mdash; Runemastered Runic Fork</figcaption>
+        </figure>
+      </td>
     </tr>
   </tbody>
 </table>
@@ -2759,6 +2957,7 @@
   </table>
   <table><caption>Belts <a class="table-source-link" href="https://poe2db.tw/us/Belts#ModifiersCalc" target="_blank" rel="noopener noreferrer" aria-label="Belt modifiers on PoE2DB (opens in new tab)" title="Belt modifiers on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
     <tr><td><strong>Genesis minion belt</strong></td><td>+2 to Level of all Minion Skills.<br>(35-50)% chance to gain Archon of Undeath when you create an Offering.<br>Minions deal (53-61)% increased Damage with Command Skills.</td></tr>
+    <tr><td><strong><a href="https://poe2db.tw/us/Cowards_Legacy" target="_blank" rel="noopener noreferrer">Coward's Legacy</a></strong></td><td></td></tr>
   </tbody></table>
   <table><caption>Body Armour <a class="table-source-link" href="https://poe2db.tw/us/Vis_Mortis" target="_blank" rel="noopener noreferrer" aria-label="Vis Mortis on PoE2DB (opens in new tab)" title="Vis Mortis on PoE2DB (opens in new tab)"><span aria-hidden="true">↗</span></a></caption><thead><tr><th scope="col">Item</th><th scope="col">Modifier / Notes</th></tr></thead><tbody>
     <tr><td><strong>Vis Mortis</strong></td><td>Minions have <a href="https://poe2db.tw/us/Unholy_Might" target="_blank" rel="noopener noreferrer">Unholy Might</a>.</td></tr>
@@ -3027,7 +3226,7 @@
       <tr><td><strong>Command total with belt</strong></td><td><strong>214-242% increased Command damage</strong> = 161-181 general + 53-61 Command-only.</td></tr>
       <tr><td><strong>Also meeting amulet condition</strong></td><td><strong>229-267% increased Command damage</strong>, while in Presence and after your own recent hit. Without that hit, use 214-242%.</td></tr>
       <tr><td><strong>Optional damage-augment scenario</strong></td><td>With the same amulet condition: <strong>269-307%</strong> increased Command damage with one Primate Idol or Xipocado's Soul Core; <strong>289-327%</strong> with one Idol of the Pharisee instead. These alternatives retain the <strong>125-142%</strong> equipment critical-chance subtotal, not the Cat Idol subtotal.</td></tr>
-      <tr><td colspan="2"><strong>Not a more-damage multiplier or DPS total.</strong> Do not add Archon's more minion damage, Bidding / Muster multipliers, Unholy Might or extra chaos/fire from uniques to these increased-damage percentages. Vis Mortis, Evergrasping Ring, Sacred Flame and Carrion Call are separate item choices; their benefits and displaced affixes must be compared separately.</td></tr>
+      <tr><td colspan="2"><strong>Not a more-damage multiplier or DPS total.</strong> Do not add Archon's more minion damage, Bidding multipliers, Unholy Might or extra chaos/fire from uniques to these increased-damage percentages. Vis Mortis, Evergrasping Ring, Sacred Flame and Carrion Call are separate item choices; their benefits and displaced affixes must be compared separately.</td></tr>
     </tfoot>
   </table>
 </div><!-- .spark-early-items -->

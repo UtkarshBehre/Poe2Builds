@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE2 Builds - Ange Flipping</title>
+  <link rel="stylesheet" href="site-nav.css">
+  <style>
+    :root { color-scheme: dark; --accent: #8acfdf; --muted: #a4abb5; --border: #38414b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d0d0d;
+      color: #ccc;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 14px;
+      padding: 24px 40px;
+      line-height: 1.6;
+    }
+    h1 { color: #6bb8c8; font-size: 1.8em; }
+    main { max-width: 1240px; margin: 0 auto; }
+    h2 { font-size: 1.25em; color: #e1e8ed; }
+    h3 { font-size: 1.05em; color: var(--accent); }
+    p + p { margin-top: 8px; }
+    .intro { margin-bottom: 24px; max-width: 900px; }
+    .intro p { margin-top: 8px; }
+    .muted, .section-help, .lot-description { color: var(--muted); }
+    .panel { border: 1px solid var(--border); border-radius: 10px; background: #15191e; padding: 20px; margin-bottom: 20px; }
+    .section-help { margin: 6px 0 16px; }
+    label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; min-width: 0; }
+    input, select, button { font: inherit; }
+    input, select {
+      width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px;
+      background: #0d1116; color: #f0f3f7; border: 1px solid #586572; border-radius: 5px;
+    }
+    input::placeholder { color: #8c97a5; font-weight: 400; }
+    input[aria-invalid="true"] { border-color: #f09191; }
+    button {
+      min-height: 44px; padding: 9px 16px; border: 1px solid #586572; border-radius: 5px;
+      background: #1d2832; color: #e4edf3; cursor: pointer;
+    }
+    button:hover { background: #283b49; }
+    :is(input, select, button, summary):focus-visible { outline: 2px solid #e8c97a; outline-offset: 3px; }
+    .budget-grid { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(180px, 2fr); gap: 16px; max-width: 680px; margin-top: 14px; }
+    .quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .shared-overview { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .shared-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1 1 600px; }
+    .shared-rate { min-width: 0; overflow-wrap: anywhere; }
+    .shared-rate p { margin-top: 4px; }
+    .shared-editor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
+    .shared-conflict { color: #eac987; font-size: 0.9em; margin-top: 8px; }
+    .shared-conflict:empty { display: none; }
+    .quote-row { min-width: 0; border: 1px solid var(--border); border-radius: 7px; padding: 12px; }
+    .quote-row legend { padding: 0 6px; color: #d5e5ed; font-weight: 600; }
+    .quote-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .lot-description { margin-top: 8px; font-size: 0.86em; overflow-wrap: anywhere; }
+    .field-error { color: #ffb1b1; font-size: 0.92em; }
+    .field-error:empty { display: none; }
+    .item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .item-pair { display: grid; gap: 12px; align-content: start; min-width: 0; }
+    .item-pair .quote-inputs { grid-template-columns: 1fr; }
+    details > summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 10px; }
+    .warning-note { color: #eac987; }
+    .model-notes ul { padding-left: 22px; margin-top: 8px; }
+    .results-heading { margin: 28px 0 16px; }
+    .results-heading h2 { color: var(--accent); }
+    .results-heading p { margin-top: 8px; }
+    .route-card { border: 1px solid var(--border); border-radius: 8px; background: #15191e; margin-bottom: 12px; }
+    .best-route { border-color: #6bb8c8; }
+    .route-card > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; }
+    .route-heading { min-width: 0; }
+    .eyebrow { display: block; color: var(--muted); font-size: 0.83em; }
+    .route-label { overflow-wrap: anywhere; }
+    .gain { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+    .profit { color: #8ad9ad; }
+    .loss { color: #ffb1b1; }
+    .break-even { color: #eac987; }
+    .route-content { padding: 0 16px 18px; border-top: 1px solid var(--border); }
+    .route-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .route-stats dt { color: var(--muted); font-size: 0.85em; }
+    .route-stats dd { font-weight: 600; overflow-wrap: anywhere; }
+    .trade-steps { padding-left: 24px; margin: 16px 0; }
+    .trade-steps li { margin: 10px 0; }
+    .trade-steps span { display: block; font-size: 0.9em; }
+    #unavailable-routes { margin-top: 18px; }
+    #unavailable-list { padding-left: 20px; }
+    #unavailable-list li { margin: 12px 0; }
+    #unavailable-list span { display: block; color: var(--muted); }
+    [hidden] { display: none !important; }
+    @media (max-width: 1000px) {
+      .item-grid { grid-template-columns: 1fr; }
+      .item-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .item-pair h3 { grid-column: 1 / -1; }
+      .item-pair .quote-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      body { padding: 16px; }
+      .panel { padding: 16px; }
+      .route-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quote-grid, .item-pair, .shared-rates { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 450px) {
+      .budget-grid, .quote-inputs, .item-pair .quote-inputs { grid-template-columns: 1fr; }
+      .route-card > summary { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .gain { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">League Start</a>
+      <a href="profit-crafting.html">Profit Crafting</a>
+      <a href="prices.html">Base Pricing</a>
+      <a href="ange-flipping.html" aria-current="page">Ange Flipping</a>
+      <a href="patch-notes.html">Patch Notes</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Ange Flipping</h1>
+      <p>A manual calculator for waiting-order round trips and three-leg flips. Enter your own quotes; the calculator never fetches prices or places orders.</p>
+      <p class="warning-note">All returns are conditional on every leg filling. Gold is unknown and excluded: these are gross returns, not net profit or a fill-time prediction.</p>
+    </div>
+    <noscript><p class="panel field-error">Enable JavaScript to use the calculator. No online service is required.</p></noscript>
+    <form id="calculator-form" novalidate>
+      <section class="panel" aria-labelledby="global-heading">
+        <h2 id="global-heading">1. Shared currency quotes</h2>
+        <p class="section-help">One saved ratio per pair, used in both directions. Shared currency spread is ignored by this approximation. These rates stay saved when you change or reset Item quotes.</p>
+        <div class="shared-overview">
+          <div id="shared-rates" class="shared-rates"></div>
+          <button id="edit-shared" type="button" aria-expanded="false" aria-controls="shared-editor">Edit</button>
+        </div>
+        <div id="shared-editor" hidden>
+          <p class="section-help">Enter one Have / Receive ratio per pair. Save applies your edits; Cancel keeps the saved rates. The reverse uses the same quantities swapped. Leave unused pairs empty; direct Chaos / Exalt is optional and is never derived through Divine.</p>
+          <div id="shared-quote-fields" class="quote-grid shared-editor-grid"></div>
+          <p id="shared-error" class="field-error" role="status"></p>
+          <div class="actions">
+            <button id="save-shared" type="button">Save</button>
+            <button id="cancel-shared" type="button">Cancel</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="budget-heading">
+        <h2 id="budget-heading">2. Your starting currency</h2>
+        <p class="section-help">Routes are compared using this same budget. You do not need to name the Item.</p>
+        <div class="budget-grid">
+          <label for="starting-currency">Start and finish with
+            <select id="starting-currency" name="starting-currency">
+              <option value="divine">Divines</option>
+              <option value="chaos">Chaos</option>
+              <option value="exalt">Exalts</option>
+            </select>
+          </label>
+          <label for="budget"><span>Available amount (<span id="budget-unit">Divines</span>)</span>
+            <input id="budget" name="budget" type="text" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="Whole units" aria-describedby="budget-error">
+          </label>
+        </div>
+        <p id="budget-error" class="field-error"></p>
+      </section>
+      <section class="panel" aria-labelledby="item-heading">
+        <h2 id="item-heading">3. Buy and sell the Item</h2>
+        <p class="section-help">"Item" can be anything you are checking, including another currency. Enter its buy and sell quotes against one or more currencies. A batch is one whole exchange at your entered ratio: for example, 7 Chaos for 2 Items means each batch costs 7 Chaos and receives 2 Items.</p>
+        <div class="item-grid">
+          <div id="item-divine" class="item-pair"><h3>Using Divines</h3></div>
+          <div id="item-chaos" class="item-pair"><h3>Using Chaos</h3></div>
+          <div id="item-exalt" class="item-pair"><h3>Using Exalts</h3></div>
+        </div>
+      </section>
+      <details class="panel model-notes">
+        <summary>How whole batches, ranking and leftover balances work</summary>
+        <ul>
+          <li>A batch (previously called a lot) is one full exchange at your quoted ratio. Whole-number batches are kept as entered: 10 for 2 is a batch of 10 for 2, not 5 for 1.</li>
+          <li>Decimals (up to 6 places) expand together to a whole-number batch. For example, 1.9 Divines for 1 Item becomes 19 Divines for 10 Items.</li>
+          <li>Each route selects the affordable whole-batch size with the greatest realized gain in your starting currency, including smaller positions. Equal gains prefer less starting capital. It runs once, without partial fills or repeated reinvestment.</li>
+          <li>Exact sizing uses repeating batch-size patterns to cover large budgets efficiently. A route requiring more than 10,000 distinct patterns is rejected; reduce the budget to calculate it. No best-route recommendation is made while a complete, affordable route exceeds this limit.</li>
+          <li>Ranking uses each route's optimized gain. Returned from trade is currency used plus gain; its percentage return uses only currency actually spent. Unspent funds are excluded from the trade return. Nonzero intermediate leftovers are shown but never given an invented resale value. If no size earns a positive gain, no trade is recommended.</li>
+          <li>Minimum capital means enough to complete every leg, not a minimum for profit. That smallest trade may break even or lose currency.</li>
+          <li>Three-leg routes are checked in both directions. Shared currency quotes assume zero spread and use the same ratio in reverse. Item buy and sell quotes stay independent; missing Item directions are never inferred. Optional Chaos / Exalt must be entered directly.</li>
+          <li>Gold is not entered or valued by this calculator. Check it in-game before placing orders. Input amounts may be up to 1,000,000,000,000; budgets must be whole units.</li>
+        </ul>
+      </details>
+      <p id="validation-summary" class="field-error" role="status"></p>
+      <div class="actions">
+        <button type="submit">Compare routes</button>
+        <button id="load-example" type="button">Load 9-for-10 example</button>
+        <button id="reset-inputs" type="button">Reset Item quotes</button>
+      </div>
+      <p id="storage-status" class="muted">Inputs stay in this browser. All quotes start empty; no market data is fetched.</p>
+    </form>
+    <section aria-label="Calculated routes">
+      <div class="results-heading" aria-live="polite" aria-atomic="true">
+        <h2 id="result-title">Add a starting budget</h2>
+        <p id="result-message"></p>
+      </div>
+      <p class="section-help">Sizing maximizes realized starting-currency gain across affordable whole-batch sizes, not output. Exact searches are limited to 10,000 distinct batch-size patterns per route; unsupported comparisons are reported, never approximated.</p>
+      <div id="route-list"></div>
+      <details id="unavailable-routes" class="panel" hidden>
+        <summary id="unavailable-title">Unavailable routes</summary>
+        <ul id="unavailable-list"></ul>
+      </details>
+    </section>
+  </main>
+  <script src="ange-flipping-calculations.js"></script>
+  <script src="ange-flipping.js"></script>
+</body>
+</html>

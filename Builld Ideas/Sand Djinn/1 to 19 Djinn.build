@@ -225,9 +225,69 @@
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+          "level_interval": [
+            1,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemZenith",
+          "level_interval": [
+            1,
+            100
+          ]
         }
       ],
       "additional_text": "Author stages: 1-5 opening.\nShown at character levels 1-100 for preparation; use the campaign guide for actual unlocks and gem transfers."
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFreezingShards",
+      "level_interval": [
+        1,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+          "level_interval": [
+            1,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemZenith",
+          "level_interval": [
+            1,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemLightningBolt",
+      "level_interval": [
+        1,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+          "level_interval": [
+            1,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemZenith",
+          "level_interval": [
+            1,
+            100
+          ]
+        }
+      ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemSpark",
@@ -238,6 +298,20 @@
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemUnleash",
+          "level_interval": [
+            1,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemControlledDestruction",
+          "level_interval": [
+            1,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemZenith",
           "level_interval": [
             1,
             100
@@ -260,6 +334,13 @@
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [
+            1,
+            100
+          ]
         }
       ]
     },
@@ -268,6 +349,15 @@
       "level_interval": [
         1,
         100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [
+            1,
+            100
+          ]
+        }
       ],
       "additional_text": "Author stages: 1-5 opening.\nShown at character levels 1-100 for preparation; use the campaign guide for actual unlocks and gem transfers."
     },
@@ -321,12 +411,34 @@
       "additional_text": "Author stages: 6-13 Essence Drain; 14-19 Ember Fusillade.\nShown at character levels 1-100 for preparation; use the campaign guide for actual unlocks and gem transfers."
     },
     {
+      "id": "Metadata/Items/Gem/SkillGemWolfShred",
+      "level_interval": [1, 100],
+      "additional_text": "Shred is granted by the wolf talisman used for the Pounce setup, not cut from an Uncut Skill Gem. These are preparation recommendations for available support sockets, not a change to the main-skill rotation. Area-support compatibility is checked through Shred's linked Ice Fragments effect. Weapon-granted planner display remains unverified; socket manually if needed.",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval": [1, 100],
+          "additional_text": "Concentrated Area: optional Tier 1 Shred area-support recommendation. Use available sockets; only one support per category. Preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [1, 100],
+          "additional_text": "Magnified Area I: optional Tier 1 Shred area-support recommendation. Use available sockets; only one support per category. Preparation visibility does not imply availability."
+        }
+      ]
+    },
+    {
       "id": "Metadata/Items/Gems/SkillGemWolfPounce",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemSingleOutTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Mark for Death II: optional later alternative to the base tier, not a simultaneous link. Use only when available; these levels show preparation recommendations, not unlocks. Keep the existing Pounce mapping; socket manually if the planner does not display it."
+        },
         {
           "id": "Metadata/Items/Gems/SupportGemPersistence",
           "level_interval": [
@@ -367,6 +479,16 @@
       "level_interval": [
         1,
         100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverabundance",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional spare-support choice."
+        }
       ],
       "additional_text": "Author stages: 14-19 Ember Fusillade.\nShown at character levels 1-100 for preparation; use the campaign guide for actual unlocks and gem transfers."
     },

@@ -228,12 +228,34 @@
   ],
   "skills": [
     {
+      "id": "Metadata/Items/Gem/SkillGemWolfShred",
+      "level_interval": [1, 100],
+      "additional_text": "Shred is granted by the wolf talisman used for the Pounce setup, not cut from an Uncut Skill Gem. These are preparation recommendations for available support sockets, not a change to the main-skill rotation. Area-support compatibility is checked through Shred's linked Ice Fragments effect. Weapon-granted planner display remains unverified; socket manually if needed.",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval": [1, 100],
+          "additional_text": "Concentrated Area: optional Tier 1 Shred area-support recommendation. Use available sockets; only one support per category. Preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [1, 100],
+          "additional_text": "Magnified Area I: optional Tier 1 Shred area-support recommendation. Use available sockets; only one support per category. Preparation visibility does not imply availability."
+        }
+      ]
+    },
+    {
       "id": "Metadata/Items/Gems/SkillGemWolfPounce",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemSingleOutTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Mark for Death II: optional later alternative to the base tier, not a simultaneous link. Use only when available; these levels show preparation recommendations, not unlocks. Keep the existing Pounce mapping; socket manually if the planner does not display it."
+        },
         {
           "id": "Metadata/Items/Gem/SupportGemSingleOut",
           "level_interval": [
@@ -252,6 +274,7 @@
     },
     {
       "id": "Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn",
+      "additional_text": "Magnified Area I and Concentrated Area are clear/boss alternatives in slot [2], not simultaneous links.",
       "level_interval": [
         1,
         100
@@ -277,6 +300,29 @@
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemHeft",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Slot [3]: Heft once the support is available and Kelari's third support socket is unlocked. Keep [1] Bidding, [2] Magnified Area for clear or Concentrated Area for bosses. Area ranks and clear/boss alternatives share slot [2]. This is a later preparation target, not an available third socket at the level-19 swap."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability. Existing priorities remain unchanged."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Brutality II: optional Tier 2 Kelari recommendation. Alternative to Brutality III (Pure Brutality in 1.0), never together. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityThree",
+          "level_interval": [1, 100],
+          "additional_text": "Brutality III: renamed Pure Brutality in 1.0; optional Tier 5 Kelari recommendation. Alternative to Brutality II, never together. Use an available socket or replace a support; preparation visibility does not imply availability."
         }
       ]
     },
@@ -298,17 +344,67 @@
     },
     {
       "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
+      "additional_text": "Muster: optional damage support once available; use a spare socket or replace an existing support. Keep the current links by default; this note is not an additional equipped support.",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
         {
+          "id": "Metadata/Items/Gems/SupportGemCorrosion",
+          "level_interval": [1, 100],
+          "additional_text": "Corrosion: optional poison-based armour-break trial. Use an available socket or replace a support; keep existing defaults. Sufficiency is unverified."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemBiddingTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Bidding II: optional Tier 4 Command support. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemDomainTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Persistent Ground II: optional Sniper ground-surface support; Tier 5 in 1.0, with no added cost multiplier in the checked data. Ground surfaces cannot end before expiry, preventing poison-cloud detonation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional recommendation once available. Use an available socket or replace a support; keep existing defaults."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDeadlyPoisonTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Deadly Poison II: optional Tier 4 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
           "level_interval": [
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisher",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher I - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Use until II is available, not alongside II. Interaction with Corrosion's poison-based break is unverified."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisherTwo",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher II - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Replaces I in the same slot; never combine Demolisher ranks. Interaction with Corrosion's poison-based break is unverified."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional damage recommendation once available. Keep the current supports by default; use a spare socket or replace a support, not an extra simultaneous link."
         }
       ]
     }

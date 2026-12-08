@@ -431,12 +431,34 @@
   ],
   "skills": [
     {
+      "id": "Metadata/Items/Gem/SkillGemWolfShred",
+      "level_interval": [1, 100],
+      "additional_text": "Shred is granted by the wolf talisman used for the Pounce setup, not cut from an Uncut Skill Gem. These are preparation recommendations for available support sockets, not a change to the main-skill rotation. Area-support compatibility is checked through Shred's linked Ice Fragments effect. Weapon-granted planner display remains unverified; socket manually if needed.",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+          "level_interval": [1, 100],
+          "additional_text": "Concentrated Area: optional Tier 1 Shred area-support recommendation. Use available sockets; only one support per category. Preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [1, 100],
+          "additional_text": "Magnified Area I: optional Tier 1 Shred area-support recommendation. Use available sockets; only one support per category. Preparation visibility does not imply availability."
+        }
+      ]
+    },
+    {
       "id": "Metadata/Items/Gems/SkillGemWolfPounce",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemSingleOutTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Mark for Death II: optional later alternative to the base tier, not a simultaneous link. Use only when available; these levels show preparation recommendations, not unlocks. Keep the existing Pounce mapping; socket manually if the planner does not display it."
+        },
         {
           "id": "Metadata/Items/Gem/SupportGemSingleOut",
           "level_interval": [
@@ -457,7 +479,8 @@
           "level_interval": [
             1,
             100
-          ]
+          ],
+          "additional_text": "Prolonged Duration II\nReplaces Prolonged Duration I in the same support slot; do not socket both ranks together."
         }
       ]
     },
@@ -468,6 +491,11 @@
         100
       ],
       "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemBidding",
+          "level_interval": [1, 100],
+          "additional_text": "Bidding I: retained preparation recommendation for Kelari at all levels. Bidding II is the upgrade alternative in slot [1]; use one tier, never both together. Visibility does not imply availability."
+        },
         {
           "id": "Metadata/Items/Gem/SupportGemBiddingTwo",
           "level_interval": [
@@ -483,18 +511,59 @@
           ]
         },
         {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Magnified Area I\nUse until Magnified Area II is available; alternatives for the same support slot, not simultaneous links. Concentrated Area replaces this slot for bosses."
+        },
+        {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
           "level_interval": [
             1,
             100
-          ]
+          ],
+          "additional_text": "Magnified Area II\nReplaces Magnified Area I in the same support slot; do not socket both ranks together. Concentrated Area replaces this slot for bosses."
         },
         {
-          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "id": "Metadata/Items/Gem/SupportGemHeft",
           "level_interval": [
             1,
             100
-          ]
+          ],
+          "additional_text": "Slot [3]: Heft once the support is available and Kelari's third support socket is unlocked. Keep [1] Bidding, [2] Magnified Area for clear or Concentrated Area for bosses. Area ranks and clear/boss alternatives share slot [2]. This is a later preparation target, not a guaranteed socket at the start of this snapshot."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemKurgalsLeash",
+          "level_interval": [
+            20,
+            100
+          ],
+          "additional_text": "Lineage alternative: drop/trade, not cut from an Uncut Support Gem; requires level 25 despite recommendation visibility from 20. Grants Unholy Might on commanding Kelari. Replace a support within available sockets."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemVoranasSiege",
+          "level_interval": [
+            20,
+            100
+          ],
+          "additional_text": "Lineage alternative for slot [2]: replaces Magnified Area or Concentrated Area, not alongside them. Drop/trade, not cut from an Uncut Support Gem; requires level 65 despite recommendation visibility from 20. Increases area and hit damage against isolated targets."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability. Existing priorities remain unchanged."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Brutality II: optional Tier 2 Kelari recommendation. Alternative to Brutality III (Pure Brutality in 1.0), never together. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityThree",
+          "level_interval": [1, 100],
+          "additional_text": "Brutality III: renamed Pure Brutality in 1.0; optional Tier 5 Kelari recommendation. Alternative to Brutality II, never together. Use an available socket or replace a support; preparation visibility does not imply availability."
         }
       ]
     },
@@ -525,14 +594,24 @@
           "level_interval": [
             1,
             100
-          ]
+          ],
+          "additional_text": "Prolonged Duration II\nReplaces Prolonged Duration I in the same support slot; do not socket both ranks together."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Magnified Area I\nUse until Magnified Area II is available; alternatives for the same support slot, not simultaneous links."
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
           "level_interval": [
             1,
             100
-          ]
+          ],
+          "additional_text": "Magnified Area II\nReplaces Magnified Area I in the same support slot; do not socket both ranks together."
         }
       ]
     },
@@ -542,7 +621,7 @@
         1,
         100
       ],
-      "additional_text": "Sceptre-granted Skeletal Warrior; no skill gem to cut.",
+      "additional_text": "Sceptre-granted Skeletal Warrior; no skill gem to cut.\nMuster: optional damage support once available; use a spare socket or replace an existing support. Keep the current links by default; this note is not an additional equipped support.",
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
@@ -550,102 +629,392 @@
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisher",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher I - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Use until II is available, not alongside II."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisherTwo",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher II - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Replaces I in the same slot; never combine Demolisher ranks."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional damage recommendation once available. Keep the current supports by default; use a spare socket or replace a support, not an extra simultaneous link."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability. Existing priorities remain unchanged."
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
+      "additional_text": "Muster: optional damage support once available; use a spare socket or replace an existing support. Keep the current links by default; this note is not an additional equipped support.",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
         {
+          "id": "Metadata/Items/Gems/SupportGemCorrosion",
+          "level_interval": [1, 100],
+          "additional_text": "Corrosion: optional poison-based armour-break trial. Use an available socket or replace a support; keep existing defaults. Sufficiency is unverified."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemBiddingTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Bidding II: optional Tier 4 Command support. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemDomainTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Persistent Ground II: optional Sniper ground-surface support; Tier 5 in 1.0, with no added cost multiplier in the checked data. Ground surfaces cannot end before expiry, preventing poison-cloud detonation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional recommendation once available. Use an available socket or replace a support; keep existing defaults."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDeadlyPoisonTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Deadly Poison II: optional Tier 4 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
           "level_interval": [
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisher",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher I - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Use until II is available, not alongside II. Interaction with Corrosion's poison-based break is unverified."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisherTwo",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher II - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Replaces I in the same slot; never combine Demolisher ranks. Interaction with Corrosion's poison-based break is unverified."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional damage recommendation once available. Keep the current supports by default; use a spare socket or replace a support, not an extra simultaneous link."
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+      "additional_text": "Muster: optional damage support once available; use a spare socket or replace an existing support. Keep the current links by default; this note is not an additional equipped support.",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
         {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Optional Tier 4 damage support: minions deal 30% more damage but take 15% more damage. Use an available socket or replace a support; existing defaults remain."
+        },
+        {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
           "level_interval": [
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Multishot II: optional projectile recommendation, with damage and skill-speed penalties. Keep the current Last Gasp/Muster options; add only with an available socket or replace a support."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional damage recommendation once available. Keep the current supports by default; use a spare socket or replace a support, not an extra simultaneous link."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemBiddingTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Bidding II: optional Tier 4 Arsonist recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability. Existing priorities remain unchanged."
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemSkeletalFrostMage",
+      "additional_text": "Support priority as gems and sockets become available: [1] Brittle Armour, [2] Freeze, [3] Muster, [4] Last Gasp, [5] Feeding Frenzy II. Remaining recommendations are alternatives, not extra simultaneous links. Visibility at levels 1-100 is preparation, not an unlock or five available sockets.",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
         {
+          "id": "Metadata/Items/Gems/SupportGemBrittleArmour",
+          "level_interval": [1, 100],
+          "additional_text": "Brittle Armour: priority [1] once available (Tier 3). Do not combine with another Armour Break-category support."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemGlaciation",
+          "level_interval": [1, 100],
+          "additional_text": "Freeze: priority [2] as gems and sockets become available."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [1, 100],
+          "additional_text": "Muster: priority [3] as gems and sockets become available."
+        },
+        {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
           "level_interval": [
             1,
             100
-          ]
+          ],
+          "additional_text": "Last Gasp: priority [4] as gems and sockets become available."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Feeding Frenzy II: priority [5] once available (Tier 4). In 1.0, minions deal 35% more damage and take 30% more damage. Use only available sockets; not an extra link."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Minion Mastery: alternative once available (Tier 5). Grants +1 level to the supported Minion skill. Replace a recommendation within available sockets, not an extra link."
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+      "additional_text": "Cut Bind Spectre to capture Bloodthief Wasp. This is the capture gem; after binding, support recommendations are attached to the separate Summon Spectre base item (Spectre: Bloodthief Wasp).",
+      "level_interval": [
+        1,
+        100
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+      "additional_text": "Bound Spectre support recommendations for Bloodthief Wasp. Keep Last Gasp and optional Muster; Armour Demolisher ranks are alternatives in slot [2], requiring an applicable armour-break source. Demolisher does not generate break itself. These options apply to the bound minion, not capture. Use only available sockets. The previous Bind Spectre mapping failed in-game; this corrected bound-gem item ID still needs in-game confirmation. This base item is shared by bound Spectres, not a monster-specific selector.",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
         {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Optional Tier 4 support for the damageable bound minion, not capture: 30% more damage dealt but 15% more damage taken. Use an available socket or replace a support. Bound-gem recommendation display still needs in-game confirmation."
+        },
+        {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
           "level_interval": [
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisher",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher I - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Use until II is available, not alongside II."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisherTwo",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher II - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Replaces I in the same slot; never combine Demolisher ranks."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional damage recommendation for the summoned minion after binding, not the capture action. Keep the current supports by default; use a spare socket or replace a support. Planner matching for Spectre: Bloodthief Wasp after binding is not yet verified."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 recommendation for the bound minion, not capture. Use an available socket or replace a support. Bound-gem display still needs in-game confirmation."
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemSkeletalReaver",
+      "additional_text": "Muster: optional damage support once available; use a spare socket or replace an existing support. Keep the current links by default; this note is not an additional equipped support.",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
         {
+          "id": "Metadata/Items/Gem/SupportGemBiddingTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Bidding II: optional Tier 4 Reaver recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Optional Tier 4 damage support: minions deal 30% more damage but take 15% more damage. Use an available socket or replace a support; existing defaults remain."
+        },
+        {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
           "level_interval": [
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisher",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher I - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Use until II is available, not alongside II."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisherTwo",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Armour Demolisher II - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Replaces I in the same slot; never combine Demolisher ranks."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional damage recommendation once available. Keep the current supports by default; use a spare socket or replace a support, not an extra simultaneous link."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability. Existing priorities remain unchanged."
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
+      "additional_text": "Muster: optional damage support once available; use a spare socket or replace an existing support. Keep the current links by default; this note is not an additional equipped support.",
       "level_interval": [
         1,
         100
       ],
       "support_skills": [
         {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Optional Tier 4 damage support: minions deal 30% more damage but take 15% more damage. Use an available socket or replace a support; existing defaults remain."
+        },
+        {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
           "level_interval": [
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Rapid Casting II: optional cast-speed recommendation. Keep the current Last Gasp/Muster options; add only with an available socket or replace a support."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemBiddingTwo",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Bidding II: optional Tier 4 Storm Mage recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional damage recommendation once available. Keep the current supports by default; use a spare socket or replace a support, not an extra simultaneous link."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability. Existing priorities remain unchanged."
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+      "level_interval": [1, 100],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Meat Shield II: optional Tier 3 support for Skeletal Cleric. Obtain the support and use an available socket; early recommendation visibility is preparation, not availability."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [1, 100],
+          "additional_text": "Last Gasp: optional Cleric recommendation. Use an available socket or replace a support; this pool is not a set of simultaneous links."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemDeathmarch",
+          "level_interval": [1, 100],
+          "additional_text": "Deathmarch: optional Tier 2 Cleric recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Rapid Casting II: optional Tier 4 Cleric recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 Cleric recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
         }
       ]
     },
@@ -655,7 +1024,7 @@
         1,
         100
       ],
-      "additional_text": "First Lesser and Greater Jeweller's Orb target. Heft selected in slot 4. Slot 4 alternatives (replace Heft): Muster for damage per active reviving minion type; Blind II for temporary defence; Hulking Minions last, only with surplus Spirit without losing a different minion type.",
+      "additional_text": "First Lesser Jeweller's Orb target; Greater remains an optional later upgrade with no fourth support prescribed. Seven recommendation options, not seven simultaneous links. Start with Last Gasp; add supports only as gems and sockets become available. Existing layout: [1] Last Gasp, [2] optional Armour Demolisher I or II only with an applicable armour-break source, [3] Heft or Muster. Demolisher does not generate break itself; its tiers replace one another. Heft remains the preferred damage option; Muster replaces it. Bidding II and Minion Mastery are optional choices for available sockets or replacements, not automatically equipped links.",
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemLastGasp",
@@ -665,18 +1034,20 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemSplinterThree",
+          "id": "Metadata/Items/Gems/SupportGemDemolisher",
           "level_interval": [
             1,
             100
-          ]
+          ],
+          "additional_text": "Armour Demolisher I - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Use until II is available, not alongside II."
         },
         {
           "id": "Metadata/Items/Gems/SupportGemDemolisherTwo",
           "level_interval": [
             1,
             100
-          ]
+          ],
+          "additional_text": "Armour Demolisher II - optional slot [2], requiring an applicable armour-break source. Strengthens existing armour break; does not create it by itself. Replaces I in the same slot; never combine Demolisher ranks."
         },
         {
           "id": "Metadata/Items/Gem/SupportGemHeft",
@@ -684,6 +1055,24 @@
             1,
             100
           ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            1,
+            100
+          ],
+          "additional_text": "Optional slot [3] alternative: replace Heft with Muster, not an extra simultaneous support. Heft remains the preferred damage option."
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemBiddingTwo",
+          "level_interval": [1, 100],
+          "additional_text": "Bidding II: optional Tier 4 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability."
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+          "level_interval": [1, 100],
+          "additional_text": "Minion Mastery: optional Tier 5 recommendation. Use an available socket or replace a support; preparation visibility does not imply availability. Existing priorities remain unchanged."
         }
       ]
     },

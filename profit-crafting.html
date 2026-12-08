@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE2 Builds - Profit Crafting</title>
+  <link rel="stylesheet" href="site-nav.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scrollbar-gutter: stable; }
+    body {
+      background: #0d0d0d;
+      color: #ccc;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 14px;
+      padding: 24px 40px;
+      line-height: 1.6;
+    }
+    h1 { color: #6bb8c8; font-size: 1.8em; }
+    .crafting-search { margin: 20px 0 8px; }
+    .crafting-search label { display: block; margin-bottom: 6px; color: #e0e0e0; }
+    .search-controls { display: flex; gap: 8px; max-width: 640px; }
+    .search-controls input, .search-controls button, .crafting-filters button {
+      min-height: 44px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      font: inherit;
+      color: #ccc;
+      background: #151515;
+    }
+    .search-controls input { flex: 1; min-width: 0; padding: 8px 12px; }
+    .search-controls input::placeholder { color: #999; }
+    .search-controls button, .crafting-filters button { padding: 8px 16px; cursor: pointer; }
+    .search-controls button:hover:not(:disabled), .crafting-filters button:hover { background: #222; }
+    .search-controls button:disabled { color: #888; cursor: default; }
+    .search-controls :focus-visible, .crafting-filters :focus-visible { outline: 2px solid #6bb8c8; outline-offset: 2px; }
+    .crafting-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .crafting-filters button[aria-pressed="true"] { color: #8dd2df; background: #15272b; border-color: #6bb8c8; }
+    #crafting-count { color: #aaa; margin-bottom: 16px; }
+    .crafting-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, min(100%, 280px));
+      justify-content: start;
+      gap: 16px;
+    }
+    .crafting-card {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      height: 240px;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgb(70 53 29 / 14%), transparent 70%),
+        url("icons/crafting-grain.png") repeat #0c0c0e;
+      border: 1px solid #242322;
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 1px #111, 0 3px 10px rgb(0 0 0 / 25%);
+      padding: 20px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .crafting-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border: 20px solid transparent;
+      border-image: url("icons/crafting-frame.png") 48 / 20px stretch;
+      pointer-events: none;
+    }
+    .crafting-card[hidden] { display: none; }
+    .card-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 102.4px;
+      flex-shrink: 0;
+    }
+    .card-art img { width: 102.4px; height: 102.4px; max-width: 100%; object-fit: contain; object-position: center bottom; }
+    .crafting-card h2 { color: #e8c97a; font-size: 1.4em; line-height: 1.2; }
+    .card-open {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+      cursor: pointer;
+    }
+    .card-open::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+    .card-open:hover::after { box-shadow: inset 0 0 0 1px #6bb8c8; }
+    .card-open:focus-visible { outline: none; }
+    .card-open:focus-visible::after { outline: 2px solid #6bb8c8; outline-offset: 3px; }
+    .crafting-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 8px;
+      border: 1px solid #42656c;
+      border-radius: 12px;
+      color: #8dd2df;
+      font-size: 12px;
+    }
+    #crafting-empty { padding: 20px; border: 1px solid #333; border-radius: 8px; }
+    .frame-credit { margin-top: 24px; color: #aaa; font-size: 12px; }
+    .frame-credit a { color: #a4b9b1; }
+    .crafting-dialog a { color: #8dd2df; }
+    .crafting-dialog {
+      margin: auto;
+      width: calc(100% - 32px);
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      padding: 24px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #111;
+      color: #ccc;
+      font: inherit;
+      overflow-wrap: anywhere;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .crafting-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+    .dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .dialog-header h2 { color: #e8c97a; font-size: 28px; line-height: 1.2; }
+    .dialog-header form { flex-shrink: 0; }
+    .dialog-close {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #151515;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .dialog-close:hover { background: #222; }
+    .dialog-close:focus-visible { outline: 2px solid #6bb8c8; outline-offset: 2px; }
+    #crafting-dialog-details { font-size: 1.5em; }
+    #crafting-dialog-details p { margin-top: 16px; }
+    .crafting-example { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+    .crafting-example h3 { grid-column: 1 / -1; font-size: 1em; }
+    .crafting-example figure { margin: 0; }
+    .crafting-example figure:only-of-type { grid-column: 1 / -1; }
+    .crafting-example .compact-example { width: 100%; max-width: 1100px; justify-self: center; }
+    .crafting-example img { display: block; width: 100%; height: auto; margin: 8px 0; }
+    @media (min-width: 1280px) {
+      .crafting-example { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">League Start</a>
+      <a href="profit-crafting.html" aria-current="page">Profit Crafting</a>
+      <a href="prices.html">Base Pricing</a>
+      <a href="ange-flipping.html">Ange Flipping</a>
+      <a href="patch-notes.html">Patch Notes</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Profit Crafting</h1>
+    <form class="crafting-search" role="search" aria-label="Filter crafting methods">
+      <label for="crafting-query">Search crafting methods</label>
+      <div class="search-controls">
+        <input id="crafting-query" type="search" placeholder="Methods, bases or currencies" autocomplete="off" aria-controls="crafting-grid" aria-describedby="crafting-count">
+        <button id="crafting-clear" type="button" aria-label="Clear search and filters" disabled>Clear</button>
+      </div>
+      <div class="crafting-filters" role="group" aria-label="Filter by tags">
+        <button type="button" data-tag-filter="all" aria-pressed="true" aria-controls="crafting-grid">All</button>
+        <button type="button" data-tag-filter="cheap" aria-pressed="false" aria-controls="crafting-grid">Cheap</button>
+        <button type="button" data-tag-filter="boots" aria-pressed="false" aria-controls="crafting-grid">Boots</button>
+        <button type="button" data-tag-filter="jewellery" aria-pressed="false" aria-controls="crafting-grid">Jewellery</button>
+        <button type="button" data-tag-filter="weapons" aria-pressed="false" aria-controls="crafting-grid">Weapons</button>
+        <button type="button" data-tag-filter="flip" aria-pressed="false" aria-controls="crafting-grid">Flip</button>
+      </div>
+    </form>
+    <p id="crafting-count" role="status" aria-atomic="true">18 methods</p>
+    <section id="crafting-grid" class="crafting-grid" aria-label="Crafting methods">
+      <article class="crafting-card" aria-labelledby="method-fubgun">
+        <div class="card-art">
+          <img src="icons/Deadeye.webp" alt="Deadeye ascendancy" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-fubgun"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Craft items for fubgun&rsquo;s build</button></h2>
+          <template class="card-details"></template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-putrification" data-tags="boots">
+        <div class="card-art">
+          <img src="icons/Omen_of_Putrefaction.webp" alt="Omen of Putrefaction" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-putrification"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Putrification</button></h2>
+          <span class="crafting-tag">Boots</span>
+          <template class="card-details">
+            <p><strong>Boots:</strong> Sekhema Sandals, Sandsworn Sandals, Luxurious Slippers, Drakeskin Boots, Dragonscale Boots, Daggerfoot Shoes, Quickslip Shoes</p>
+            <p><strong>Body Armour:</strong> Slipstrike Vest, Vile Robe</p>
+            <p><strong>Helmets:</strong> Ancestral Tiara</p>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-raw-boots" data-tags="boots">
+        <div class="card-art">
+          <img src="icons/Sekhema_Sandals.webp" alt="Sekhema Sandals, representative boot base" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-raw-boots"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Raw Exceptional Boots</button></h2>
+          <span class="crafting-tag">Boots</span>
+          <template class="card-details">
+            <p>Exceptional extra-socket white boot bases &mdash; ilvl 82+</p>
+            <div class="crafting-example">
+              <h3>Examples</h3>
+              <figure>
+                <img src="icons/exceptional-boots-doom-slippers-example.png" alt="Doom Slippers, Sekhema Sandals exceptional boots example" width="736" height="537">
+                <figcaption>Doom Slippers</figcaption>
+              </figure>
+              <figure>
+                <img src="icons/exceptional-boots-wrath-spur-example.png" alt="Wrath Spur, Fortress Sabatons armour/evasion boots example" width="894" height="547">
+                <figcaption>Armour/Evasion boots example: Wrath Spur &mdash; Fortress Sabatons</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-tablets">
+        <div class="card-art">
+          <img src="icons/Ritual_Tablet.webp" alt="Ritual Tablet" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-tablets"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Normal tablet crafting</button></h2>
+          <template class="card-details">
+            <p>Ritual / Breach / Expedition / Irradiated</p>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-amulets" data-tags="jewellery">
+        <div class="card-art">
+          <img src="icons/Gold_Amulet.webp" alt="Gold Amulet" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-amulets"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Gold/Solar Amulet crafting</button></h2>
+          <span class="crafting-tag">Jewellery</span>
+          <template class="card-details">
+            <p>Buy normal ilvl 75 Gold Amulets/Solar Amulets and use Perfect Orbs of Transmutation and Perfect Orbs of Augmentation.</p>
+            <div class="crafting-example">
+              <h3>Examples</h3>
+              <figure>
+                <img src="icons/gold-amulet-rift-idol-example.png" alt="Rift Idol, Gold Amulet example" width="983" height="520">
+                <figcaption>Rift Idol</figcaption>
+              </figure>
+              <figure>
+                <img src="icons/amulet-sol-noose-example.png" alt="Sol Noose, Bloodstone Amulet example" width="737" height="518">
+                <figcaption>Sol Noose</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-staff" data-tags="cheap weapons">
+        <div class="card-art">
+          <img src="icons/Gelid_Staff.webp" alt="Gelid Staff, representative staff base" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-staff"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Cheap Staff</button></h2>
+          <span class="crafting-tag">Cheap</span>
+          <span class="crafting-tag">Weapons</span>
+          <template class="card-details">
+            <p>Three good prefixes; Perfect Essence of Sorcery.</p>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-gold-ring" data-tags="jewellery">
+        <div class="card-art">
+          <img src="icons/Gold_Ring.webp" alt="Gold Ring" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-gold-ring"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Rarity Gold Ring crafting</button></h2>
+          <span class="crafting-tag">Jewellery</span>
+          <template class="card-details">
+            <p>Greater Essence of Opulence.</p>
+            <div class="crafting-example">
+              <h3>Example</h3>
+              <figure class="compact-example">
+                <img src="icons/rarity-ring-armageddon-finger-example.png" alt="Armageddon Finger, Gold Ring rarity crafting example" width="736" height="437">
+                <figcaption>Armageddon Finger</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-caster-rings" data-tags="jewellery">
+        <div class="card-art">
+          <img src="icons/Mnemonic_Ring.webp" alt="Mnemonic Ring" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-caster-rings"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Mana rings for casters</button></h2>
+          <span class="crafting-tag">Jewellery</span>
+          <template class="card-details">
+            <p>Fractured 24% increased Cast Speed; possibly Gold Ring or Mnemonic Ring.</p>
+            <div class="crafting-example">
+              <h3>Example</h3>
+              <figure class="compact-example">
+                <img src="icons/caster-ring-miracle-nail-example.png" alt="Miracle Nail, Breach Ring caster crafting example" width="781" height="438">
+                <figcaption>Miracle Nail</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-attacker-rings" data-tags="cheap jewellery">
+        <div class="card-art">
+          <img src="icons/Prismatic_Ring.webp" alt="Prismatic Ring, representative attacker ring base" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-attacker-rings"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Cheap attacker ring</button></h2>
+          <span class="crafting-tag">Cheap</span>
+          <span class="crafting-tag">Jewellery</span>
+          <template class="card-details">
+            <p>Attack damage and resistance rings for attackers.</p>
+            <div class="crafting-example">
+              <h3>Example</h3>
+              <figure class="compact-example">
+                <img src="icons/attacker-ring-brood-grip-example.png" alt="Brood Grip, Breach Ring attacker crafting example" width="864" height="438">
+                <figcaption>Brood Grip</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-ward" data-tags="boots">
+        <div class="card-art">
+          <img src="icons/Blacksteel_Sabatons.webp" alt="Blacksteel Sabatons, representative Ward crafting base" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-ward"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Ward items crafting</button></h2>
+          <span class="crafting-tag">Boots</span>
+          <template class="card-details">
+            <p>Bases for their Runeforged versions:</p>
+            <p>Boots: Tasalian Greaves (Str), Blacksteel Sabatons (Str/Dex).</p>
+            <p>Gloves: Massive Mitts (Str), Blacksteel Gauntlets (Str/Dex).</p>
+            <p>Helmets: Imperial Greathelm (Str), Gladiatorial Helm (Str/Dex), Cryptic Crown (Str/Int).</p>
+            <div class="crafting-example">
+              <h3>Examples</h3>
+              <figure>
+                <img src="icons/ward-crafting-example.png" alt="Brimstone League, Runeforged Blacksteel Sabatons crafting example" width="1181" height="642">
+                <figcaption>Brimstone League</figcaption>
+              </figure>
+              <figure>
+                <img src="icons/ward-crafting-maelstrom-example.png" alt="Maelstr&ouml;m Track, Runeforged Blacksteel Sabatons crafting example" width="1184" height="649">
+                <figcaption>Maelstr&ouml;m Track</figcaption>
+              </figure>
+              <figure>
+                <img src="icons/ward-gloves-foe-vise-example.png" alt="Foe Vise, Runeforged Blacksteel Gauntlets Ward gloves example" width="753" height="550">
+                <figcaption>Gloves example: Foe Vise</figcaption>
+              </figure>
+              <figure>
+                <img src="icons/ward-helmet-demon-crest-example.png" alt="Demon Crest, Runeforged Gladiatorial Helm Ward crafting example" width="744" height="591">
+                <figcaption>Helmet example: Demon Crest</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-belts" data-tags="cheap jewellery">
+        <div class="card-art">
+          <img src="icons/Rawhide_Belt.webp" alt="Rawhide Belt, representative belt base" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-belts"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Cheap belts</button></h2>
+          <span class="crafting-tag">Cheap</span>
+          <span class="crafting-tag">Jewellery</span>
+          <template class="card-details">
+            <p>Life and resistance belts.</p>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-irradiated-reroll" data-tags="flip">
+        <div class="card-art">
+          <img src="icons/Irradiated_Tablet.webp" alt="Irradiated Tablet" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-irradiated-reroll"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Irradiated Tablet reroll</button></h2>
+          <span class="crafting-tag">Flip</span>
+          <template class="card-details">
+            <p>Buy a random-mod Irradiated Tablet with effectiveness and a roll of 1. Reroll with Divine Orbs aiming for 2, then sell if you hit it; 2 is not guaranteed.</p>
+            <div class="crafting-example">
+              <h3>Example</h3>
+              <figure>
+                <img src="icons/irradiated-tablet-flip-example.png" alt="Eerie Directive, Irradiated Tablet with increased monster effectiveness and two additional random map modifiers" width="989" height="333">
+                <figcaption>Eerie Directive</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-absent-amulet" data-tags="jewellery">
+        <div class="card-art">
+          <img src="icons/Absent_Amulet.webp" alt="Absent Amulet" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-absent-amulet"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Absent Amulet crafting</button></h2>
+          <span class="crafting-tag">Jewellery</span>
+          <template class="card-details">
+            <p>Crafting options for minion skill levels and spell skill levels.</p>
+            <div class="crafting-example">
+              <h3>Example</h3>
+              <figure class="compact-example">
+                <img src="icons/absent-amulet-example.png" alt="Torment Beads, Absent Amulet spell-level crafting example" width="754" height="569">
+                <figcaption>Spell-level example: Torment Beads</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-time-lost-sapphire">
+        <div class="card-art">
+          <img src="icons/Time-Lost_Sapphire.webp" alt="Time-Lost Sapphire" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-time-lost-sapphire"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Time-Lost Sapphire jewel</button></h2>
+          <template class="card-details">
+            <p>Critical-strike jewels; minion damage and critical-strike jewel options.</p>
+            <p><strong>Only 4 mods will be possible going forward.</strong></p>
+            <div class="crafting-example">
+              <h3>Examples</h3>
+              <figure>
+                <img src="icons/time-lost-sapphire-minion-example.png" alt="Luminous Shine, Time-Lost Sapphire minion crafting example" width="1359" height="418">
+                <figcaption>Minion example: Luminous Shine</figcaption>
+              </figure>
+              <figure>
+                <img src="icons/time-lost-sapphire-critical-example.png" alt="Behemoth Shine, Time-Lost Sapphire critical-strike crafting example" width="1387" height="336">
+                <figcaption>Critical-strike example: Behemoth Shine</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-mana-flask">
+        <div class="card-art">
+          <img src="icons/Ultimate_Mana_Flask.webp" alt="Ultimate Mana Flask, representative mana flask" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-mana-flask"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Mana flask crafting</button></h2>
+          <template class="card-details">
+            <p><strong>Target base:</strong> ilvl 83+ to unlock both top-tier modifiers.</p>
+            <p><strong>Prefix &mdash; Saturated (ilvl 83):</strong> (76&ndash;80)% increased Amount Recovered.</p>
+            <p><strong>Suffix &mdash; of the Ample (ilvl 81):</strong> (63&ndash;70)% increased Charges (maximum charge capacity, not Charges gained).</p>
+            <p>These use separate prefix and suffix slots and can roll together. Modifier item levels are not the level required to equip the flask.</p>
+            <p>Source: <a href="https://poe2db.tw/us/Mana_Flasks#ModifiersCalc" target="_blank" rel="noopener noreferrer">PoE2DB mana flask modifiers</a>.</p>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-gems-corrupting">
+        <div class="card-art">
+          <img src="icons/Comet_skill_icon.webp" alt="Comet, representative skill gem" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-gems-corrupting"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Gems Corrupting</button></h2>
+          <template class="card-details">
+            <p>Corrupt low-level gems with 5 sockets, or no sockets for a Comet-like gem.</p>
+            <p><strong>If you hit +1 level:</strong> Buy a level 20 Uncut Skill Gem and use it on the corrupted gem.</p>
+            <p><strong>If you hit 23% quality instead:</strong> Double-corrupt it to try for a level 21, 23%-quality gem.</p>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-projectile-gloves">
+        <div class="card-art">
+          <img src="icons/Runeforged_Barbed_Bracers.webp" alt="Runeforged Barbed Bracers, representative projectile gloves" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-projectile-gloves"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Projectile gloves</button></h2>
+          <template class="card-details">
+            <p>Target +2 to Level of all Projectile Skills with other strong supporting modifiers.</p>
+            <div class="crafting-example">
+              <h3>Example</h3>
+              <figure class="compact-example">
+                <img src="icons/projectile-gloves-example.png" alt="Armageddon Paw, Runeforged Barbed Bracers with +2 to Level of all Projectile Skills and supporting modifiers" width="850" height="527">
+                <figcaption>Armageddon Paw</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-time-lost-emerald">
+        <div class="card-art">
+          <img src="icons/Time-Lost_Emerald.webp" alt="Time-Lost Emerald" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-time-lost-emerald"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Time-Lost Emerald crafting</button></h2>
+          <template class="card-details">
+            <p>Crafting for Twister builds.</p>
+            <div class="crafting-example">
+              <h3>Example</h3>
+              <figure>
+                <img src="icons/time-lost-emerald-example.png" alt="Armageddon Eye, Time-Lost Emerald example for Twister builds" width="1312" height="480">
+                <figcaption>Armageddon Eye</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-helmet">
+        <div class="card-art">
+          <img src="icons/Imperial_Greathelm.webp" alt="Imperial Greathelm" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-helmet"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Helmet crafting</button></h2>
+          <template class="card-details">
+            <div class="crafting-example">
+              <h3>Example</h3>
+              <figure class="compact-example">
+                <img src="icons/helmet-loath-keep-example.png" alt="Loath Keep, Imperial Greathelm crafting example" width="899" height="536">
+                <figcaption>Loath Keep</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-gloves">
+        <div class="card-art">
+          <img src="icons/Ancient_Mitts.webp" alt="Ancient Mitts" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-gloves"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Gloves crafting</button></h2>
+          <template class="card-details">
+            <div class="crafting-example">
+              <h3>Examples</h3>
+              <figure>
+                <img src="icons/gloves-chimeric-grip-example.png" alt="Chimeric Grip, Ancient Mitts armour gloves example" width="896" height="492">
+                <figcaption>Armour gloves example: Chimeric Grip &mdash; Ancient Mitts</figcaption>
+              </figure>
+              <figure>
+                <img src="icons/gloves-foe-vise-example.png" alt="Foe Vise, Runeforged Blacksteel Gauntlets gloves crafting example" width="751" height="545">
+                <figcaption>Foe Vise &mdash; Runeforged Blacksteel Gauntlets</figcaption>
+              </figure>
+            </div>
+          </template>
+        </div>
+      </article>
+    </section>
+    <p id="crafting-empty" hidden>No crafting methods match your search and filters. Try another term, choose All, or clear the search and filters.</p>
+    <p class="frame-credit">Frame artwork from <a href="https://amompharetus.itch.io/classic-dark-fantasy-rpg-ui-kit">Classic Dark Fantasy RPG UI Kit by Amompharetus</a>, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+  </main>
+  <dialog id="crafting-dialog" class="crafting-dialog" aria-labelledby="crafting-dialog-title">
+    <div class="dialog-header">
+      <h2 id="crafting-dialog-title"></h2>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="Close crafting details" autofocus>Close</button>
+      </form>
+    </div>
+    <div id="crafting-dialog-details"></div>
+  </dialog>
+  <script>
+    (() => {
+      const search = document.getElementById('crafting-query');
+      const clear = document.getElementById('crafting-clear');
+      const count = document.getElementById('crafting-count');
+      const empty = document.getElementById('crafting-empty');
+      const filterButtons = [...document.querySelectorAll('[data-tag-filter]')];
+      const selectedTags = new Set();
+      const dialog = document.getElementById('crafting-dialog');
+      const dialogTitle = document.getElementById('crafting-dialog-title');
+      const dialogDetails = document.getElementById('crafting-dialog-details');
+      let activeTrigger = null;
+      const cards = [...document.querySelectorAll('.crafting-card')].map(element => {
+        const details = element.querySelector('.card-details');
+        return {
+          element,
+          details,
+          trigger: element.querySelector('.card-open'),
+          tags: (element.dataset.tags || '').split(/\s+/).filter(Boolean),
+          text: `${element.textContent} ${details.content.textContent}`.toLowerCase().replace(/\s+/g, ' ')
+        };
+      });
+
+      for (const card of cards) {
+        card.trigger.addEventListener('click', () => {
+          activeTrigger = card.trigger;
+          dialogTitle.textContent = card.trigger.textContent;
+          dialogDetails.replaceChildren(card.details.content.cloneNode(true));
+          dialog.showModal();
+        });
+      }
+      dialog.addEventListener('close', () => {
+        if (activeTrigger) activeTrigger.focus();
+      });
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          dialog.close();
+        }
+      });
+
+      function filterCards() {
+        const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let visible = 0;
+        for (const card of cards) {
+          const matchesFilter = selectedTags.size === 0 || card.tags.some(tag => selectedTags.has(tag));
+          const matches = matchesFilter && terms.every(term => card.text.includes(term));
+          card.element.hidden = !matches;
+          if (matches) visible++;
+        }
+        count.textContent = terms.length || selectedTags.size ? `${visible} of ${cards.length} methods` : `${cards.length} methods`;
+        empty.hidden = visible !== 0;
+        clear.disabled = search.value.length === 0 && selectedTags.size === 0;
+        for (const button of filterButtons) {
+          const tag = button.dataset.tagFilter;
+          button.setAttribute('aria-pressed', String(tag === 'all' ? selectedTags.size === 0 : selectedTags.has(tag)));
+        }
+      }
+
+      function clearFilters() {
+        search.value = '';
+        selectedTags.clear();
+        filterCards();
+        search.focus();
+      }
+
+      search.addEventListener('input', filterCards);
+      search.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          clearFilters();
+        }
+      });
+      clear.addEventListener('click', clearFilters);
+      for (const button of filterButtons) {
+        button.addEventListener('click', () => {
+          const tag = button.dataset.tagFilter;
+          if (tag === 'all') selectedTags.clear();
+          else if (selectedTags.has(tag)) selectedTags.delete(tag);
+          else selectedTags.add(tag);
+          filterCards();
+        });
+      }
+      document.querySelector('.crafting-search').addEventListener('submit', event => event.preventDefault());
+      filterCards();
+    })();
+  </script>
+</body>
+</html>
