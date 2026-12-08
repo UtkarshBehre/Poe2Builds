@@ -362,6 +362,22 @@
       "additional_text": "Author stages: 1-5 opening.\nShown at character levels 1-100 for preparation; use the campaign guide for actual unlocks and gem transfers."
     },
     {
+      "id": "Metadata/Items/Gem/SkillGemColdSnap",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Snap\nOpening-stage recommendation. Shown at character levels 1-100 for preparation, not skill unlock requirements."
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemArc",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Arc\nOpening-stage recommendation. Shown at character levels 1-100 for preparation, not skill unlock requirements."
+    },
+    {
       "id": "Metadata/Items/Gems/SkillGemChaosbolt",
       "level_interval": [
         1,
