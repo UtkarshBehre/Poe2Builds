@@ -138,6 +138,7 @@
     .dialog-close:focus-visible { outline: 2px solid #6bb8c8; outline-offset: 2px; }
     #crafting-dialog-details { font-size: 1.5em; }
     #crafting-dialog-details p { margin-top: 16px; }
+    .lineage-gems, .unique-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px 24px; margin-top: 16px; padding-left: 24px; }
     .crafting-example { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
     .crafting-example h3 { grid-column: 1 / -1; font-size: 1em; }
     .crafting-example figure { margin: 0; }
@@ -156,6 +157,7 @@
   <header>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="index.html">League Start</a>
+      <a href="endgame-strategy.html">Endgame Strategy</a>
       <a href="profit-crafting.html" aria-current="page">Profit Crafting</a>
       <a href="prices.html">Base Pricing</a>
       <a href="ange-flipping.html">Ange Flipping</a>
@@ -179,7 +181,7 @@
         <button type="button" data-tag-filter="flip" aria-pressed="false" aria-controls="crafting-grid">Flip</button>
       </div>
     </form>
-    <p id="crafting-count" role="status" aria-atomic="true">18 methods</p>
+    <p id="crafting-count" role="status" aria-atomic="true">22 methods</p>
     <section id="crafting-grid" class="crafting-grid" aria-label="Crafting methods">
       <article class="crafting-card" aria-labelledby="method-fubgun">
         <div class="card-art">
@@ -188,6 +190,116 @@
         <div class="card-content">
           <h2 id="method-fubgun"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Craft items for fubgun&rsquo;s build</button></h2>
           <template class="card-details"></template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-uniques" data-tags="flip">
+        <div class="card-art">
+          <img src="icons/Gold_Amulet.webp" alt="Gold Amulet, representative item" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-uniques"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Flipping uniques</button></h2>
+          <span class="crafting-tag">Flip</span>
+          <template class="card-details">
+            <p>67 new unique items to investigate before considering early purchases.</p>
+            <ul class="unique-items">
+              <li>Abyssus</li>
+              <li>Aegis Aurora</li>
+              <li>Agnar</li>
+              <li>Ako's Answer</li>
+              <li>Ancestral Commander</li>
+              <li>Ashcaller</li>
+              <li>Belmund's Bandolier</li>
+              <li>Belmund's Bane</li>
+              <li>Benevolence</li>
+              <li>Blue Tongue</li>
+              <li>Bonemeld</li>
+              <li>Conqueror's Demand</li>
+              <li>Cradle of Blood</li>
+              <li>Daresso's Defiance</li>
+              <li>Death's Hand</li>
+              <li>Dreadroar</li>
+              <li>Duskblight</li>
+              <li>Echo of Kalandra</li>
+              <li>Edge of Confluence</li>
+              <li>Elysium</li>
+              <li>Ervig's Ruin</li>
+              <li>Fellflight</li>
+              <li>Fidelio</li>
+              <li>Gatecrasher</li>
+              <li>Graveturn Bell</li>
+              <li>Greentusk</li>
+              <li>Hand of the Lords</li>
+              <li>Hand of Weeping Black</li>
+              <li>Hiltless</li>
+              <li>Hinekora's Will</li>
+              <li>Kaom's Roots</li>
+              <li>Makoto</li>
+              <li>Nighthowl</li>
+              <li>Nightwalker</li>
+              <li>Oro's Sacrifice</li>
+              <li>Penance</li>
+              <li>Reach of Night</li>
+              <li>Redbeak</li>
+              <li>Reins of the Lord</li>
+              <li>Requiem</li>
+              <li>Riptide</li>
+              <li>Sable Edge</li>
+              <li>Screamcatcher</li>
+              <li>Seven-League Step</li>
+              <li>Shattered Moon</li>
+              <li>Shiversting</li>
+              <li>Siegebreaker</li>
+              <li>Silver Wolves Heirloom</li>
+              <li>Solerai's Radiance</li>
+              <li>Sorrowshroud</li>
+              <li>Spinehail</li>
+              <li>Stalwart Ode</li>
+              <li>The Celestial Brace</li>
+              <li>The Flame of Hope</li>
+              <li>The Hallowed Monarch</li>
+              <li>The Honoured Dead</li>
+              <li>The Leviathan</li>
+              <li>The River</li>
+              <li>The Sands of Time</li>
+              <li>The Thaumic Draw</li>
+              <li>The Wanderer</li>
+              <li>The Watcher in the Dark</li>
+              <li>Torchoak Step</li>
+              <li>Vile Communion</li>
+              <li>Windripper</li>
+              <li>Winter's Bite</li>
+              <li>Zalatl's Ire</li>
+            </ul>
+            <p>Sources: <a href="https://pathofexile2.com/community/post/683" target="_blank" rel="noopener noreferrer">Official 1.0 patch notes</a> &middot; <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener noreferrer">PoE2DB reproduction and addenda</a>.</p>
+          </template>
+        </div>
+      </article>
+      <article class="crafting-card" aria-labelledby="method-lineage-gems" data-tags="flip">
+        <div class="card-art">
+          <img src="icons/Rakiatas_Flow.webp" alt="Rakiata's Flow lineage support gem" width="160" height="160">
+        </div>
+        <div class="card-content">
+          <h2 id="method-lineage-gems"><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="crafting-dialog">Flipping lineage gems</button></h2>
+          <span class="crafting-tag">Flip</span>
+          <template class="card-details">
+            <p>Research watchlist: investigate effects before considering early purchases; prune the list later.</p>
+            <ul class="lineage-gems">
+              <li>Darktongue's Reproach</li>
+              <li>Greatwolf's Bane</li>
+              <li>Hyrri's Draw</li>
+              <li>Innocence's Ambition</li>
+              <li>Lundara's Gale</li>
+              <li>Meginord's Pride</li>
+              <li>Ngamahu's Fire</li>
+              <li>Sevira's Devotion</li>
+              <li>Sevira's Malice</li>
+              <li>Silas' Hunger</li>
+              <li>Solerai's Spite</li>
+              <li>Viridi's Lead</li>
+              <li>Sin's Lament</li>
+            </ul>
+            <p>Source: <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener noreferrer">1.0 patch notes</a>.</p>
+          </template>
         </div>
       </article>
       <article class="crafting-card" aria-labelledby="method-putrification" data-tags="boots">

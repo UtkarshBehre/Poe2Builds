@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE2 Builds - Endgame Strategy</title>
+  <link rel="stylesheet" href="site-nav.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scrollbar-gutter: stable; }
+    body {
+      background: #0d0d0d;
+      color: #ccc;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 14px;
+      padding: 24px 40px;
+      line-height: 1.6;
+    }
+    .route {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      list-style: none;
+    }
+    .route > li {
+      min-width: 0;
+      padding: 24px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #1b1b1b, #131313);
+      scroll-margin-top: 24px;
+      overflow-wrap: anywhere;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .step-heading { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .step-number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #655536;
+      border-radius: 50%;
+      color: #e8c97a;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    h2 { color: #eee; font-size: 1.15rem; line-height: 1.4; padding-top: 4px; }
+    .route strong { color: #e8c97a; }
+    .card-progression { display: grid; gap: 8px; }
+    .card-progression .progression-emphasis { font-size: 1.25rem; line-height: 1.45; }
+    .commander-check { margin-top: 12px; }
+    .card-progression a { color: #8acfdf; text-underline-offset: 3px; }
+    .card-progression a:focus-visible { outline: 2px solid #e8c97a; outline-offset: 3px; }
+    .route > li > p + .card-progression { margin-top: 12px; }
+    .progression-arrow { color: #e8c97a; font-size: 1.4rem; line-height: 1; }
+    .step-reference { margin-top: 16px; }
+    .step-reference button, .step-reference a {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      cursor: zoom-in;
+    }
+    .step-reference button:focus-visible, .step-reference a:focus-visible { outline: 2px solid #e8c97a; outline-offset: 3px; }
+    .step-reference img { display: block; width: 100%; height: auto; border: 1px solid #40545a; border-radius: 6px; }
+    .step-reference figcaption { color: #aaa; font-size: 0.8rem; margin-top: 6px; }
+    .reference-dialog {
+      margin: auto;
+      width: min(1200px, calc(100% - 32px));
+      height: min(900px, calc(100vh - 32px));
+      height: min(900px, calc(100dvh - 32px));
+      max-width: none;
+      max-height: none;
+      padding: 16px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #111;
+      color: #ccc;
+      overflow-wrap: anywhere;
+      overscroll-behavior: contain;
+    }
+    .reference-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+    .reference-dialog::backdrop { background: rgb(0 0 0 / 80%); }
+    .reference-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .reference-dialog-header h2 { color: #e8c97a; min-width: 0; }
+    .reference-dialog-header form { flex-shrink: 0; }
+    .reference-close {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #151515;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .reference-close:hover { background: #222; }
+    .reference-close:focus-visible { outline: 2px solid #6bb8c8; outline-offset: 2px; }
+    .reference-dialog img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .route .wide { grid-column: 1 / -1; }
+    .route .handoff { border-color: #375961; background: linear-gradient(135deg, #162326, #131719); }
+    .handoff > p { max-width: 85ch; margin: 0 auto; text-align: left; }
+    .mechanics, .tablets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .mechanics > div, .tablets li {
+      padding: 16px 18px;
+      border: 1px solid #364349;
+      border-radius: 6px;
+      background: #111719;
+    }
+    .mechanics dt { color: #8acfdf; font-weight: 600; margin-bottom: 4px; }
+    .mechanics dd { color: #eee; font-size: 1.05rem; }
+    .tentative { display: block; color: #d5bc8e; font-size: 0.8rem; margin-top: 4px; }
+    .route .destination { border-color: #655536; background: linear-gradient(135deg, #231f16, #151515); }
+    .tablets { list-style: none; }
+    .tablets li { display: flex; flex-direction: column; align-items: center; gap: 8px; border-color: #514730; background: #18160f; }
+    .tablet-count { color: #e8c97a; font-size: 1.8rem; font-weight: 600; line-height: 1; }
+    .tablet-name { color: #eee; font-weight: 600; }
+    .tablet-modifier { margin-top: 4px; color: #d5bc8e; }
+    .destination .tablets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .destination .tablets li { min-width: 0; padding: 10px 6px; gap: 4px; }
+    .destination .step-reference { max-width: 320px; margin-left: auto; margin-right: auto; }
+    .master-version, .master-sources { margin-top: 12px; color: #aaa; font-size: 0.85rem; }
+    #master-hilda { --master-accent: #91caff; --master-border: #395879; --master-background: #101b27; }
+    #master-doryani { --master-accent: #ffa3a3; --master-border: #754444; --master-background: #271515; }
+    #master-jado { --master-accent: #f4d96c; --master-border: #6b5d30; --master-background: #211e11; }
+    .master-reference { container-type: inline-size; margin-top: 12px; border: 1px solid var(--master-border); border-radius: 6px; background: var(--master-background); }
+    .master-reference summary { min-height: 44px; padding: 12px 8px; color: var(--master-accent); font-weight: 600; cursor: pointer; }
+    .master-reference[open] summary { border-bottom: 1px solid var(--master-border); }
+    .master-reference summary:focus-visible, .master-sources a:focus-visible { outline: 2px solid #e8c97a; outline-offset: 3px; }
+    .master-nodes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
+    .master-nodes > div { min-width: 0; padding: 10px; border: 1px solid var(--master-border); border-radius: 4px; background: rgb(0 0 0 / 12%); }
+    .master-nodes > .node-highlight { border: 2px solid var(--master-accent); padding: 9px; }
+    .master-nodes dt { color: var(--master-accent); font-weight: 600; line-height: 1.4; }
+    .master-update { display: block; margin-bottom: 4px; color: var(--master-accent); font-size: 0.8rem; font-weight: 400; }
+    .master-nodes dd { margin-top: 6px; text-align: left; }
+    .master-sources a { color: #8acfdf; text-underline-offset: 3px; }
+    @container (min-width: 500px) {
+      .master-nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1000px) {
+      .route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      body { padding: 16px; }
+      .route > li { padding: 20px; }
+    }
+    @media (max-width: 600px) {
+      .route, .mechanics, .tablets, .destination .tablets { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">League Start</a>
+      <a href="endgame-strategy.html" aria-current="page">Endgame Strategy</a>
+      <a href="profit-crafting.html">Profit Crafting</a>
+      <a href="prices.html">Base Pricing</a>
+      <a href="ange-flipping.html">Ange Flipping</a>
+      <a href="patch-notes.html">Patch Notes</a>
+    </nav>
+  </header>
+  <main>
+    <ol class="route" role="list" aria-label="Planned mapping progression">
+      <li id="atlas-start">
+        <div class="step-heading"><span class="step-number" aria-hidden="true">01</span><h2>Hilda, Castle and faction</h2></div>
+        <div class="card-progression">
+          <p>Get <strong>1 Hilda point</strong> from Atlas Masters.</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p>Complete the first section of the Castle for the first strong Atlas tree points.</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <div>
+            <p>Reach your Conq castle and choose a faction.</p>
+            <p>Roughly 4 maps away.</p>
+          </div>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p class="progression-emphasis"><strong>Send commanders to complete the travel maps leading to the Atlas Masters&rsquo; maps.</strong></p>
+        </div>
+        <figure class="step-reference">
+          <button type="button" aria-haspopup="dialog" aria-controls="reference-dialog" aria-label="Enlarge Conq castle reference">
+            <img src="icons/endgame-conq-castle.png" width="943" height="609" alt="Atlas map with a castle banner icon on the right." loading="lazy">
+          </button>
+          <figcaption>Castle banner on the right.</figcaption>
+        </figure>
+        <p class="commander-check">Check whether league maps completed by commanders award that league&rsquo;s Atlas tree points. If they do, use commanders for other leagues once everything in this strategy is finished.</p>
+      </li>
+      <li>
+        <div class="step-heading"><span class="step-number" aria-hidden="true">02</span><h2>Atlas tree</h2></div>
+        <p>Finish the tower, then Arbiters of Ash and Divinity.</p>
+        <div class="card-progression">
+          <p><strong>4 center maps</strong></p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p class="progression-emphasis"><strong>Buy an Abyss tablet if you haven&rsquo;t encountered Abyss, then do <a href="#first-abyss-points">card 3 &mdash; First Abyss points</a> &mdash; and return here to finish the rest.</strong></p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>9 maps</strong> to Western Gate + <strong>9 maps</strong> to Eastern Gate</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>2 maps</strong> for gate bosses</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>10 maps</strong> to western Enigma boss</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>10 maps</strong> to eastern Enigma boss</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>2 bosses</strong></p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>Arbiter of Ash</strong></p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>4 inner center maps</strong></p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>10 maps</strong> to Patriarch Halls + <strong>10 maps</strong> to Matriarch Halls</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>2 maps</strong> for bosses</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p><strong>Arbiter of Divinity</strong></p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p>Maps to cover remaining Atlas points</p>
+          <span class="progression-arrow" aria-hidden="true">&#8595;</span>
+          <p>Obtain <strong>1 Doryani point</strong>.</p>
+        </div>
+      </li>
+      <li id="first-abyss-points">
+        <div class="step-heading"><span class="step-number" aria-hidden="true">03</span><h2>First Abyss points</h2></div>
+        <p>Obtain the first <strong>9 Abyss points</strong>.</p>
+        <figure class="step-reference">
+          <button type="button" aria-haspopup="dialog" aria-controls="reference-dialog" aria-label="Enlarge initial Abyss allocation reference">
+            <img src="icons/endgame-abyss-initial-points.png" width="565" height="561" alt="Initial Abyss allocation reference with handwritten annotations." loading="lazy">
+          </button>
+          <figcaption>Initial Abyss allocation reference.</figcaption>
+        </figure>
+        <figure class="step-reference">
+          <button type="button" aria-haspopup="dialog" aria-controls="reference-dialog" aria-label="Enlarge early Abyss route reference">
+            <img src="icons/endgame-abyss-route.png" width="985" height="766" alt="Atlas Abyss route with red arrows and a handwritten '1 path &amp; boss' note." loading="lazy">
+          </button>
+          <figcaption>Early Abyss route reference</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="step-heading"><span class="step-number" aria-hidden="true">04</span><h2>First Breach points</h2></div>
+        <p>Obtain the first <strong>8 Breach points</strong>.</p>
+        <figure class="step-reference">
+          <button type="button" aria-haspopup="dialog" aria-controls="reference-dialog" aria-label="Enlarge initial Breach allocation reference">
+            <img src="icons/endgame-breach-initial-points.png" width="935" height="895" alt="Initial Breach allocation reference with handwritten red annotations." loading="lazy">
+          </button>
+          <figcaption>Initial Breach allocation reference.</figcaption>
+        </figure>
+        <figure class="step-reference" aria-label="Early Breach points">
+          <button type="button" aria-haspopup="dialog" aria-controls="reference-dialog" aria-label="Enlarge early Breach route reference">
+            <img src="icons/endgame-breach-route.png" width="913" height="714" alt="Early Breach route with handwritten red arrows, numbered markers and a boss annotation." loading="lazy">
+          </button>
+          <figcaption>Early Breach route reference</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="step-heading"><span class="step-number" aria-hidden="true">05</span><h2>Early Expeditions</h2></div>
+        <figure class="step-reference">
+          <button type="button" aria-haspopup="dialog" aria-controls="reference-dialog" aria-label="Enlarge Expedition atlas tree reference">
+            <img src="icons/endgame-expedition-atlas-tree.png" width="728" height="794" alt="Expedition atlas tree with handwritten red allocation-order annotations." loading="lazy">
+          </button>
+          <figcaption>Expedition atlas tree reference.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="step-heading"><span class="step-number" aria-hidden="true">06</span><h2>Finish the relevant Atlas Masters</h2></div>
+        <p>After obtaining all those points, finish the relevant Atlas Master points.</p>
+        <p class="master-version">1.0 prep: 12 nodes per Master.</p>
+        <details class="master-reference" name="atlas-master" id="master-doryani">
+          <summary>Doryani's Science &mdash; 12 nodes</summary>
+          <dl class="master-nodes">
+            <div class="node-highlight">
+              <dt>Evolutionary Pressure</dt>
+              <dd>Per explicit Map modifier: 1% increased rarity of items dropped by monsters, 2% increased monster Effectiveness, and 3% increased chance of Monster Modifiers on Rare Monsters.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt><span class="master-update">1.0 clarification</span>Stitch the Flesh</dt>
+              <dd>Your Maps have an additional Revival, up to 6.</dd>
+            </div>
+            <div>
+              <dt><span class="master-update">1.0 update</span>Archaic Corruption</dt>
+              <dd>Monsters released from Essences become Corrupted. Corrupting Essences has a 13% chance to corrupt them an additional time.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>Disengaged Safeties</dt>
+              <dd>Map Areas are Irradiated.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>Improved Calibration</dt>
+              <dd>When opening Maps, Waystones have 25% more Prefix Modifier effect or 25% more Suffix Modifier effect.</dd>
+            </div>
+            <div>
+              <dt>Careful Procurement</dt>
+              <dd>Magic Monster Packs have a 35% chance to have an additional modifier.</dd>
+            </div>
+            <div>
+              <dt>Mechanical Guardians</dt>
+              <dd>Non-Unique Strongboxes have dormant Constructs that activate when opened; only modifiers applying to the Construct can roll. Strongboxes have 2% increased item quantity per modifier.</dd>
+            </div>
+            <div>
+              <dt>Hidden Patterns</dt>
+              <dd>10% chance when completing a Map to make nearby Maps accessible.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>Volatile Connection</dt>
+              <dd>15% chance areas are Cleansed or Corrupted.</dd>
+            </div>
+            <div>
+              <dt><span class="master-update">1.0 clarification</span>Head of the Snake</dt>
+              <dd>Pinnacle Bosses have a 25% chance to drop an additional Unique item; players cannot Revive during Pinnacle Boss Encounters. Defeating Powerful Map Bosses has a 5% chance to reveal a nearby Citadel.</dd>
+            </div>
+            <div>
+              <dt><span class="master-update">1.0 update</span>Dam the River</dt>
+              <dd>Azmeri Spirits only Possess monsters after reaching maximum empowerment. Azmeri Spirits may Influence Rare Monsters.</dd>
+            </div>
+            <div>
+              <dt>Remnants of Greatness</dt>
+              <dd>Map Bosses have a 20% chance to guard a Precursor Terraformer that changes the biome of a group of nearby Maps.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="master-reference" name="atlas-master" id="master-hilda">
+          <summary>Hilda's Hunting &mdash; 12 nodes</summary>
+          <dl class="master-nodes">
+            <div class="node-highlight">
+              <dt>Breeding Season</dt>
+              <dd>15% increased number of Rare Monsters; Rare Monsters have 25% increased chance of Monster Modifiers.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>Mighty Prey</dt>
+              <dd>25% chance to upgrade Map Bosses to Powerful Map Bosses.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>Scarred Lands</dt>
+              <dd>15% increased number of Runic Monster Markers; 20% increased number of Rare Expedition Monsters.</dd>
+            </div>
+            <div>
+              <dt>Soul Eaters</dt>
+              <dd>Map Bosses gain 2% increased Effectiveness per 100 Power of monsters slain in the area.</dd>
+            </div>
+            <div>
+              <dt>Dangerous Game</dt>
+              <dd>Rogue Exiles have a 20% chance to flee to an adjacent Map and upgrade their equipment.</dd>
+            </div>
+            <div>
+              <dt>Will of the Dra&iacute;ocht</dt>
+              <dd>Azmeri Spirits cannot Possess Rare Monsters.</dd>
+            </div>
+            <div>
+              <dt>Lethal Adaptation</dt>
+              <dd>40% increased Effectiveness of Unique Monsters with modifiers.</dd>
+            </div>
+            <div>
+              <dt>Call of the Spirits</dt>
+              <dd>Possessed Unique Monsters release Spirits on death.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>Ancient Inscriptions</dt>
+              <dd>8% increased effect of explicit Tablet modifiers for each type of Tablet affecting the Map area.</dd>
+            </div>
+            <div>
+              <dt>Gutting and Skinning</dt>
+              <dd>Pinnacle Bosses may be scavenged for a 5% chance to drop an additional Unique item. 1% chance Unique Monsters may be scavenged for a Unique item.</dd>
+            </div>
+            <div>
+              <dt>Claimed Territories</dt>
+              <dd>Overlord's Influence and Overlord's Domain Atlas Passives have a 45% chance to add twice as much content.</dd>
+            </div>
+            <div>
+              <dt>Patient Battue</dt>
+              <dd>25% chance for 1 Rare Monster to be replaced by a random Map Boss; 5% chance for 3 additional Rare Monsters to be replaced by a random Map Boss.</dd>
+            </div>
+          </dl>
+        </details>
+        <details class="master-reference" name="atlas-master" id="master-jado">
+          <summary>Jado's Spycraft &mdash; 12 nodes</summary>
+          <dl class="master-nodes">
+            <div class="node-highlight">
+              <dt>Unexpected Missions</dt>
+              <dd>Corrupted Waystones open Maps with 1 additional random modifier; when used on Basic Maps, they open a random Map Area.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>In The Wrong Hands</dt>
+              <dd>Powerful Map Bosses drop an additional Unique item.</dd>
+            </div>
+            <div>
+              <dt>Trove Seekers</dt>
+              <dd>100% increased number of Rare Chests; Strongboxes have 100% increased chance to be Unique.</dd>
+            </div>
+            <div>
+              <dt>Mysterious Gifts</dt>
+              <dd>Rare Strongbox Monsters have a 5% chance to drop a Cryptic Key; Unique Monsters have a 1% chance.</dd>
+            </div>
+            <div>
+              <dt><span class="master-update">1.0 replacement</span>Secrets of the Azmeri</dt>
+              <dd>Replaces Eastern Knowledge. Killing a Possessed monster Possesses the player with one Non-Released Spirit for 0.5 seconds per 10 empowerment of the Azmeri Spirit. 50% reduced maximum Azmeri Spirit empowerment; a player can only be Possessed by one Spirit this way.</dd>
+            </div>
+            <div>
+              <dt>Unforeseen Threats</dt>
+              <dd>5% chance on completing Maps to reveal a nearby Anomaly Map.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>Partial Translations</dt>
+              <dd>Randomly gain 0&ndash;40% increased effect of explicit Tablet modifiers.</dd>
+            </div>
+            <div>
+              <dt>Long Days</dt>
+              <dd>20% more chance of Random Extra Content.</dd>
+            </div>
+            <div>
+              <dt><span class="master-update">1.0 update</span>Stolen Relics</dt>
+              <dd>Unique Strongboxes may be the Legacy of the Order, which drops a Twilight Reliquary Key. This is now an Ornate Strongbox, so Intriguing Designs does not disable it.</dd>
+            </div>
+            <div>
+              <dt>Ancient Activations</dt>
+              <dd>Powerful Map Bosses have a 5% chance to add an Ancient Modifier to a nearby Map.</dd>
+            </div>
+            <div class="node-highlight">
+              <dt>Keen Appraisal</dt>
+              <dd>50% increased Exceptional Items found.</dd>
+            </div>
+            <div>
+              <dt>Untold Histories</dt>
+              <dd>35% increased chance to find Lineage Supports. Pinnacle Bosses take 35% less damage and have 50% increased chance to drop Lineage Supports.</dd>
+            </div>
+          </dl>
+        </details>
+        <p class="master-sources">Sources: <a href="https://poe2db.tw/us/Atlas_Masters#AtlasMasters">PoE2DB node roster</a> &middot; <a href="https://pathofexile2.com/community/post/683">Official 1.0 patch notes</a> &middot; <a href="https://poe2db.tw/us/Version_1.0.0">Patch-note mirror</a>. Changes marked 1.0 supersede older PoE2DB tooltip wording.</p>
+      </li>
+      <li id="tablet-loadout" class="destination">
+        <div class="step-heading"><span class="step-number" aria-hidden="true">07</span><h2>Run Expedition islands</h2></div>
+        <p>Then run Expedition islands with this tablet loadout and acceptable modifiers:</p>
+        <ul class="tablets" role="list" aria-label="Expedition island tablet loadout">
+          <li><span class="tablet-count">1</span><div><span class="tablet-name">Abyss tablet</span><p class="tablet-modifier">Four Additional Abysses or Desecrated Currency</p></div></li>
+          <li><span class="tablet-count">1</span><div><span class="tablet-name">Breach tablet</span><p class="tablet-modifier">Increased Hiveblood</p></div></li>
+          <li><span class="tablet-count">1</span><div><span class="tablet-name">Expedition tablet</span><p class="tablet-modifier">Any modifiers.</p></div></li>
+        </ul>
+        <figure class="step-reference">
+          <button type="button" aria-haspopup="dialog" aria-controls="reference-dialog" aria-label="Enlarge Expedition atlas tree reference">
+            <img src="icons/endgame-expedition-atlas-tree.png" width="728" height="794" alt="Expedition atlas tree with handwritten red allocation-order annotations." loading="lazy">
+          </button>
+          <figcaption>Expedition atlas tree reference.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </main>
+  <dialog id="reference-dialog" class="reference-dialog" aria-labelledby="reference-dialog-title">
+    <div class="reference-dialog-header">
+      <h2 id="reference-dialog-title"></h2>
+      <form method="dialog">
+        <button class="reference-close" type="submit" aria-label="Close enlarged image" autofocus>Close</button>
+      </form>
+    </div>
+    <img id="reference-dialog-image" alt="">
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('reference-dialog');
+      const title = document.getElementById('reference-dialog-title');
+      const enlargedImage = document.getElementById('reference-dialog-image');
+      let activeTrigger = null;
+
+      document.querySelector('main').addEventListener('click', event => {
+        const trigger = event.target.closest('.step-reference button, .step-reference a');
+        if (!trigger) return;
+        const figure = trigger.closest('.step-reference');
+        const image = figure.querySelector('img');
+        if (!image) return;
+        event.preventDefault();
+        activeTrigger = trigger;
+        const caption = figure.querySelector('figcaption');
+        title.textContent = caption ? caption.textContent : image.alt;
+        enlargedImage.src = trigger.getAttribute('href') || image.currentSrc || image.src;
+        enlargedImage.alt = image.alt;
+        dialog.showModal();
+      });
+
+      dialog.addEventListener('close', () => {
+        enlargedImage.removeAttribute('src');
+        if (activeTrigger && activeTrigger.isConnected) activeTrigger.focus();
+        activeTrigger = null;
+      });
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          dialog.close();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
